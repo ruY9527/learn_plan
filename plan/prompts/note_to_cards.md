@@ -1,6 +1,6 @@
 # 提示词：将每日学习笔记转化为小红书 / 抖音 3:4 图文卡片结构
 
-> **用途**：每天学完后，将 `daily/YYYY-MM-DD.md` 连同本提示词发给 Codex / AI，输出固定 JSON，后续直接交给 HTML/CSS + Playwright 脚本渲染成 1080×1440 高清组图。
+> **用途**：每天学完后，将 `daily/YYYY-MM-DD-<topic-slug>.md` 连同本提示词发给 Codex / AI，输出固定 JSON，后续直接交给 HTML/CSS + Playwright 脚本渲染成 1080×1440 高清组图。
 
 ---
 
