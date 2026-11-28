@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Node / Playwright
+node_modules/
+.playwright/
+
+# 大体积遥感/高光谱原始数据与模型权重（避免误提交到 GitHub）
+*.mat
+*.h5
+*.hdf5
+*.tif
+*.tiff
+*.npy
+*.npz
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# 生成的图文输出（保留目录本身）
+output/*
+!output/.gitkeep
+
+# 环境变量与密钥
+.env
+.env.local
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
