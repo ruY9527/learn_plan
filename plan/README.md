@@ -24,3 +24,14 @@
 3. **生成 3:4 知识卡片**：用 [`prompts/note_to_cards.md`](./prompts/note_to_cards.md) 处理今日笔记，将生成的图片按年月存放在 `assets/cards/YYYY-MM/YYYY-MM-DD_XX_功能.png`。
 4. **回写与同步**：在 `daily/YYYY-MM-DD.md` 中使用相对路径 `../assets/cards/YYYY-MM/文件名.png` 插入图片，更新 `status: generated`，执行 `git push`。
 5. **自动上线与发布**：GitHub Actions 自动将含卡片图片的今日笔记部署到 `github.io` 博客；人工快速核对图片后，手动发布至小红书与抖音图文。
+
+---
+
+## 三、 配合 Codex / AI 一键出图调用示例
+
+每天写完 `daily/YYYY-MM-DD.md` 后，可以直接把下面这句话发给 Codex 或当前 AI 助手（把日期换成当天即可）：
+
+```text
+请严格按照 plan/prompts/note_to_cards.md 中的提示词规范，基于 daily/2026-11-28.md 的学习内容生成 5~6 张 1080x1440 的 3:4 高清知识卡片，按年月保存至 assets/cards/2026-11/（命名格式 YYYY-MM-DD_XX_功能.png），回写相对路径到 daily/2026-11-28.md，并输出小红书/抖音发布文案与标签。
+```
+
