@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DocView from '../../components/DocView.astro';
+import { extractFirstHeading, extractExcerpt, withBase } from '../../utils/helpers';
+
+const docs = await getCollection('agentDocs');
+const readme = docs.find((d) => d.id.toLowerCase() === 'readme');
+const subDocs = docs.filter((d) => d.id.toLowerCase() !== 'readme');
+
+const rendered = readme ? await render(readme) : null;
+---
+
+<BaseLayout title="AI Agent 智能体工程 · LearnPlan" activeNav="agent">
+  {subDocs.length > 0 && (
+    <section class="mb-6">
+      <h2 class="text-sm font-semibold text-[var(--text-muted)] mb-3">专题笔记与实战记录</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        {subDocs.map((doc) => {
+          const title = doc.data.title || extractFirstHeading(doc.body, doc.id);
+          return (
+            <a
+              href={withBase(`/agent/${doc.id}`)}
+              class="surface-card surface-card-hover rounded-2xl p-4 block"
+            >
+              <span class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">Agent 笔记</span>
+              <h3 class="text-sm font-semibold text-[var(--text-primary)] mt-1 line-clamp-1">{title}</h3>
+              <p class="text-xs text-[var(--text-muted)] mt-1.5 line-clamp-2">{extractExcerpt(doc.body, 75)}</p>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
+  {rendered && (
+    <DocView
+      title="AI Agent 研究与实战探索计划"
+      badge="Secondary Track · 第二方向"
+      badgeClass="bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25"
+      backHref={withBase('/')}
+      backLabel="返回首页"
+      headings={rendered.headings}
+    >
+      <rendered.Content />
+    </DocView>
+  )}
+</BaseLayout>

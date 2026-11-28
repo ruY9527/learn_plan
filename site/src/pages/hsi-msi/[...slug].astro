@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DocView from '../../components/DocView.astro';
+import { extractFirstHeading, withBase } from '../../utils/helpers';
+
+export async function getStaticPaths() {
+  const docs = (await getCollection('hsiDocs')).filter((d) => d.id.toLowerCase() !== 'readme');
+  return docs.map((doc) => ({
+    params: { slug: doc.id },
+    props: { doc },
+  }));
+}
+
+const { doc } = Astro.props;
+const { Content, headings } = await render(doc);
+const title = doc.data.title || extractFirstHeading(doc.body, doc.id);
+---
+
+<BaseLayout title={`${title} · HSI-MSI 融合`} activeNav="hsi">
+  <DocView
+    title={title}
+    badge="HSI-MSI 融合"
+    backHref={withBase('/hsi-msi')}
+    backLabel="返回 HSI-MSI 专题"
+    headings={headings}
+  >
+    <Content />
+  </DocView>
+</BaseLayout>

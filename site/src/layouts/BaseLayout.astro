@@ -1,0 +1,370 @@
+---
+import '../styles/global.css';
+import { withBase } from '../utils/helpers';
+
+interface Props {
+  title?: string;
+  description?: string;
+  activeNav?: 'home' | 'daily' | 'hsi' | 'agent' | 'plan';
+}
+
+const {
+  title = 'LearnPlan · HSI-MSI 图像融合 & AI Agent 科研成长日志',
+  description = '记录 HSI-MSI 高光谱图像融合与 AI Agent 双线科研学习计划、每日打卡与复盘笔记。',
+  activeNav = 'home',
+} = Astro.props;
+
+const navItems = [
+  { key: 'home', label: '首页', href: withBase('/') },
+  { key: 'daily', label: '每日学习', href: withBase('/daily') },
+  { key: 'hsi', label: 'HSI-MSI 融合', href: withBase('/hsi-msi') },
+  { key: 'agent', label: 'AI Agent', href: withBase('/agent') },
+  { key: 'plan', label: '学习计划', href: withBase('/plan') },
+] as const;
+
+const searchIndexUrl = withBase('/search-index.json');
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='50%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M9 22L16 8l7 14H9z' fill='none' stroke='white' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <script is:inline>
+      (function () {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-grid-pattern flex flex-col min-h-screen selection:bg-indigo-500/20">
+    <!-- Top spectral hairline -->
+    <div class="h-[2.5px] w-full spectral-gradient fixed top-0 left-0 right-0 z-50"></div>
+
+    <!-- Header -->
+    <header class="sticky top-[2.5px] z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/82 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-15 flex items-center justify-between gap-3">
+        <!-- Brand -->
+        <a href={withBase('/')} class="flex items-center gap-2.5 group shrink-0">
+          <span class="w-8 h-8 rounded-lg spectral-gradient flex items-center justify-center text-white font-bold text-sm shadow-sm group-hover:scale-105 transition-transform">
+            LP
+          </span>
+          <div class="leading-tight">
+            <span class="font-bold text-[15px] tracking-tight text-[var(--text-primary)] block">LearnPlan</span>
+            <span class="text-[11px] text-[var(--text-muted)] hidden sm:block">HSI-MSI × AI Agent</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-1" aria-label="主导航">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                'px-3 py-1.5 rounded-lg text-sm font-medium transition-colors',
+                activeNav === item.key
+                  ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]',
+              ]}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Search button -->
+          <button
+            id="open-search-btn"
+            type="button"
+            class="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors text-xs sm:text-sm cursor-pointer"
+            aria-label="搜索笔记"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <span class="hidden sm:inline">搜索</span>
+            <kbd class="hidden lg:inline-block px-1.5 py-0.5 text-[10px] rounded bg-[var(--bg-subtle)] text-[var(--text-muted)] font-mono">
+              Ctrl K
+            </kbd>
+          </button>
+
+          <!-- Theme toggle -->
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            class="w-9 h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] inline-flex items-center justify-center transition-colors cursor-pointer"
+            aria-label="切换明暗主题"
+          >
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round" />
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <!-- Mobile menu button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="md:hidden w-9 h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] inline-flex items-center justify-center cursor-pointer"
+            aria-label="打开菜单"
+            aria-expanded="false"
+          >
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Drawer -->
+      <div id="mobile-drawer" class="hidden md:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/95 backdrop-blur-lg">
+        <nav class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-1">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                'px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors',
+                activeNav === item.key
+                  ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300'
+                  : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]',
+              ]}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/60 mt-12">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
+        <p>LearnPlan · HSI-MSI 图像融合 &amp; AI Agent 双线科研成长库</p>
+        <div class="flex items-center gap-4">
+          <a
+            href="https://github.com/ruY9527/learn_plan"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-[var(--text-primary)] transition-colors"
+          >
+            GitHub 仓库
+          </a>
+          <span>·</span>
+          <span>Astro + GitHub Actions 自动部署</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Search Modal -->
+    <div id="search-modal" class="fixed inset-0 z-50 hidden items-start justify-center bg-slate-950/55 backdrop-blur-xs pt-16 sm:pt-24 px-4">
+      <div class="w-full max-w-xl rounded-2xl surface-card shadow-2xl overflow-hidden">
+        <div class="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border-subtle)]">
+          <svg class="w-5 h-5 text-[var(--text-muted)] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="搜索学习笔记、论文、公式概念或 Agent 主题..."
+            class="w-full bg-transparent text-sm sm:text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+            autocomplete="off"
+          />
+          <button
+            id="close-search-btn"
+            type="button"
+            class="px-2 py-1 text-xs rounded-md bg-[var(--bg-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+          >
+            ESC
+          </button>
+        </div>
+        <div id="search-results" class="max-h-[60vh] overflow-y-auto divide-y divide-[var(--border-subtle)] p-2">
+          <p class="p-4 text-xs text-center text-[var(--text-muted)]">输入关键词开始检索（支持中英文）</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image Lightbox -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4 cursor-zoom-out">
+      <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain" />
+    </div>
+
+    <script is:inline define:vars={{ searchIndexUrl }}>
+      // Theme toggle
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      themeBtn?.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      });
+
+      // Mobile drawer
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-drawer');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      menuBtn?.addEventListener('click', () => {
+        const isHidden = drawer?.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+        iconOpen?.classList.toggle('hidden', !isHidden);
+        iconClose?.classList.toggle('hidden', !!isHidden);
+      });
+
+      // Search modal
+      const searchModal = document.getElementById('search-modal');
+      const openSearchBtn = document.getElementById('open-search-btn');
+      const closeSearchBtn = document.getElementById('close-search-btn');
+      const searchInput = document.getElementById('search-input');
+      const searchResults = document.getElementById('search-results');
+      let searchCache = null;
+
+      async function loadIndex() {
+        if (searchCache) return searchCache;
+        try {
+          const res = await fetch(searchIndexUrl);
+          searchCache = await res.json();
+        } catch {
+          searchCache = [];
+        }
+        return searchCache;
+      }
+
+      function renderResults(items, query) {
+        if (!searchResults) return;
+        if (!query.trim()) {
+          searchResults.innerHTML = '<p class="p-4 text-xs text-center text-[var(--text-muted)]">输入关键词开始检索（支持中英文）</p>';
+          return;
+        }
+        if (items.length === 0) {
+          searchResults.innerHTML = '<p class="p-6 text-sm text-center text-[var(--text-muted)]">未找到相关记录</p>';
+          return;
+        }
+        searchResults.innerHTML = items
+          .slice(0, 12)
+          .map(
+            (item) => `
+            <a href="${item.url}" class="block px-3.5 py-3 rounded-xl hover:bg-[var(--bg-subtle)] transition-colors">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-sm font-semibold text-[var(--text-primary)] line-clamp-1">${item.title}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-[var(--bg-subtle)] text-[var(--text-muted)] shrink-0">${item.category}</span>
+              </div>
+              <p class="text-xs text-[var(--text-muted)] line-clamp-2">${item.excerpt}</p>
+            </a>`
+          )
+          .join('');
+      }
+
+      async function openSearch() {
+        searchModal?.classList.remove('hidden');
+        searchModal?.classList.add('flex');
+        searchInput?.focus();
+        await loadIndex();
+      }
+
+      function closeSearch() {
+        searchModal?.classList.add('hidden');
+        searchModal?.classList.remove('flex');
+      }
+
+      openSearchBtn?.addEventListener('click', openSearch);
+      closeSearchBtn?.addEventListener('click', closeSearch);
+      searchModal?.addEventListener('click', (e) => {
+        if (e.target === searchModal) closeSearch();
+      });
+
+      searchInput?.addEventListener('input', async (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        const data = await loadIndex();
+        const matched = data.filter(
+          (item) =>
+            item.title.toLowerCase().includes(q) ||
+            item.excerpt.toLowerCase().includes(q) ||
+            item.category.toLowerCase().includes(q) ||
+            (item.content && item.content.toLowerCase().includes(q))
+        );
+        renderResults(matched, q);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openSearch();
+        } else if (e.key === 'Escape') {
+          closeSearch();
+          document.getElementById('lightbox')?.classList.add('hidden');
+          document.getElementById('lightbox')?.classList.remove('flex');
+        }
+      });
+
+      // Enhance prose tables, code blocks, and images
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.prose-academic table').forEach((table) => {
+          if (table.parentElement?.classList.contains('table-wrap')) return;
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrap';
+          table.parentNode?.insertBefore(wrapper, table);
+          wrapper.appendChild(table);
+        });
+
+        document.querySelectorAll('.prose-academic pre').forEach((pre) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'copy-code-btn';
+          btn.textContent = '复制';
+          btn.addEventListener('click', async () => {
+            const code = pre.querySelector('code')?.textContent || pre.textContent || '';
+            try {
+              await navigator.clipboard.writeText(code);
+              btn.textContent = '已复制';
+              setTimeout(() => (btn.textContent = '复制'), 1500);
+            } catch {
+              btn.textContent = '失败';
+            }
+          });
+          pre.appendChild(btn);
+        });
+
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        document.querySelectorAll('.prose-academic img').forEach((img) => {
+          img.addEventListener('click', () => {
+            if (!lightbox || !lightboxImg) return;
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+          });
+        });
+        lightbox?.addEventListener('click', () => {
+          lightbox.classList.add('hidden');
+          lightbox.classList.remove('flex');
+        });
+      });
+    </script>
+  </body>
+</html>

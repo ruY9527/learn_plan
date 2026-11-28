@@ -1,0 +1,89 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DocView from '../components/DocView.astro';
+import { withBase } from '../utils/helpers';
+
+const docs = await getCollection('planDocs');
+const planDoc = docs.find((d) => d.id.toLowerCase() === 'plan');
+const reviewDoc = docs.find((d) => d.id.toLowerCase() === 'review_pool');
+
+const renderedPlan = planDoc ? await render(planDoc) : null;
+const renderedReview = reviewDoc ? await render(reviewDoc) : null;
+---
+
+<BaseLayout title="12 周双线学习计划 · LearnPlan" activeNav="plan">
+  <div class="mb-5 flex flex-wrap items-center gap-2">
+    <button
+      type="button"
+      id="tab-plan"
+      class="px-4 py-2 rounded-xl text-sm font-medium border border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 cursor-pointer transition-colors"
+    >
+      12 周学习路线图
+    </button>
+    <button
+      type="button"
+      id="tab-review"
+      class="px-4 py-2 rounded-xl text-sm font-medium border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors"
+    >
+      难点与四轮复习池
+    </button>
+  </div>
+
+  <div id="panel-plan">
+    {renderedPlan && (
+      <DocView
+        title="12 周双线科研学习计划"
+        subtitle="2 周奠基 + 第 3 周起 4+2+1 周内分块节奏"
+        badge="Roadmap"
+        backHref={withBase('/')}
+        backLabel="返回首页"
+        headings={renderedPlan.headings}
+      >
+        <renderedPlan.Content />
+      </DocView>
+    )}
+  </div>
+
+  <div id="panel-review" class="hidden">
+    {renderedReview && (
+      <DocView
+        title="难点与四轮复习池"
+        subtitle="当天出图 → 次日早看图 → 周日登记 → 月底合集清零"
+        badge="Spaced Repetition"
+        badgeClass="bg-amber-50 text-amber-700 border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/25"
+        backHref={withBase('/')}
+        backLabel="返回首页"
+        headings={renderedReview.headings}
+      >
+        <renderedReview.Content />
+      </DocView>
+    )}
+  </div>
+
+  <script is:inline>
+    const tabPlan = document.getElementById('tab-plan');
+    const tabReview = document.getElementById('tab-review');
+    const panelPlan = document.getElementById('panel-plan');
+    const panelReview = document.getElementById('panel-review');
+
+    const activeCls =
+      'px-4 py-2 rounded-xl text-sm font-medium border border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 cursor-pointer transition-colors';
+    const inactiveCls =
+      'px-4 py-2 rounded-xl text-sm font-medium border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors';
+
+    tabPlan?.addEventListener('click', () => {
+      tabPlan.className = activeCls;
+      if (tabReview) tabReview.className = inactiveCls;
+      panelPlan?.classList.remove('hidden');
+      panelReview?.classList.add('hidden');
+    });
+
+    tabReview?.addEventListener('click', () => {
+      if (tabPlan) tabPlan.className = inactiveCls;
+      tabReview.className = activeCls;
+      panelPlan?.classList.add('hidden');
+      panelReview?.classList.remove('hidden');
+    });
+  </script>
+</BaseLayout>

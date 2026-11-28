@@ -1,0 +1,89 @@
+---
+import { formatDate, withBase } from '../utils/helpers';
+
+interface Entry {
+  dateStr: string;
+  track: string;
+  topic: string;
+  href: string;
+}
+
+interface Props {
+  entries: Entry[];
+  startDate?: string;
+  weeks?: number;
+}
+
+const { entries, startDate = '2026-11-28', weeks = 12 } = Astro.props;
+
+const entryMap = new Map<string, Entry>();
+for (const e of entries) {
+  entryMap.set(e.dateStr, e);
+}
+
+const start = new Date(`${startDate}T00:00:00`);
+const totalDays = weeks * 7;
+const cells: Array<{ dateStr: string; entry?: Entry }> = [];
+
+for (let i = 0; i < totalDays; i++) {
+  const d = new Date(start);
+  d.setDate(start.getDate() + i);
+  const ds = formatDate(d);
+  cells.push({ dateStr: ds, entry: entryMap.get(ds) });
+}
+
+function cellColor(track?: string): string {
+  if (!track) return 'bg-slate-200/75 dark:bg-slate-800/90 hover:ring-slate-400';
+  if (track === 'HSI-MSI') return 'bg-indigo-500 dark:bg-indigo-400 hover:ring-indigo-300';
+  if (track === 'Agent') return 'bg-emerald-500 dark:bg-emerald-400 hover:ring-emerald-300';
+  return 'bg-amber-400 dark:bg-amber-400 hover:ring-amber-300';
+}
+---
+
+<div class="surface-card rounded-2xl p-5 sm:p-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+    <div>
+      <h2 class="text-sm font-semibold text-[var(--text-primary)]">12 周学习打卡热力图</h2>
+      <p class="text-xs text-[var(--text-muted)] mt-0.5">每格代表 1 天，点击已打卡日期可直达当日笔记</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3 text-[11px] text-[var(--text-muted)]">
+      <span class="inline-flex items-center gap-1.5">
+        <span class="w-2.5 h-2.5 rounded-[3px] bg-indigo-500 dark:bg-indigo-400"></span> HSI-MSI
+      </span>
+      <span class="inline-flex items-center gap-1.5">
+        <span class="w-2.5 h-2.5 rounded-[3px] bg-emerald-500 dark:bg-emerald-400"></span> Agent
+      </span>
+      <span class="inline-flex items-center gap-1.5">
+        <span class="w-2.5 h-2.5 rounded-[3px] bg-amber-400"></span> 复盘
+      </span>
+      <span class="inline-flex items-center gap-1.5">
+        <span class="w-2.5 h-2.5 rounded-[3px] bg-slate-200 dark:bg-slate-800"></span> 待打卡
+      </span>
+    </div>
+  </div>
+
+  <div class="overflow-x-auto pb-1">
+    <div class="grid grid-flow-col grid-rows-7 gap-1.5 w-max min-w-full sm:min-w-0">
+      {cells.map((cell) =>
+        cell.entry ? (
+          <a
+            href={cell.entry.href}
+            title={`${cell.dateStr} · [${cell.entry.track}] ${cell.entry.topic}`}
+            class:list={[
+              'w-4 h-4 sm:w-[18px] sm:h-[18px] rounded-[4px] transition-all hover:ring-2 block',
+              cellColor(cell.entry.track),
+            ]}
+          />
+        ) : (
+          <span
+            title={`${cell.dateStr} · 尚未打卡`}
+            class:list={[
+              'w-4 h-4 sm:w-[18px] sm:h-[18px] rounded-[4px] block',
+              cellColor(undefined),
+            ]}
+          />
+        )
+      )}
+    </div>
+  </div>
+</div>

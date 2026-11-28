@@ -1,0 +1,31 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DocView from '../../components/DocView.astro';
+import { extractFirstHeading, withBase } from '../../utils/helpers';
+
+export async function getStaticPaths() {
+  const docs = (await getCollection('agentDocs')).filter((d) => d.id.toLowerCase() !== 'readme');
+  return docs.map((doc) => ({
+    params: { slug: doc.id },
+    props: { doc },
+  }));
+}
+
+const { doc } = Astro.props;
+const { Content, headings } = await render(doc);
+const title = doc.data.title || extractFirstHeading(doc.body, doc.id);
+---
+
+<BaseLayout title={`${title} · AI Agent`} activeNav="agent">
+  <DocView
+    title={title}
+    badge="AI Agent"
+    badgeClass="bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25"
+    backHref={withBase('/agent')}
+    backLabel="返回 AI Agent 专题"
+    headings={headings}
+  >
+    <Content />
+  </DocView>
+</BaseLayout>

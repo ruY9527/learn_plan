@@ -1,0 +1,201 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Heatmap from '../components/Heatmap.astro';
+import { formatDate, getTrackStyle, extractExcerpt, withBase } from '../utils/helpers';
+
+const dailyEntries = (await getCollection('daily')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const hsiCount = dailyEntries.filter((e) => e.data.track === 'HSI-MSI').length;
+const agentCount = dailyEntries.filter((e) => e.data.track === 'Agent').length;
+const totalDays = dailyEntries.length;
+const progressPct = Math.min(100, Math.round((totalDays / 84) * 100));
+
+const heatmapEntries = dailyEntries.map((entry) => ({
+  dateStr: formatDate(entry.data.date),
+  track: entry.data.track,
+  topic: entry.data.topic,
+  href: withBase(`/daily/${entry.id}`),
+}));
+
+const recentEntries = dailyEntries.slice(0, 6);
+---
+
+<BaseLayout activeNav="home">
+  <!-- Bento Hero & Stats -->
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 mb-6">
+    <!-- Hero Card -->
+    <div class="lg:col-span-8 surface-card rounded-2xl p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between">
+      <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-indigo-500/10 dark:bg-indigo-500/15 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-16 w-56 h-56 rounded-full bg-cyan-500/10 dark:bg-cyan-500/12 blur-3xl pointer-events-none"></div>
+
+      <div class="relative">
+        <div class="inline-flex flex-wrap items-center gap-2 mb-4">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border bg-indigo-50 text-indigo-700 border-indigo-200/80 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-400/25">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+            HSI-MSI 图像融合
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            AI Agent
+          </span>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[var(--text-primary)] leading-tight">
+          科研深耕与智能体工程的<br class="hidden sm:inline" />
+          <span class="bg-gradient-to-r from-indigo-600 via-cyan-600 to-emerald-600 dark:from-indigo-400 dark:via-cyan-400 dark:to-emerald-400 bg-clip-text text-transparent">
+            双线每日进化日志
+          </span>
+        </h1>
+
+        <p class="mt-3.5 text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl leading-relaxed">
+          采用「2 周奠基 + 4+2+1 周内分块」节奏，系统记录高光谱-多光谱图像融合的理论推演与实验复现，结合 AI Agent 工程实践，以费曼输出倒逼深度思考。
+        </p>
+      </div>
+
+      <div class="relative mt-6 flex flex-wrap items-center gap-3">
+        <a
+          href={withBase('/daily')}
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white dark:bg-indigo-500 dark:hover:bg-indigo-400 hover:bg-slate-800 text-sm font-medium transition-colors"
+        >
+          浏览每日学习
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a
+          href={withBase('/plan')}
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] hover:bg-[var(--bg-subtle)] text-sm font-medium text-[var(--text-primary)] transition-colors"
+        >
+          查看 12 周路线图
+        </a>
+      </div>
+    </div>
+
+    <!-- Stats Bento Column -->
+    <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-4 sm:gap-5">
+      <div class="surface-card rounded-2xl p-5 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-[var(--text-muted)]">12 周计划进度</span>
+          <span class="text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-400">{progressPct}%</span>
+        </div>
+        <div class="my-3">
+          <div class="text-3xl font-bold text-[var(--text-primary)] font-mono">
+            {totalDays} <span class="text-sm font-normal text-[var(--text-muted)]">/ 84 天</span>
+          </div>
+        </div>
+        <div class="w-full h-2 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
+          <div class="h-full spectral-gradient rounded-full transition-all" style={`width: ${Math.max(4, progressPct)}%`}></div>
+        </div>
+      </div>
+
+      <div class="surface-card rounded-2xl p-5 flex flex-col justify-between">
+        <span class="text-xs font-medium text-[var(--text-muted)]">双线打卡分布</span>
+        <div class="grid grid-cols-2 gap-3 mt-3">
+          <div class="rounded-xl bg-indigo-50/70 dark:bg-indigo-500/10 border border-indigo-200/50 dark:border-indigo-400/20 p-3">
+            <div class="text-xs text-indigo-700 dark:text-indigo-300 font-medium">HSI-MSI</div>
+            <div class="text-2xl font-bold font-mono text-[var(--text-primary)] mt-1">{hsiCount}</div>
+          </div>
+          <div class="rounded-xl bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-200/50 dark:border-emerald-400/20 p-3">
+            <div class="text-xs text-emerald-700 dark:text-emerald-300 font-medium">AI Agent</div>
+            <div class="text-2xl font-bold font-mono text-[var(--text-primary)] mt-1">{agentCount}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Activity Heatmap -->
+  <section class="mb-6">
+    <Heatmap entries={heatmapEntries} />
+  </section>
+
+  <!-- Dual-Track Portal Cards -->
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mb-8">
+    <a href={withBase('/hsi-msi')} class="group surface-card surface-card-hover rounded-2xl p-6 relative overflow-hidden block">
+      <div class="h-1 w-20 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 mb-4"></div>
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Primary Track · 周一至周四</span>
+          <h2 class="text-xl font-bold text-[var(--text-primary)] mt-1 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+            HSI-MSI 图像融合
+          </h2>
+          <p class="text-sm text-[var(--text-secondary)] mt-2 leading-relaxed">
+            物理退化模型、Wald 协议与评价指标、传统优化先验、Deep Unfolding / Transformer / Diffusion / Mamba 前沿演进与盲融合创新。
+          </p>
+        </div>
+        <span class="shrink-0 w-9 h-9 rounded-xl bg-[var(--bg-subtle)] flex items-center justify-center text-[var(--text-secondary)] group-hover:translate-x-0.5 transition-transform">
+          →
+        </span>
+      </div>
+    </a>
+
+    <a href={withBase('/agent')} class="group surface-card surface-card-hover rounded-2xl p-6 relative overflow-hidden block">
+      <div class="h-1 w-20 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 mb-4"></div>
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Secondary Track · 周五至周六</span>
+          <h2 class="text-xl font-bold text-[var(--text-primary)] mt-1 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+            AI Agent 智能体工程
+          </h2>
+          <p class="text-sm text-[var(--text-secondary)] mt-2 leading-relaxed">
+            Tool Calling 底层循环、ReAct / Reflection 范式、上下文工程与 RAG、MCP 协议、Multi-Agent 编排及科研自动化合体项目。
+          </p>
+        </div>
+        <span class="shrink-0 w-9 h-9 rounded-xl bg-[var(--bg-subtle)] flex items-center justify-center text-[var(--text-secondary)] group-hover:translate-x-0.5 transition-transform">
+          →
+        </span>
+      </div>
+    </a>
+  </section>
+
+  <!-- Recent Daily Logs -->
+  <section>
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <h2 class="text-lg font-bold text-[var(--text-primary)]">最新学习打卡</h2>
+        <p class="text-xs text-[var(--text-muted)] mt-0.5">同步自仓库 daily/ 目录，push 即自动上线</p>
+      </div>
+      <a href={withBase('/daily')} class="text-xs sm:text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline">
+        查看全部 →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {recentEntries.map((entry) => {
+        const style = getTrackStyle(entry.data.track);
+        const excerpt = entry.data.summary || extractExcerpt(entry.body, 95);
+        return (
+          <a
+            href={withBase(`/daily/${entry.id}`)}
+            class="group surface-card surface-card-hover rounded-2xl p-5 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class:list={['inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border', style.badgeClass]}>
+                  <span class:list={['w-1.5 h-1.5 rounded-full', style.dotClass]}></span>
+                  {style.label}
+                </span>
+                <span class="text-xs font-mono text-[var(--text-muted)]">{formatDate(entry.data.date)}</span>
+              </div>
+              <h3 class="text-base font-semibold text-[var(--text-primary)] group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-2">
+                {entry.data.topic}
+              </h3>
+              {excerpt && (
+                <p class="mt-2 text-xs text-[var(--text-muted)] leading-relaxed line-clamp-3">
+                  {excerpt}
+                </p>
+              )}
+            </div>
+            <div class="mt-4 pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+              <span class="font-mono">{entry.data.week}</span>
+              <span class="group-hover:text-[var(--text-primary)] transition-colors">阅读笔记 →</span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

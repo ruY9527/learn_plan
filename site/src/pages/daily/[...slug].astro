@@ -1,0 +1,58 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DocView from '../../components/DocView.astro';
+import { formatDate, getTrackStyle, withBase } from '../../utils/helpers';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('daily')).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime()
+  );
+  return entries.map((entry, idx) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      newer: entries[idx - 1] ?? null,
+      older: entries[idx + 1] ?? null,
+    },
+  }));
+}
+
+const { entry, newer, older } = Astro.props;
+const { Content, headings } = await render(entry);
+const style = getTrackStyle(entry.data.track);
+---
+
+<BaseLayout title={`${entry.data.topic} · LearnPlan`} activeNav="daily">
+  <DocView
+    title={entry.data.topic}
+    subtitle={entry.data.summary}
+    badge={style.label}
+    badgeClass={style.badgeClass}
+    meta={`${formatDate(entry.data.date)} · ${entry.data.week}`}
+    backHref={withBase('/daily')}
+    backLabel="返回每日学习列表"
+    headings={headings}
+  >
+    <Content />
+  </DocView>
+
+  {(newer || older) && (
+    <nav class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 xl:max-w-[calc(100%-264px)]">
+      {older ? (
+        <a href={withBase(`/daily/${older.id}`)} class="surface-card surface-card-hover rounded-2xl p-4 block">
+          <span class="text-xs text-[var(--text-muted)]">← 上一篇</span>
+          <p class="text-sm font-semibold text-[var(--text-primary)] mt-1 line-clamp-1">{older.data.topic}</p>
+        </a>
+      ) : (
+        <div></div>
+      )}
+      {newer && (
+        <a href={withBase(`/daily/${newer.id}`)} class="surface-card surface-card-hover rounded-2xl p-4 block text-right">
+          <span class="text-xs text-[var(--text-muted)]">下一篇 →</span>
+          <p class="text-sm font-semibold text-[var(--text-primary)] mt-1 line-clamp-1">{newer.data.topic}</p>
+        </a>
+      )}
+    </nav>
+  )}
+</BaseLayout>

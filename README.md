@@ -1,6 +1,7 @@
 # Learn Plan：HSI-MSI 图像融合 & AI Agent 双线科研与成长库
 
 > 一个面向 **科研深耕 + 工程落地 + 费曼输出（Build in Public）** 的个人双线学习与知识沉淀仓库。  
+> **在线博客（GitHub Pages 自动部署）**：https://ruY9527.github.io/learn_plan/  
 > 记录 **HSI-MSI 图像融合（主研究方向）** 与 **AI Agent（第二研究方向）** 的 12 周系统学习计划、每日复盘笔记、难点复习池，以及面向 **小红书 / 抖音图文** 的半自动知识卡片同步工作流。
 
 ---
@@ -19,18 +20,30 @@
 ```text
 learn_plan/
 ├── README.md                     # 本文件：仓库总览、目录说明与使用指南
+├── daily/                        # 按天学习记录（时间线，push 即自动更新博客）
 ├── plan/                         # 全局学习计划、复习机制与标准模板
 │   ├── PLAN.md                   # 12 周双线详细路线图与每日闭环
 │   ├── REVIEW_POOL.md            # 四轮复习难点池（公式 / 报错 / 核心概念）
 │   ├── templates/                # 每日学习模板 & 周日双线复盘模板
 │   └── prompts/                  # 笔记转小红书/抖音 3:4 卡片结构化提示词
 ├── hsi_msi_fusion/               # 第一主方向：HSI-MSI 图像融合研究与探索
-│   └── README.md                 # 物理建模、演进图谱、创新切入点与实践计划
-└── ai_agent/                     # 第二方向：AI Agent 原理、协议与科研合体项目
-    └── README.md                 # 技术栈图谱、分阶段实战与三大标志性项目
+│   ├── README.md                 # 物理建模、演进图谱、创新切入点与实践计划
+│   ├── papers/                   # 顶会论文精读笔记
+│   ├── code/                     # 评测、可视化与模型复现代码
+│   ├── experiments/              # 消融实验记录表
+│   └── assets/                   # 伪彩色图、残差热力图、光谱曲线图
+├── ai_agent/                     # 第二方向：AI Agent 原理、协议与科研合体项目
+│   ├── README.md                 # 技术栈图谱、分阶段实战与三大标志性项目
+│   ├── notes/                    # 架构与协议精读笔记
+│   ├── demos/                    # 单点机制最小复现
+│   ├── projects/                 # 三大落地实战项目
+│   └── evals/                    # 测试用例与评测记录
+├── site/                         # Astro + Tailwind 响应式双主题科研博客源码
+├── scripts/                      # 笔记 → 小红书/抖音 3:4 卡片自动渲染脚本
+├── assets/                       # 通用配图资源
+├── output/                       # 生成的图文卡片输出（默认 git 忽略）
+└── .github/workflows/deploy.yml  # GitHub Actions 自动构建并部署至 GitHub Pages
 ```
-
-> 后续随实践推进，可按需在本仓库下扩展 `daily/`（每日原始笔记）、`assets/`（实验对比图与残差热力图）、`scripts/`（Markdown → 3:4 卡片自动渲染脚本）和 `output/`（生成的图文卡片，建议在 `.gitignore` 中按需忽略大体积图片）。
 
 ---
 

@@ -7,9 +7,11 @@ venv/
 *.egg-info/
 .pytest_cache/
 
-# Node / Playwright
+# Node / Astro / Playwright
 node_modules/
 .playwright/
+site/dist/
+site/.astro/
 
 # 大体积遥感/高光谱原始数据与模型权重（避免误提交到 GitHub）
 *.mat
