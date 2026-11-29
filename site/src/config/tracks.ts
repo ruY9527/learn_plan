@@ -21,6 +21,7 @@ export interface TrackConfig {
 
 export interface SiteConfig {
   name: string;
+  badge?: string;
   subtitle: string;
   description: string;
   author: string;

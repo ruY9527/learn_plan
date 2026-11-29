@@ -1,4 +1,4 @@
-# LearnLog：个人科研与工程长期成长系统
+# BaoyLab · 科研探索与工程构建日志
 
 > 一个面向 **科研深耕 + 工程落地 + 费曼输出（Build in Public）** 的个人多专题学习与知识沉淀仓库。
 > **在线博客（GitHub Pages 自动部署）**：https://ruY9527.github.io/learn_plan/
@@ -26,7 +26,7 @@ learn_plan/
 ├── daily/                        # 按天学习记录（时间线，push 即自动更新博客）
 ├── plan/                         # 全局学习计划、复习机制、标准模板与 AI 提示词
 │   ├── README.md                 # plan/ 下各文档详细使用指南与每日 SOP
-│   ├── tracks.json               # LearnLog 品牌、任意专题、目录映射与主题配色
+│   ├── tracks.json               # BaoyLab 品牌、任意专题、目录映射与主题配色
 │   ├── PLAN.md                   # 12 周双线详细路线图与每日闭环
 │   ├── REVIEW_POOL.md            # 四轮复习难点池（公式 / 报错 / 核心概念）
 │   ├── templates/                # 每日学习模板 (daily.md) & 周日复盘模板 (weekly_review.md)

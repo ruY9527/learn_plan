@@ -33,8 +33,9 @@ ROOT = Path(__file__).resolve().parents[1]
 WORK_ROOT = ROOT / 'output/cards-work'
 
 
-def theme_for(track: str) -> tuple[str, dict]:
-    config = json.loads((ROOT / 'plan/tracks.json').read_text(encoding='utf-8'))
+def theme_for(track: str, config: dict | None = None) -> tuple[str, dict]:
+    if config is None:
+        config = json.loads((ROOT / 'plan/tracks.json').read_text(encoding='utf-8'))
     for item in config['tracks']:
         names = [item['id'], item['name'], item['shortName'], *item.get('aliases', [])]
         if track.casefold() in [name.casefold() for name in names]:
@@ -121,7 +122,11 @@ pre{margin:0;padding:26px;border-radius:20px;background:#0f172a;color:#e2e8f0;fo
 
 
 def prepare_html(spec: dict, work: Path) -> tuple[Path, dict]:
-    track, theme = theme_for(str(spec.get('track', 'misc')))
+    config = json.loads((ROOT / 'plan/tracks.json').read_text(encoding='utf-8'))
+    site = config.get('site') or {}
+    site_name = html.escape(site.get('name') or 'BaoyLab')
+    site_subtitle = html.escape(site.get('subtitle') or '科研探索与工程构建日志')
+    track, theme = theme_for(str(spec.get('track', 'misc')), config)
     for color in [*theme['gradient'], theme['tint']]:
         if not re.fullmatch(r'#[0-9A-Fa-f]{6}', color): raise ValueError('Theme colors must be six-digit hex values.')
     formulas, math_css = math_assets(spec['cards'])
@@ -131,14 +136,14 @@ def prepare_html(spec: dict, work: Path) -> tuple[Path, dict]:
         if not re.fullmatch(r'[a-z][a-z0-9_-]*', kind): raise ValueError('Card kind must be a lowercase filename component.')
         filename = f'{spec["date"]}_{index:02}_{kind}.png'
         body = ''.join(block_html(block, formulas) for block in card.get('body', [])) + card.get('body_html', '')
-        sections.append(f'<section class="card {kind}" data-filename="{filename}" style="--accent:{theme["gradient"][0]};--secondary:{theme["gradient"][1]};--tint:{theme["tint"]}"><header><span class="badge">{html.escape(track)}</span><span>{spec["date"]} · {index:02} / {len(spec["cards"]):02}</span></header><main><div class="kicker">{html.escape(card.get("kicker", "今日知识卡片"))}</div><h1>{html.escape(card["title"])}</h1><div class="body">{body}</div></main><footer>LearnLog · 个人科研与工程成长日志</footer></section>')
+        sections.append(f'<section class="card {kind}" data-filename="{filename}" style="--accent:{theme["gradient"][0]};--secondary:{theme["gradient"][1]};--tint:{theme["tint"]}"><header><span class="badge">{html.escape(track)}</span><span>{spec["date"]} · {index:02} / {len(spec["cards"]):02}</span></header><main><div class="kicker">{html.escape(card.get("kicker", "今日知识卡片"))}</div><h1>{html.escape(card["title"])}</h1><div class="body">{body}</div></main><footer>{site_name} · {site_subtitle}</footer></section>')
     markup = '\n'.join(sections)
     fonts = ''
     regular, mono = detect_fonts()
     for family, font in [('CardSans', regular), ('CardMono', mono)]:
         if font: fonts += f'@font-face{{font-family:{family};src:url("{embedded_font(font, html.unescape(re.sub("<[^>]*>", "", markup)))}");font-display:block}}'
     target = work / 'cards.html'
-    target.write_text(f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=1080"><title>{spec["date"]} · LearnLog</title><style>{fonts}{math_css}{CSS}</style><body>{markup}</body></html>', encoding='utf-8')
+    target.write_text(f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=1080"><title>{spec["date"]} · {site_name}</title><style>{fonts}{math_css}{CSS}</style><body>{markup}</body></html>', encoding='utf-8')
     return target, {'track': track, 'theme': theme, 'fonts': [str(font) for font in [regular, mono] if font]}
 
 

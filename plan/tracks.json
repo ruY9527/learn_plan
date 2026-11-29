@@ -1,9 +1,10 @@
 {
   "site": {
-    "name": "LearnLog",
-    "subtitle": "个人科研与工程长期成长系统",
-    "description": "记录科研深耕、AI 工程、数学基础、论文写作与跨界探索的长期个人学习与知识沉淀站。",
-    "author": "ruY9527",
+    "name": "BaoyLab",
+    "badge": "BY",
+    "subtitle": "科研探索与工程构建日志",
+    "description": "Baoy 的长期知识花园：以费曼输出沉淀科研思考、AI 工程实践、数学直觉与跨界探索。",
+    "author": "baoy",
     "repoUrl": "https://github.com/ruY9527/learn_plan",
     "startDate": "2026-11-28"
   },

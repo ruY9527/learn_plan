@@ -70,7 +70,7 @@ const searchIndexUrl = withBase('/search-index.json');
         <!-- Brand -->
         <a href={withBase('/')} class="flex items-center gap-2.5 group shrink-0">
           <span class="w-8 h-8 rounded-lg spectral-gradient flex items-center justify-center text-white font-bold text-sm shadow-sm group-hover:scale-105 transition-transform">
-            LL
+            {SITE_CONFIG.badge ?? 'BY'}
           </span>
           <div class="leading-tight">
             <span class="font-bold text-[15px] tracking-tight text-[var(--text-primary)] block">

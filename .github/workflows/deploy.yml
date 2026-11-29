@@ -1,4 +1,4 @@
-name: Deploy LearnLog to GitHub Pages
+name: Deploy BaoyLab to GitHub Pages
 
 on:
   push:
