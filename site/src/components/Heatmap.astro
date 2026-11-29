@@ -1,89 +1,79 @@
 ---
-import { formatDate, withBase } from '../utils/helpers';
-
-interface Entry {
-  dateStr: string;
-  track: string;
-  topic: string;
-  href: string;
-}
-
-interface Props {
-  entries: Entry[];
-  startDate?: string;
-  weeks?: number;
-}
-
-const { entries, startDate = '2026-11-28', weeks = 12 } = Astro.props;
-
-const entryMap = new Map<string, Entry>();
-for (const e of entries) {
-  entryMap.set(e.dateStr, e);
-}
-
-const start = new Date(`${startDate}T00:00:00`);
-const totalDays = weeks * 7;
-const cells: Array<{ dateStr: string; entry?: Entry }> = [];
-
-for (let i = 0; i < totalDays; i++) {
-  const d = new Date(start);
-  d.setDate(start.getDate() + i);
-  const ds = formatDate(d);
-  cells.push({ dateStr: ds, entry: entryMap.get(ds) });
-}
-
-function cellColor(track?: string): string {
-  if (!track) return 'bg-slate-200/75 dark:bg-slate-800/90 hover:ring-slate-400';
-  if (track === 'HSI-MSI') return 'bg-indigo-500 dark:bg-indigo-400 hover:ring-indigo-300';
-  if (track === 'Agent') return 'bg-emerald-500 dark:bg-emerald-400 hover:ring-emerald-300';
-  return 'bg-amber-400 dark:bg-amber-400 hover:ring-amber-300';
-}
+import { TRACKS, getTrack, getTrackStyle, resolveTrackId } from '../config/tracks';
+import { formatDate } from '../utils/helpers';
+interface Entry { dateStr: string; track: string; topic: string; href: string; }
+interface Props { entries: Entry[]; }
+const { entries } = Astro.props;
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const dayMap = new Map<string, Entry[]>();
+for (const entry of entries) dayMap.set(entry.dateStr, [...(dayMap.get(entry.dateStr) || []), entry]);
+const endStr = [today, ...dayMap.keys()].sort().at(-1)!;
+const alignedEnd = new Date(`${endStr}T00:00:00Z`);
+alignedEnd.setUTCDate(alignedEnd.getUTCDate() + 6 - alignedEnd.getUTCDay());
+const weekNames = ['日', '一', '二', '三', '四', '五', '六'];
+const windows = [52, 26].map((weeks) => {
+  const start = new Date(alignedEnd);
+  start.setUTCDate(start.getUTCDate() - weeks * 7 + 1);
+  const cells = Array.from({ length: weeks * 7 }, (_, index) => {
+    const date = new Date(start);
+    date.setUTCDate(start.getUTCDate() + index);
+    const dateStr = formatDate(date);
+    const items = dayMap.get(dateStr) || [];
+    return { dateStr, items, weekday: weekNames[date.getUTCDay()], future: dateStr > today, today: dateStr === today };
+  });
+  const months: Array<{ column: number; label: string }> = [];
+  let previousMonth = '';
+  for (let column = 0; column < weeks; column++) {
+    const month = cells[column * 7].dateStr.slice(0, 7);
+    if (month !== previousMonth) {
+      if (months.length && column - months[months.length - 1].column < 2) months.pop();
+      months.push({ column, label: `${Number(month.slice(5))}月` });
+      previousMonth = month;
+    }
+  }
+  return { weeks, cells, months, days: cells.filter((cell) => cell.items.length).length, count: cells.reduce((n, cell) => n + cell.items.length, 0) };
+});
+const activeIds = new Set(entries.map((entry) => resolveTrackId(entry.track)));
+const legendTracks = TRACKS.filter((track) => track.pinned || activeIds.has(track.id));
 ---
-
-<div class="surface-card rounded-2xl p-5 sm:p-6">
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+<section class="heatmap surface-card rounded-2xl p-5 sm:p-6" data-heatmap>
+  <div class="heatmap-header">
     <div>
-      <h2 class="text-sm font-semibold text-[var(--text-primary)]">12 周学习打卡热力图</h2>
-      <p class="text-xs text-[var(--text-muted)] mt-0.5">每格代表 1 天，点击已打卡日期可直达当日笔记</p>
+      <h2 class="text-sm font-semibold text-[var(--text-primary)]">学习打卡热力图</h2>
+      <p class="mt-1 text-xs text-[var(--text-muted)]" data-heatmap-stats>累计打卡 {windows[0].days} 天 · 共 {windows[0].count} 篇记录</p>
     </div>
-    <div class="flex flex-wrap items-center gap-3 text-[11px] text-[var(--text-muted)]">
-      <span class="inline-flex items-center gap-1.5">
-        <span class="w-2.5 h-2.5 rounded-[3px] bg-indigo-500 dark:bg-indigo-400"></span> HSI-MSI
-      </span>
-      <span class="inline-flex items-center gap-1.5">
-        <span class="w-2.5 h-2.5 rounded-[3px] bg-emerald-500 dark:bg-emerald-400"></span> Agent
-      </span>
-      <span class="inline-flex items-center gap-1.5">
-        <span class="w-2.5 h-2.5 rounded-[3px] bg-amber-400"></span> 复盘
-      </span>
-      <span class="inline-flex items-center gap-1.5">
-        <span class="w-2.5 h-2.5 rounded-[3px] bg-slate-200 dark:bg-slate-800"></span> 待打卡
-      </span>
+    <div class="heatmap-switch" aria-label="热力图时间范围">
+      {windows.map((window) => <button type="button" data-heatmap-select={window.weeks} aria-pressed={window.weeks === 52 ? 'true' : 'false'}>{window.weeks === 52 ? '全年 52 周' : '近半年 26 周'}</button>)}
     </div>
   </div>
-
-  <div class="overflow-x-auto pb-1">
-    <div class="grid grid-flow-col grid-rows-7 gap-1.5 w-max min-w-full sm:min-w-0">
-      {cells.map((cell) =>
-        cell.entry ? (
-          <a
-            href={cell.entry.href}
-            title={`${cell.dateStr} · [${cell.entry.track}] ${cell.entry.topic}`}
-            class:list={[
-              'w-4 h-4 sm:w-[18px] sm:h-[18px] rounded-[4px] transition-all hover:ring-2 block',
-              cellColor(cell.entry.track),
-            ]}
-          />
-        ) : (
-          <span
-            title={`${cell.dateStr} · 尚未打卡`}
-            class:list={[
-              'w-4 h-4 sm:w-[18px] sm:h-[18px] rounded-[4px] block',
-              cellColor(undefined),
-            ]}
-          />
-        )
-      )}
-    </div>
+  <div class="heatmap-scroll toc-scroll" data-heatmap-scroll>
+    {windows.map((window) => (
+      <div class="heatmap-matrix" style={`--heatmap-weeks:${window.weeks};--heatmap-min:${window.weeks === 52 ? 760 : 460}px`} data-heatmap-view={window.weeks} data-days={window.days} data-count={window.count} hidden={window.weeks !== 52}>
+        {window.months.map((month) => <span class="heatmap-month" style={`grid-column:${month.column + 2} / span ${Math.min(2, window.weeks - month.column)};grid-row:1`}>{month.label}</span>)}
+        {[{ day: '一', row: 3 }, { day: '三', row: 5 }, { day: '五', row: 7 }].map((label) => <span class="heatmap-weekday" style={`grid-column:1;grid-row:${label.row}`} aria-hidden="true">{label.day}</span>)}
+        {window.cells.map((cell, index) => {
+          const primary = cell.items[0];
+          const info = cell.items.map((item) => ({ title: item.topic, track: getTrackStyle(item.track).shortName, color: getTrack(item.track).theme.gradient[0] }));
+          const label = `${cell.dateStr}（周${cell.weekday}） · ${cell.future ? '未来日期' : primary ? cell.items.map((item) => `${getTrackStyle(item.track).shortName}：${item.topic}`).join('；') : '尚未打卡'}`;
+          const classes = ['heatmap-cell aspect-square rounded-[3px]', cell.future ? 'heatmap-future' : primary ? getTrackStyle(primary.track).cellClass : 'heatmap-empty', { 'heatmap-today': cell.today }];
+          const attrs = { 'data-tip-date': cell.dateStr, 'data-tip-weekday': cell.weekday, 'data-tip-items': JSON.stringify(info), 'data-tip-future': cell.future ? 'true' : 'false', 'aria-label': label, style: `grid-column:${Math.floor(index / 7) + 2};grid-row:${index % 7 + 2}`, tabindex: cell.today ? 0 : -1 };
+          return primary ? <a href={primary.href} class:list={classes} {...attrs}>{cell.items.length > 1 && <i class="heatmap-multiple" aria-hidden="true" />}</a> : <span class:list={classes} {...attrs} />;
+        })}
+      </div>
+    ))}
   </div>
-</div>
+  <div class="heatmap-footer">
+    <div class="heatmap-legend">
+      {legendTracks.map((track) => <span><i class:list={['heatmap-legend-dot', getTrackStyle(track.id).dotClass]} />{track.shortName}</span>)}
+      <span><i class="heatmap-legend-dot heatmap-empty" />待打卡</span>
+      <span><i class="heatmap-legend-dot heatmap-multiple-legend"><i class="heatmap-multiple" /></i>多篇</span>
+    </div>
+    <p>点击已打卡格子直达笔记</p>
+  </div>
+  <div class="heatmap-tooltip" data-heatmap-tooltip role="tooltip" hidden />
+</section>
+<script>
+  import { initHeatmaps } from '../utils/heatmap-client';
+  initHeatmaps();
+  document.addEventListener('astro:page-load', initHeatmaps);
+</script>

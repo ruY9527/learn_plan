@@ -1,0 +1,41 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import DocView from '../../../components/DocView.astro';
+import { SITE_CONFIG, getTrack, getTrackStyle } from '../../../config/tracks';
+import { estimateReadingMinutes, withBase } from '../../../utils/helpers';
+import { getAllTopicDocs } from '../../../utils/topics';
+
+export async function getStaticPaths() {
+  const allDocs = await getAllTopicDocs();
+  return allDocs
+    .filter((d) => !d.isReadme)
+    .map((doc) => ({
+      params: { track: doc.trackId, slug: doc.slug },
+      props: { doc },
+    }));
+}
+
+const { doc } = Astro.props;
+const { Content, headings } = await render(doc.entry);
+const track = getTrack(doc.trackId);
+const style = getTrackStyle(doc.trackId);
+const mins = estimateReadingMinutes(doc.entry.body);
+---
+
+<BaseLayout title={`${doc.title} · ${track.shortName} · ${SITE_CONFIG.name}`} activeNav="topics" showReadProgress>
+  <DocView
+    title={doc.title}
+    subtitle={doc.summary}
+    badge={`${track.shortName} · ${doc.category}`}
+    badgeClass={style.badgeClass}
+    meta={`约 ${mins} 分钟阅读`}
+    tags={doc.tags}
+    backHref={withBase(`/topics/${doc.trackId}`)}
+    backLabel={`返回 ${track.name}`}
+    headings={headings}
+    rawBody={doc.entry.body}
+  >
+    <Content />
+  </DocView>
+</BaseLayout>

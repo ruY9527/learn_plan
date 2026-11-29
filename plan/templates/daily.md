@@ -1,11 +1,13 @@
 ---
 date: YYYY-MM-DD
-week: Week 1
-track: HSI-MSI # 可选：HSI-MSI | Agent | Review
-topic: 今日主题（例如：物理退化模型 Y=ZBS 与 X=RZ）
-summary: 一句话总结今日核心收获（将展示在博客首页卡片与搜索摘要中）
-tags: [HSI-MSI, 退化模型]
-status: draft # draft | generated | published
+track: hsi-msi                  # 可选：plan/tracks.json 中任意专题 id（如 hsi-msi | agent | dl-math | research-craft | review | misc）
+secondaryTracks: []             # 可选：跨界关联专题，如 [dl-math]
+type: study                     # study | paper | project | review | note
+week: Week 1                    # 可选：处于某阶段计划时填写，非计划学习可省略
+topic: 今日主题（例如：空间退化算子与 SRF 工程建模）
+summary: 一句话总结今日核心收获（≤60字，展示在首页卡片与搜索摘要中）
+tags: [关键词1, 关键词2]
+status: draft                   # draft | generated | published
 ---
 
 # YYYY-MM-DD｜今日学习记录
@@ -26,11 +28,11 @@ status: draft # draft | generated | published
 
 ### 2.2 代码实践 / 实验现象
 ```python
-# 在此贴核心代码片段或报错解决方式
+# 在此贴核心代码片段或验证脚本
 ```
 - 实验指标 / 对比图路径（相对路径，如 `../hsi_msi_fusion/assets/2026-11-28_residual.png`）：
 
-## 3. 费曼复盘（供 AI 生成小红书 / 抖音卡片的核心素材）
+## 3. 费曼复盘
 - **今日最大收获 1**：
 - **今日最大收获 2**：
 - **今日最大收获 3**：
@@ -41,8 +43,6 @@ status: draft # draft | generated | published
 <!-- 生成图片后保存至 assets/cards/YYYY-MM/YYYY-MM-DD_XX_功能.png，并用相对路径回写到此处，确保 GitHub 与 github.io 均可访问 -->
 <!-- 示例：![01 封面](../assets/cards/2026-11/2026-11-28_01_cover.png) -->
 
-## 5. 平台发布记录
-- [ ] 已生成 3:4 卡片（`assets/cards/YYYY-MM/`）并回写至本文件
-- [ ] 已 `git push` 同步至 GitHub 与在线博客
-- [ ] 小红书已发布
-- [ ] 抖音图文已发布
+## 5. 今日总结与思考
+- **底层脉络收束**：
+- **延伸思考与联想**：

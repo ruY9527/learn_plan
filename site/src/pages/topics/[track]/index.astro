@@ -1,0 +1,253 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import DocView from '../../../components/DocView.astro';
+import { SITE_CONFIG, TRACKS, getTrackStyle, resolveTrackId } from '../../../config/tracks';
+import { extractExcerpt, formatDate, getTypeLabel, hasEmbeddedCards, withBase } from '../../../utils/helpers';
+import { getAllTopicDocs } from '../../../utils/topics';
+
+export async function getStaticPaths() {
+  const [dailyRaw, allTopicDocs] = await Promise.all([getCollection('daily'), getAllTopicDocs()]);
+  const dailySorted = dailyRaw.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+  // Collect all registered tracks + any custom track IDs used in daily entries
+  const trackIds = new Set<string>(TRACKS.map((t) => t.id));
+  for (const e of dailySorted) {
+    trackIds.add(resolveTrackId(e.data.track));
+  }
+
+  return Array.from(trackIds).map((trackId) => {
+    const track = TRACKS.find((t) => t.id === trackId) || {
+      id: trackId,
+      name: trackId,
+      shortName: trackId,
+      status: 'evergreen' as const,
+      description: '自定义专题学习记录。',
+      dir: null,
+      theme: { color: 'slate' as const, gradient: ['#334155', '#64748B'] as [string, string], tint: '#F8FAFC' },
+    };
+
+    const docs = allTopicDocs.filter((d) => d.trackId === trackId);
+    const readmeDoc = docs.find((d) => d.isReadme) ?? null;
+    const subDocs = docs.filter((d) => !d.isReadme);
+    const relatedDaily = dailySorted.filter((e) => {
+      const mainId = resolveTrackId(e.data.track);
+      const secIds = (e.data.secondaryTracks || []).map(resolveTrackId);
+      return mainId === trackId || secIds.includes(trackId);
+    });
+
+    return {
+      params: { track: trackId },
+      props: { track, readmeDoc, subDocs, relatedDaily },
+    };
+  });
+}
+
+const { track, readmeDoc, subDocs, relatedDaily } = Astro.props;
+const style = getTrackStyle(track.id);
+const renderedReadme = readmeDoc ? await render(readmeDoc.entry) : null;
+---
+
+<BaseLayout title={`${track.name} · ${SITE_CONFIG.name}`} activeNav="topics" showReadProgress={!!renderedReadme}>
+  <!-- Topic Header -->
+  <section class="surface-card rounded-2xl p-6 sm:p-8 mb-6 relative overflow-hidden">
+    <div class:list={['h-1.5 w-20 rounded-full bg-gradient-to-r mb-4', style.barGradientClass]} />
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <a href={withBase('/topics')} class="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)]">
+            专题库
+          </a>
+          <span class="text-xs text-[var(--text-muted)]">/</span>
+          <span class:list={['px-2.5 py-0.5 rounded-full text-xs font-medium border', style.badgeClass]}>
+            {track.shortName}
+          </span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">{track.name}</h1>
+        <p class="text-sm text-[var(--text-secondary)] mt-2 max-w-2xl leading-relaxed">{track.description}</p>
+      </div>
+      <div class="flex items-center gap-3 shrink-0 text-xs font-mono text-[var(--text-muted)]">
+        <span class="px-3 py-1.5 rounded-xl bg-[var(--bg-subtle)]">{relatedDaily.length} 篇日志</span>
+        <span class="px-3 py-1.5 rounded-xl bg-[var(--bg-subtle)]">{subDocs.length} 篇沉淀</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sub-tabs -->
+  <div data-topic-tabs>
+  <div class="mb-5 flex flex-wrap items-center gap-2" id="topic-tabs">
+    <button
+      type="button"
+      data-tab="daily"
+      aria-pressed="true"
+      class="topic-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 cursor-pointer transition-colors"
+    >
+      关联每日学习 ({relatedDaily.length})
+    </button>
+    <button
+      type="button"
+      data-tab="docs"
+      aria-pressed="false"
+      class="topic-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors"
+    >
+      专题沉淀文档 ({subDocs.length})
+    </button>
+    {renderedReadme && (
+      <button
+        type="button"
+        data-tab="overview"
+        aria-pressed="false"
+        class="topic-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors"
+      >
+        专题总览与路线
+      </button>
+    )}
+  </div>
+
+  <!-- Tab 1: Related Daily -->
+  <div id="panel-daily" data-topic-panel="daily" class="topic-panel">
+    {relatedDaily.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {relatedDaily.map((entry) => {
+          const excerpt = entry.data.summary || extractExcerpt(entry.body, 110);
+          const withCards = hasEmbeddedCards(entry.body, entry.data.hasCards);
+          return (
+            <a
+              href={withBase(`/daily/${entry.id}`)}
+              class="group surface-card surface-card-hover rounded-2xl p-5 flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5 text-xs font-mono text-[var(--text-muted)]">
+                  <span>{getTypeLabel(entry.data.type)}{entry.data.week ? ` · ${entry.data.week}` : ''}</span>
+                  <span>{formatDate(entry.data.date)}</span>
+                </div>
+                <h2 class="text-base font-bold text-[var(--text-primary)] group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                  {entry.data.topic}
+                </h2>
+                {excerpt && (
+                  <p class="mt-2 text-xs sm:text-sm text-[var(--text-muted)] line-clamp-2 leading-relaxed">{excerpt}</p>
+                )}
+              </div>
+              <div class="mt-4 pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs text-[var(--text-muted)]">
+                <span>{withCards ? '含 3:4 知识卡片' : `状态：${entry.data.status}`}</span>
+                <span class="group-hover:text-indigo-600 dark:group-hover:text-indigo-400">阅读 →</span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    ) : (
+      <div class="surface-card rounded-2xl p-8 text-center text-sm text-[var(--text-muted)]">
+        该专题还没有每日学习日志。在 <code class="font-mono text-xs">daily/</code> 中新建笔记并设置 <code class="font-mono text-xs">track: {track.id}</code> 即可自动聚合到这里。
+      </div>
+    )}
+  </div>
+
+  <!-- Tab 2: Sub-docs -->
+  <div id="panel-docs" data-topic-panel="docs" class="topic-panel hidden">
+    {subDocs.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {subDocs.map((doc) => (
+          <a
+            href={doc.url}
+            class="group surface-card surface-card-hover rounded-2xl p-5 flex flex-col justify-between"
+          >
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-medium bg-[var(--bg-subtle)] text-[var(--text-muted)] mb-2.5">
+                {doc.category}
+              </span>
+              <h2 class="text-base font-bold text-[var(--text-primary)] group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                {doc.title}
+              </h2>
+              {doc.summary && (
+                <p class="mt-2 text-xs sm:text-sm text-[var(--text-muted)] line-clamp-2 leading-relaxed">{doc.summary}</p>
+              )}
+            </div>
+            <div class="mt-4 pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs text-[var(--text-muted)]">
+              <span class="font-mono">{doc.slug}</span>
+              <span class="group-hover:text-indigo-600 dark:group-hover:text-indigo-400">打开文档 →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="surface-card rounded-2xl p-8 text-center text-sm text-[var(--text-muted)]">
+        该专题下暂无常青沉淀文档（如论文精读、核心笔记、实验总表）。
+        {track.dir && (
+          <span>
+            可在仓库 <code class="font-mono text-xs">{track.dir}/</code> 目录下新建 Markdown 文件自动挂载。
+          </span>
+        )}
+      </div>
+    )}
+  </div>
+
+  <!-- Tab 3: Overview README -->
+  {renderedReadme && (
+    <div id="panel-overview" data-topic-panel="overview" class="topic-panel hidden">
+      <DocView
+        title={track.name}
+        subtitle={track.description}
+        badge="专题总览"
+        badgeClass={style.badgeClass}
+        backHref={withBase('/topics')}
+        backLabel="返回专题库"
+        headings={renderedReadme.headings}
+        rawBody={readmeDoc?.entry.body}
+      >
+        <renderedReadme.Content />
+      </DocView>
+    </div>
+  )}
+  </div>
+
+  <script is:inline>
+    document.querySelectorAll('[data-topic-tabs]').forEach((scope) => {
+    const tabBtns = scope.querySelectorAll('[data-tab]');
+    const panels = scope.querySelectorAll('[data-topic-panel]');
+    const activeCls =
+      'topic-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 cursor-pointer transition-colors';
+    const inactiveCls =
+      'topic-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors';
+
+    function activate(tabName) {
+      tabBtns.forEach((b) => {
+        const selected = b.getAttribute('data-tab') === tabName;
+        b.className = selected ? activeCls : inactiveCls;
+        b.setAttribute('aria-pressed', String(selected));
+      });
+      panels.forEach((p) => {
+        p.classList.toggle('hidden', p.getAttribute('data-topic-panel') !== tabName);
+      });
+    }
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const name = btn.getAttribute('data-tab');
+        if (name) activate(name);
+      });
+    });
+
+    // If no daily entries yet but overview exists, show overview by default
+    const dailyCount = scope.querySelectorAll('[data-topic-panel="daily"] a').length;
+    const hasOverview = !!scope.querySelector('[data-topic-panel="overview"]');
+    if (dailyCount === 0 && hasOverview) {
+      activate('overview');
+    }
+
+    function syncHash() {
+      let slug;
+      try { slug = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
+      const heading = Array.from(scope.querySelectorAll('[data-toc-content] h2[id], [data-toc-content] h3[id], [data-toc-content] h4[id], [data-toc-content] h5[id]'))
+        .find((heading) => heading.id === slug);
+      if (!heading) return;
+      const panel = heading.closest('[data-topic-panel]');
+      if (panel) activate(panel.getAttribute('data-topic-panel'));
+      requestAnimationFrame(() => heading.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    }
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    window.addEventListener('popstate', syncHash);
+    });
+  </script>
+</BaseLayout>

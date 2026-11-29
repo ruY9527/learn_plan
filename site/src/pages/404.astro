@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/tracks';
+import { withBase } from '../utils/helpers';
+---
+
+<BaseLayout title={`页面未找到 · ${SITE_CONFIG.name}`}>
+  <div class="surface-card rounded-2xl p-10 sm:p-14 text-center max-w-xl mx-auto my-8">
+    <div class="text-5xl font-bold font-mono bg-gradient-to-r from-indigo-500 via-cyan-500 to-emerald-500 bg-clip-text text-transparent">
+      404
+    </div>
+    <h1 class="text-xl sm:text-2xl font-bold text-[var(--text-primary)] mt-4">页面不存在或已迁移</h1>
+    <p class="text-sm text-[var(--text-muted)] mt-2">
+      你访问的学习笔记可能已归档到新的专题路径下，可以通过顶部 <kbd class="px-1.5 py-0.5 rounded bg-[var(--bg-subtle)] font-mono text-xs">Ctrl K</kbd> 全文搜索定位。
+    </p>
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+      <a
+        href={withBase('/')}
+        class="px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-indigo-500 text-sm font-medium hover:opacity-90 transition-opacity"
+      >
+        返回首页
+      </a>
+      <a
+        href={withBase('/topics')}
+        class="px-4 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors"
+      >
+        浏览专题库
+      </a>
+    </div>
+  </div>
+</BaseLayout>

@@ -2,7 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DocView from '../../components/DocView.astro';
-import { formatDate, getTrackStyle, withBase } from '../../utils/helpers';
+import { SITE_CONFIG, getTrackStyle, resolveTrackId } from '../../config/tracks';
+import { estimateReadingMinutes, formatDate, getTypeLabel, withBase } from '../../utils/helpers';
 
 export async function getStaticPaths() {
   const entries = (await getCollection('daily')).sort(
@@ -20,25 +21,36 @@ export async function getStaticPaths() {
 
 const { entry, newer, older } = Astro.props;
 const { Content, headings } = await render(entry);
+const trackId = resolveTrackId(entry.data.track);
 const style = getTrackStyle(entry.data.track);
+const mins = estimateReadingMinutes(entry.body);
+const metaParts = [
+  formatDate(entry.data.date),
+  getTypeLabel(entry.data.type),
+  entry.data.week,
+  `约 ${mins} 分钟阅读`,
+].filter(Boolean);
 ---
 
-<BaseLayout title={`${entry.data.topic} · LearnPlan`} activeNav="daily">
+<BaseLayout title={`${entry.data.topic} · ${SITE_CONFIG.name}`} activeNav="daily" showReadProgress>
   <DocView
     title={entry.data.topic}
     subtitle={entry.data.summary}
     badge={style.label}
+    badgeHref={withBase(`/topics/${trackId}`)}
     badgeClass={style.badgeClass}
-    meta={`${formatDate(entry.data.date)} · ${entry.data.week}`}
+    meta={metaParts.join(' · ')}
+    tags={entry.data.tags}
     backHref={withBase('/daily')}
     backLabel="返回每日学习列表"
     headings={headings}
+    rawBody={entry.body}
   >
     <Content />
   </DocView>
 
   {(newer || older) && (
-    <nav class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 xl:max-w-[calc(100%-264px)]">
+    <nav class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 xl:max-w-[calc(100%-312px)] 2xl:max-w-[calc(100%-332px)]">
       {older ? (
         <a href={withBase(`/daily/${older.id}`)} class="surface-card surface-card-hover rounded-2xl p-4 block">
           <span class="text-xs text-[var(--text-muted)]">← 上一篇</span>

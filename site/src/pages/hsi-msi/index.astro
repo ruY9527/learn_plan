@@ -1,49 +1,16 @@
 ---
-import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import DocView from '../../components/DocView.astro';
-import { extractFirstHeading, extractExcerpt, withBase } from '../../utils/helpers';
-
-const docs = await getCollection('hsiDocs');
-const readme = docs.find((d) => d.id.toLowerCase() === 'readme');
-const subDocs = docs.filter((d) => d.id.toLowerCase() !== 'readme');
-
-const rendered = readme ? await render(readme) : null;
+import { withBase } from '../../utils/helpers';
+const target = withBase('/topics/hsi-msi');
 ---
-
-<BaseLayout title="HSI-MSI 图像融合 · LearnPlan" activeNav="hsi">
-  {subDocs.length > 0 && (
-    <section class="mb-6">
-      <h2 class="text-sm font-semibold text-[var(--text-muted)] mb-3">论文精读与实验记录</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-        {subDocs.map((doc) => {
-          const title = doc.data.title || extractFirstHeading(doc.body, doc.id);
-          return (
-            <a
-              href={withBase(`/hsi-msi/${doc.id}`)}
-              class="surface-card surface-card-hover rounded-2xl p-4 block"
-            >
-              <span class="text-[11px] font-mono text-indigo-600 dark:text-indigo-400">
-                {doc.id.includes('experiments') ? '实验记录' : '论文笔记'}
-              </span>
-              <h3 class="text-sm font-semibold text-[var(--text-primary)] mt-1 line-clamp-1">{title}</h3>
-              <p class="text-xs text-[var(--text-muted)] mt-1.5 line-clamp-2">{extractExcerpt(doc.body, 75)}</p>
-            </a>
-          );
-        })}
-      </div>
-    </section>
-  )}
-
-  {rendered && (
-    <DocView
-      title="HSI-MSI 图像融合研究与探索计划"
-      badge="Primary Track · 主研究方向"
-      backHref={withBase('/')}
-      backLabel="返回首页"
-      headings={rendered.headings}
-    >
-      <rendered.Content />
-    </DocView>
-  )}
-</BaseLayout>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <link rel="canonical" href={target} />
+    <title>跳转到 HSI-MSI 专题</title>
+  </head>
+  <body>
+    <p>正在跳转到 <a href={target}>HSI-MSI 图像融合专题</a>...</p>
+  </body>
+</html>

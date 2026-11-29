@@ -1,0 +1,102 @@
+{
+  "site": {
+    "name": "LearnLog",
+    "subtitle": "个人科研与工程长期成长系统",
+    "description": "记录科研深耕、AI 工程、数学基础、论文写作与跨界探索的长期个人学习与知识沉淀站。",
+    "author": "ruY9527",
+    "repoUrl": "https://github.com/ruY9527/learn_plan",
+    "startDate": "2026-11-28"
+  },
+  "tracks": [
+    {
+      "id": "hsi-msi",
+      "aliases": ["HSI-MSI", "hsi_msi"],
+      "name": "HSI-MSI 图像融合",
+      "shortName": "HSI-MSI",
+      "status": "active",
+      "pinned": true,
+      "description": "高光谱与多光谱图像融合：物理退化建模、传统先验、深度展开、Transformer/Mamba 与前沿盲融合。",
+      "dir": "hsi_msi_fusion",
+      "theme": {
+        "color": "indigo",
+        "gradient": ["#4F46E5", "#06B6D4"],
+        "tint": "#EEF2FF"
+      }
+    },
+    {
+      "id": "agent",
+      "aliases": ["Agent", "AI Agent", "ai-agent"],
+      "name": "AI Agent 工程",
+      "shortName": "AI Agent",
+      "status": "active",
+      "pinned": true,
+      "description": "智能体底层范式、MCP/Skills 协议、上下文工程、编排评测与科研自动化实战。",
+      "dir": "ai_agent",
+      "theme": {
+        "color": "emerald",
+        "gradient": ["#059669", "#0D9488"],
+        "tint": "#ECFDF5"
+      }
+    },
+    {
+      "id": "dl-math",
+      "aliases": ["DL", "Math", "DL-Math"],
+      "name": "深度学习与数学基础",
+      "shortName": "DL & Math",
+      "status": "evergreen",
+      "pinned": false,
+      "description": "PyTorch/CUDA 底层机制、矩阵论、凸优化（ADMM/HQS）、信号处理与数值计算基础。",
+      "dir": "topics/dl_math",
+      "theme": {
+        "color": "sky",
+        "gradient": ["#0284C7", "#6366F1"],
+        "tint": "#F0F9FF"
+      }
+    },
+    {
+      "id": "research-craft",
+      "aliases": ["Paper", "Tools", "Writing"],
+      "name": "科研写作与工具链",
+      "shortName": "科研工具",
+      "status": "evergreen",
+      "pinned": false,
+      "description": "顶会论文写作、LaTeX 与科研绘图、Git/Linux/实验管理与自动化效率工作流。",
+      "dir": "topics/research_craft",
+      "theme": {
+        "color": "violet",
+        "gradient": ["#7C3AED", "#EC4899"],
+        "tint": "#F5F3FF"
+      }
+    },
+    {
+      "id": "review",
+      "aliases": ["Review"],
+      "name": "复盘与方法论",
+      "shortName": "复盘",
+      "status": "evergreen",
+      "pinned": false,
+      "description": "周报、月度干货合集、跨方向知识串联与阶段性成长复盘。",
+      "dir": null,
+      "theme": {
+        "color": "amber",
+        "gradient": ["#D97706", "#4F46E5"],
+        "tint": "#FFFBEB"
+      }
+    },
+    {
+      "id": "misc",
+      "aliases": ["Misc", "Note"],
+      "name": "随笔与跨界探索",
+      "shortName": "随笔",
+      "status": "evergreen",
+      "pinned": false,
+      "description": "读书笔记、灵感碎片、跨领域技术探索与非计划内学习记录。",
+      "dir": "topics/misc",
+      "theme": {
+        "color": "slate",
+        "gradient": ["#334155", "#64748B"],
+        "tint": "#F8FAFC"
+      }
+    }
+  ]
+}

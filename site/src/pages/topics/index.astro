@@ -1,0 +1,107 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG, TRACKS, getTrackStyle, resolveTrackId } from '../../config/tracks';
+import { formatDate, withBase } from '../../utils/helpers';
+import { getAllTopicDocs } from '../../utils/topics';
+
+const [dailyRaw, allTopicDocs] = await Promise.all([getCollection('daily'), getAllTopicDocs()]);
+const dailyEntries = dailyRaw.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const stats = new Map<string, { dailyCount: number; docCount: number; latestDate?: string }>();
+for (const t of TRACKS) {
+  stats.set(t.id, { dailyCount: 0, docCount: 0 });
+}
+
+for (const e of dailyEntries) {
+  const ds = formatDate(e.data.date);
+  const ids = Array.from(
+    new Set([resolveTrackId(e.data.track), ...(e.data.secondaryTracks || []).map(resolveTrackId)])
+  );
+  for (const id of ids) {
+    const s = stats.get(id) || { dailyCount: 0, docCount: 0 };
+    s.dailyCount++;
+    if (!s.latestDate || ds > s.latestDate) s.latestDate = ds;
+    stats.set(id, s);
+  }
+}
+
+for (const d of allTopicDocs) {
+  if (!d.isReadme) {
+    const s = stats.get(d.trackId) || { dailyCount: 0, docCount: 0 };
+    s.docCount++;
+    stats.set(d.trackId, s);
+  }
+}
+
+const groups = [
+  { key: 'active', title: '当前主攻专题（Active）', desc: '现阶段核心投入的研究与工程主线' },
+  { key: 'evergreen', title: '长期常驻专题（Evergreen）', desc: '跨周期持续积累的基础能力、方法论与探索' },
+  { key: 'archived', title: '已归档专题（Archived）', desc: '阶段性完成的专题沉淀' },
+] as const;
+---
+
+<BaseLayout title={`专题库 · ${SITE_CONFIG.name}`} activeNav="topics">
+  <header class="mb-8">
+    <span class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+      Knowledge Topics
+    </span>
+    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] mt-1">
+      学习专题库
+    </h1>
+    <p class="text-sm text-[var(--text-muted)] mt-1.5 max-w-2xl">
+      所有专题由 <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-[var(--bg-subtle)]">plan/tracks.json</code> 统一注册驱动，随时可扩展新的学科或技术方向，自动汇总专题沉淀文档与关联每日打卡。
+    </p>
+  </header>
+
+  <div class="space-y-9">
+    {groups.map((g) => {
+      const items = TRACKS.filter((t) => t.status === g.key);
+      if (items.length === 0) return null;
+      return (
+        <section>
+          <div class="mb-4">
+            <h2 class="text-lg font-bold text-[var(--text-primary)]">{g.title}</h2>
+            <p class="text-xs text-[var(--text-muted)] mt-0.5">{g.desc}</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {items.map((t) => {
+              const style = getTrackStyle(t.id);
+              const st = stats.get(t.id) || { dailyCount: 0, docCount: 0 };
+              return (
+                <a
+                  href={withBase(`/topics/${t.id}`)}
+                  class="group surface-card surface-card-hover rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden"
+                >
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-3.5">
+                      <div class:list={['h-1.5 w-16 rounded-full bg-gradient-to-r', style.barGradientClass]} />
+                      <span class:list={['px-2 py-0.5 rounded-full text-[11px] font-medium border', style.badgeClass]}>
+                        {t.shortName}
+                      </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-[var(--text-primary)] group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                      {t.name}
+                    </h3>
+                    <p class="text-xs sm:text-sm text-[var(--text-muted)] mt-2 leading-relaxed">
+                      {t.description}
+                    </p>
+                  </div>
+
+                  <div class="mt-5 pt-3.5 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs text-[var(--text-muted)]">
+                    <span class="font-mono">
+                      {st.dailyCount} 篇日志 · {st.docCount} 篇沉淀
+                    </span>
+                    <span class="font-medium group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                      {st.latestDate ? `最近 ${st.latestDate}` : '进入专题 →'}
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>

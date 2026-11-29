@@ -1,3 +1,8 @@
+import { getTrackStyle, resolveTrackId, type TrackStyle } from '../config/tracks';
+import { getReviewCounts } from './review';
+
+export { getTrackStyle, resolveTrackId, type TrackStyle };
+
 export function withBase(path: string): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const normalized = path.startsWith('/') ? path : `/${path}`;
@@ -5,11 +10,21 @@ export function withBase(path: string): string {
 }
 
 export function formatDate(date: Date | string): string {
+  if (typeof date === 'string') {
+    const m = date.match(/^(\d{4}-\d{2}-\d{2})/);
+    if (m) return m[1];
+  }
   const d = typeof date === 'string' ? new Date(date) : date;
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
+  const year = d.getUTCFullYear();
+  const month = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(d.getUTCDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
+}
+
+export function formatYearMonth(date: Date | string): string {
+  const ds = formatDate(date);
+  const [y, m] = ds.split('-');
+  return `${y} 年 ${Number(m)} 月`;
 }
 
 export function extractFirstHeading(body: string | undefined, fallback: string): string {
@@ -25,6 +40,7 @@ export function extractExcerpt(body: string | undefined, maxLen = 110): string {
     .replace(/^#+\s+.*$/gm, '')
     .replace(/```[\s\S]*?```/g, '')
     .replace(/\$\$[\s\S]*?\$\$/g, '[公式]')
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
     .replace(/[*_`>#-]/g, ' ')
     .replace(/\s+/g, ' ')
@@ -32,34 +48,66 @@ export function extractExcerpt(body: string | undefined, maxLen = 110): string {
   return cleaned.length > maxLen ? `${cleaned.slice(0, maxLen)}…` : cleaned;
 }
 
-export interface TrackStyle {
-  label: string;
-  badgeClass: string;
-  dotClass: string;
+export function stripMarkdownForSearch(body: string | undefined): string {
+  if (!body) return '';
+  return body
+    .replace(/^---[\s\S]*?---/, '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[([^\]]*)\]\([^)]+\)/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/[#*_`>|]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
-export function getTrackStyle(track: string): TrackStyle {
-  switch (track) {
-    case 'HSI-MSI':
-      return {
-        label: 'HSI-MSI 融合',
-        badgeClass:
-          'bg-indigo-50 text-indigo-700 border-indigo-200/80 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-400/25',
-        dotClass: 'bg-indigo-500 dark:bg-indigo-400',
-      };
-    case 'Agent':
-      return {
-        label: 'AI Agent',
-        badgeClass:
-          'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25',
-        dotClass: 'bg-emerald-500 dark:bg-emerald-400',
-      };
-    default:
-      return {
-        label: '双线复盘',
-        badgeClass:
-          'bg-amber-50 text-amber-700 border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/25',
-        dotClass: 'bg-amber-500 dark:bg-amber-400',
-      };
+export function countEffectiveWords(body: string | undefined): number {
+  if (!body) return 0;
+  const text = stripMarkdownForSearch(body);
+  const cjk = (text.match(/[\u4e00-\u9fff]/g) || []).length;
+  const latin = (text.replace(/[\u4e00-\u9fff]/g, ' ').match(/[A-Za-z0-9_]+/g) || []).length;
+  return cjk + latin;
+}
+
+export function estimateReadingMinutes(body: string | undefined): number {
+  const words = countEffectiveWords(body);
+  return Math.max(1, Math.round(words / 320));
+}
+
+export function hasEmbeddedCards(body: string | undefined, flag?: boolean): boolean {
+  if (typeof flag === 'boolean') return flag;
+  if (!body) return false;
+  return /\.\.\/assets\/cards\/.+\.png/i.test(body);
+}
+
+const TYPE_LABELS: Record<string, string> = {
+  study: '深度学习',
+  paper: '论文精读',
+  project: '项目实战',
+  review: '复盘总结',
+  note: '随笔笔记',
+};
+
+export function getTypeLabel(type: string | undefined): string {
+  if (!type) return '深度学习';
+  return TYPE_LABELS[type] ?? type;
+}
+
+export function computeStreak(dateStrings: string[]): number {
+  const unique = Array.from(new Set(dateStrings)).sort().reverse();
+  if (unique.length === 0) return 0;
+  let streak = 1;
+  for (let i = 1; i < unique.length; i++) {
+    const prev = new Date(`${unique[i - 1]}T00:00:00Z`).getTime();
+    const curr = new Date(`${unique[i]}T00:00:00Z`).getTime();
+    if (prev - curr === 86400000) {
+      streak++;
+    } else {
+      break;
+    }
   }
+  return streak;
+}
+
+export function countPendingReviewItems(body: string | undefined, today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()), mode: 'pending' | 'due' = 'pending'): number {
+  return getReviewCounts(body, today)[mode];
 }

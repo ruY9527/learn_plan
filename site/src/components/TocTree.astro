@@ -1,0 +1,54 @@
+---
+import type { TocNode } from '../utils/toc';
+
+interface Props {
+  nodes: TocNode[];
+  nested?: boolean;
+  collapsed?: boolean;
+}
+
+const { nodes, nested = false, collapsed = false } = Astro.props;
+const badges = [
+  { key: 'math', label: '∑', title: '本节含公式' },
+  { key: 'code', label: '</>', title: '本节含代码块' },
+  { key: 'table', label: '⊞', title: '本节含表格' },
+  { key: 'image', label: 'IMG', title: '本节含图片' },
+] as const;
+---
+
+<ul class:list={['toc-tree', { 'toc-children': nested }]} data-toc-children={nested || undefined} hidden={collapsed}>
+  {nodes.map((node) => {
+    // Show all H2–H4 entries initially; H5 branches remain available on demand.
+    const childrenCollapsed = node.children.length > 0 && node.children.every((child) => child.depth === 5);
+    return (
+    <li data-toc-node={node.slug} data-depth={node.depth}>
+      <div class="toc-row" data-toc-row>
+        {node.children.length > 0 ? (
+          <button
+            type="button"
+            class="toc-toggle"
+            data-toc-toggle
+            aria-expanded={childrenCollapsed ? 'false' : 'true'}
+            aria-label={`${childrenCollapsed ? '展开' : '折叠'}：${node.text}`}
+            title="展开或折叠子节"
+          >
+            <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none">
+              <path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        ) : <span class="toc-toggle-space" aria-hidden="true" />}
+        <a href={`#${node.slug}`} data-toc-link data-slug={node.slug} class="toc-link" title={node.text}>
+          <span class="line-clamp-2 min-w-0 flex-1">{node.text}</span>
+          <span class="toc-meta">
+            {node.descendantCount > 0 && <span class="toc-count" title={`共 ${node.descendantCount} 个子节`}>{node.descendantCount}</span>}
+            {badges.filter((badge) => node.badges[badge.key]).map((badge) => (
+              <span class="toc-badge" data-toc-badge={badge.key} title={badge.title} aria-label={badge.title}>{badge.label}</span>
+            ))}
+          </span>
+        </a>
+      </div>
+      {node.children.length > 0 && <Astro.self nodes={node.children} nested collapsed={childrenCollapsed} />}
+    </li>
+    );
+  })}
+</ul>

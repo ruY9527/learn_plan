@@ -1,4 +1,4 @@
-name: Deploy LearnPlan Blog to GitHub Pages
+name: Deploy LearnLog to GitHub Pages
 
 on:
   push:
@@ -34,6 +34,9 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
+
+      - name: Check repository assets and links
+        run: node scripts/check_repo.mjs
 
       - name: Build Astro static site
         working-directory: ./site

@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DocView from '../components/DocView.astro';
+import { SITE_CONFIG } from '../config/tracks';
 import { withBase } from '../utils/helpers';
 
 const docs = await getCollection('planDocs');
@@ -12,40 +13,46 @@ const renderedPlan = planDoc ? await render(planDoc) : null;
 const renderedReview = reviewDoc ? await render(reviewDoc) : null;
 ---
 
-<BaseLayout title="12 周双线学习计划 · LearnPlan" activeNav="plan">
+<BaseLayout title={`计划与复习池 · ${SITE_CONFIG.name}`} activeNav="plan" showReadProgress>
+  <div data-plan-tabs>
   <div class="mb-5 flex flex-wrap items-center gap-2">
     <button
       type="button"
       id="tab-plan"
+      data-plan-tab="plan"
+      aria-pressed="true"
       class="px-4 py-2 rounded-xl text-sm font-medium border border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 cursor-pointer transition-colors"
     >
-      12 周学习路线图
+      阶段学习路线图
     </button>
     <button
       type="button"
       id="tab-review"
+      data-plan-tab="review"
+      aria-pressed="false"
       class="px-4 py-2 rounded-xl text-sm font-medium border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors"
     >
       难点与四轮复习池
     </button>
   </div>
 
-  <div id="panel-plan">
+  <div id="panel-plan" data-plan-panel="plan">
     {renderedPlan && (
       <DocView
-        title="12 周双线科研学习计划"
-        subtitle="2 周奠基 + 第 3 周起 4+2+1 周内分块节奏"
+        title="阶段学习路线图"
+        subtitle="当前主攻周期的详细目标、论文与工程里程碑"
         badge="Roadmap"
         backHref={withBase('/')}
         backLabel="返回首页"
         headings={renderedPlan.headings}
+        rawBody={planDoc?.body}
       >
         <renderedPlan.Content />
       </DocView>
     )}
   </div>
 
-  <div id="panel-review" class="hidden">
+  <div id="panel-review" data-plan-panel="review" class="hidden">
     {renderedReview && (
       <DocView
         title="难点与四轮复习池"
@@ -55,35 +62,62 @@ const renderedReview = reviewDoc ? await render(reviewDoc) : null;
         backHref={withBase('/')}
         backLabel="返回首页"
         headings={renderedReview.headings}
+        rawBody={reviewDoc?.body}
       >
         <renderedReview.Content />
       </DocView>
     )}
   </div>
+  </div>
 
   <script is:inline>
-    const tabPlan = document.getElementById('tab-plan');
-    const tabReview = document.getElementById('tab-review');
-    const panelPlan = document.getElementById('panel-plan');
-    const panelReview = document.getElementById('panel-review');
+    document.querySelectorAll('[data-plan-tabs]').forEach((scope) => {
+    const tabPlan = scope.querySelector('[data-plan-tab="plan"]');
+    const tabReview = scope.querySelector('[data-plan-tab="review"]');
+    const panelPlan = scope.querySelector('[data-plan-panel="plan"]');
+    const panelReview = scope.querySelector('[data-plan-panel="review"]');
 
     const activeCls =
       'px-4 py-2 rounded-xl text-sm font-medium border border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 cursor-pointer transition-colors';
     const inactiveCls =
       'px-4 py-2 rounded-xl text-sm font-medium border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors';
 
-    tabPlan?.addEventListener('click', () => {
-      tabPlan.className = activeCls;
-      if (tabReview) tabReview.className = inactiveCls;
-      panelPlan?.classList.remove('hidden');
-      panelReview?.classList.add('hidden');
-    });
+    function switchTab(mode, updateHash = true, resetScroll = true) {
+      const isReview = mode === 'review';
+      if (tabPlan) tabPlan.className = isReview ? inactiveCls : activeCls;
+      if (tabReview) tabReview.className = isReview ? activeCls : inactiveCls;
+      tabPlan?.setAttribute('aria-pressed', String(!isReview));
+      tabReview?.setAttribute('aria-pressed', String(isReview));
+      panelPlan?.classList.toggle('hidden', isReview);
+      panelReview?.classList.toggle('hidden', !isReview);
+      if (updateHash) {
+        history.replaceState(null, '', isReview ? '#review' : '#plan');
+      }
+      if (resetScroll) window.scrollTo({ top: 0, behavior: 'instant' });
+    }
 
-    tabReview?.addEventListener('click', () => {
-      if (tabPlan) tabPlan.className = inactiveCls;
-      tabReview.className = activeCls;
-      panelPlan?.classList.add('hidden');
-      panelReview?.classList.remove('hidden');
+    tabPlan?.addEventListener('click', () => switchTab('plan'));
+    tabReview?.addEventListener('click', () => switchTab('review'));
+
+    function syncHash() {
+      let slug;
+      try { slug = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
+      if (slug.toLowerCase() === 'review') {
+        switchTab('review', false);
+      } else if (slug.toLowerCase() === 'plan') {
+        switchTab('plan', false);
+      } else {
+        const heading = Array.from(scope.querySelectorAll('[data-toc-content] h2[id], [data-toc-content] h3[id], [data-toc-content] h4[id], [data-toc-content] h5[id]'))
+          .find((heading) => heading.id === slug);
+        if (!heading) return;
+        const panel = heading.closest('[data-plan-panel]');
+        switchTab(panel?.getAttribute('data-plan-panel'), false, false);
+        requestAnimationFrame(() => heading.scrollIntoView({ block: 'start', behavior: 'instant' }));
+      }
+    }
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    window.addEventListener('popstate', syncHash);
     });
   </script>
 </BaseLayout>

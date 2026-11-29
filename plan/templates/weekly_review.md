@@ -1,15 +1,20 @@
 ---
 date: YYYY-MM-DD
-week: Week 1
-track: Review
+track: review
+type: review
+week: Week X
+topic: Week X｜成长周报与难点复盘
+summary: 本周各专题核心进展、3 个硬核收获、难点池扫尾与下周 3 个核心目标。
+tags: [周复盘, 难点池]
+status: draft
 ---
 
-# Week X｜双线成长周报（HSI-MSI + Agent）
+# Week X｜成长周报与难点复盘
 
 ## 1. 本周进度盘点
-- **HSI-MSI 图像融合完成项**：
+- **主攻专题完成项**：
   - 
-- **AI Agent 完成项**：
+- **其他专题 / 跨界收获**：
   - 
 - **本周产出卡片篇数**：`/ 7`
 
@@ -19,8 +24,8 @@ track: Review
 3. 
 
 ## 3. 难点复习（扫尾）
-- [ ] 已回看本周 6 天的知识卡片
-- [ ] 已将模糊项登记至 `REVIEW_POOL.md`
+- [ ] 已回看本周全部知识卡片
+- [ ] 已将模糊项登记至 `plan/REVIEW_POOL.md`
 
 ## 4. 下周核心目标（只定 3 件最重要的事）
 1. [ ] 

@@ -2,40 +2,54 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 const daily = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: '../daily' }),
+  loader: glob({ pattern: ['**/*.md', '!**/*_template.md'], base: '../daily' }),
   schema: z.object({
     date: z.coerce.date(),
-    week: z.string().default('Week 1'),
-    track: z.enum(['HSI-MSI', 'Agent', 'Review']).default('HSI-MSI'),
+    week: z.string().optional(),
+    track: z.string().default('misc'),
+    secondaryTracks: z.array(z.string()).default([]),
+    type: z.enum(['study', 'paper', 'project', 'review', 'note']).default('study'),
     topic: z.string(),
     summary: z.string().optional(),
     tags: z.array(z.string()).default([]),
+    duration: z.number().optional(),
+    hasCards: z.boolean().optional(),
     status: z.enum(['draft', 'generated', 'published']).default('draft'),
   }),
 });
 
-const hsiDocs = defineCollection({
-  loader: glob({
-    pattern: ['README.md', 'papers/*.md', 'experiments/*.md'],
-    base: '../hsi_msi_fusion',
-  }),
-  schema: z.object({
+const topicDocSchema = z
+  .object({
     title: z.string().optional(),
+    summary: z.string().optional(),
+    category: z.string().optional(),
     date: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
-  }).passthrough(),
+  })
+  .passthrough();
+
+const hsiDocs = defineCollection({
+  loader: glob({
+    pattern: ['README.md', 'papers/*.md', 'experiments/*.md', '!**/*_template.md'],
+    base: '../hsi_msi_fusion',
+  }),
+  schema: topicDocSchema,
 });
 
 const agentDocs = defineCollection({
   loader: glob({
-    pattern: ['README.md', 'notes/*.md'],
+    pattern: ['README.md', 'notes/*.md', 'projects/*.md', 'evals/*.md', '!**/*_template.md'],
     base: '../ai_agent',
   }),
-  schema: z.object({
-    title: z.string().optional(),
-    date: z.coerce.date().optional(),
-    tags: z.array(z.string()).default([]),
-  }).passthrough(),
+  schema: topicDocSchema,
+});
+
+const topicDocs = defineCollection({
+  loader: glob({
+    pattern: ['**/*.md', '!**/*_template.md'],
+    base: '../topics',
+  }),
+  schema: topicDocSchema,
 });
 
 const planDocs = defineCollection({
@@ -46,4 +60,4 @@ const planDocs = defineCollection({
   schema: z.object({}).passthrough(),
 });
 
-export const collections = { daily, hsiDocs, agentDocs, planDocs };
+export const collections = { daily, hsiDocs, agentDocs, topicDocs, planDocs };

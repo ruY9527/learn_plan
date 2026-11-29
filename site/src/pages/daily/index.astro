@@ -1,71 +1,165 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatDate, getTrackStyle, extractExcerpt, withBase } from '../../utils/helpers';
+import { SITE_CONFIG, TRACKS, getTrackStyle, resolveTrackId } from '../../config/tracks';
+import {
+  extractExcerpt,
+  formatDate,
+  formatYearMonth,
+  getTypeLabel,
+  hasEmbeddedCards,
+  withBase,
+} from '../../utils/helpers';
 
 const entries = (await getCollection('daily')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime()
 );
+
+// Build filterable track list: pinned + any track that has entries
+const usedTrackIds = new Set<string>();
+for (const e of entries) {
+  usedTrackIds.add(resolveTrackId(e.data.track));
+  for (const s of e.data.secondaryTracks || []) usedTrackIds.add(resolveTrackId(s));
+}
+const filterTracks = TRACKS.filter((t) => t.pinned || usedTrackIds.has(t.id));
+
+const typeOptions = [
+  { key: 'all', label: '全部类型' },
+  { key: 'study', label: '深度学习' },
+  { key: 'paper', label: '论文精读' },
+  { key: 'project', label: '项目实战' },
+  { key: 'review', label: '复盘总结' },
+  { key: 'note', label: '随笔笔记' },
+];
 ---
 
-<BaseLayout title="每日学习时间线 · LearnPlan" activeNav="daily">
-  <header class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-    <div>
-      <span class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Daily Learning Stream</span>
-      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] mt-1">每日学习记录</h1>
-      <p class="text-sm text-[var(--text-muted)] mt-1">共记录 {entries.length} 天学习笔记，支持按方向即时筛选</p>
-    </div>
-
-    <!-- Track filter pills -->
-    <div class="flex flex-wrap items-center gap-2" id="track-filters">
-      <button type="button" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-medium border border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 cursor-pointer transition-colors">
-        全部 ({entries.length})
-      </button>
-      <button type="button" data-filter="HSI-MSI" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors">
-        HSI-MSI 融合
-      </button>
-      <button type="button" data-filter="Agent" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors">
-        AI Agent
-      </button>
-      <button type="button" data-filter="Review" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors">
-        双线复盘
-      </button>
-    </div>
+<BaseLayout title={`每日学习 · ${SITE_CONFIG.name}`} activeNav="daily">
+  <header class="mb-6">
+    <span class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+      Daily Learning Stream
+    </span>
+    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] mt-1">
+      每日学习记录
+    </h1>
+    <p class="text-sm text-[var(--text-muted)] mt-1">
+      共沉淀 {entries.length} 篇学习笔记，支持按专题、内容类型与 3:4 卡片即时组合筛选
+    </p>
   </header>
 
+  <!-- Multi-dimensional Filter Bar -->
+  <section class="surface-card rounded-2xl p-4 sm:p-5 mb-6 space-y-3">
+    <div class="flex flex-wrap items-center gap-2" id="track-filters">
+      <span class="text-xs font-medium text-[var(--text-muted)] mr-1">专题：</span>
+      <button
+        type="button"
+        data-track-filter="all"
+        class="track-btn active px-3 py-1.5 rounded-xl text-xs font-medium border border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 cursor-pointer transition-colors"
+      >
+        全部 ({entries.length})
+      </button>
+      {filterTracks.map((t) => (
+        <button
+          type="button"
+          data-track-filter={t.id}
+          class="track-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors"
+        >
+          {t.shortName}
+        </button>
+      ))}
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border-subtle)]">
+      <div class="flex flex-wrap items-center gap-1.5" id="type-filters">
+        <span class="text-xs font-medium text-[var(--text-muted)] mr-1">类型：</span>
+        {typeOptions.map((opt, idx) => (
+          <button
+            type="button"
+            data-type-filter={opt.key}
+            class:list={[
+              'type-btn px-2.5 py-1 rounded-lg text-xs font-medium border cursor-pointer transition-colors',
+              idx === 0
+                ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300'
+                : 'border-transparent bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
+            ]}
+          >
+            {opt.label}
+          </button>
+        ))}
+      </div>
+
+      <label class="inline-flex items-center gap-2 text-xs text-[var(--text-secondary)] cursor-pointer select-none">
+        <input id="cards-only-toggle" type="checkbox" class="rounded accent-indigo-600" />
+        仅看含 3:4 卡片
+      </label>
+    </div>
+  </section>
+
+  <!-- Cards Grid -->
   <div id="daily-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
     {entries.map((entry) => {
+      const mainTrackId = resolveTrackId(entry.data.track);
+      const allTracks = Array.from(
+        new Set([mainTrackId, ...(entry.data.secondaryTracks || []).map(resolveTrackId)])
+      ).join(',');
       const style = getTrackStyle(entry.data.track);
       const excerpt = entry.data.summary || extractExcerpt(entry.body, 120);
+      const withCards = hasEmbeddedCards(entry.body, entry.data.hasCards);
       return (
         <a
           href={withBase(`/daily/${entry.id}`)}
-          data-track={entry.data.track}
+          data-tracks={allTracks}
+          data-type={entry.data.type}
+          data-cards={withCards ? '1' : '0'}
           class="daily-card group surface-card surface-card-hover rounded-2xl p-5 sm:p-6 flex flex-col justify-between"
         >
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div class="flex items-center gap-2">
                 <span class:list={['inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium border', style.badgeClass]}>
-                  <span class:list={['w-1.5 h-1.5 rounded-full', style.dotClass]}></span>
-                  {style.label}
+                  <span class:list={['w-1.5 h-1.5 rounded-full', style.dotClass]} />
+                  {style.shortName}
                 </span>
-                <span class="text-xs font-mono text-[var(--text-muted)]">{entry.data.week}</span>
+                <span class="text-xs font-mono text-[var(--text-muted)]">
+                  {getTypeLabel(entry.data.type)}
+                  {entry.data.week ? ` · ${entry.data.week}` : ''}
+                </span>
               </div>
               <span class="text-xs font-mono text-[var(--text-muted)]">{formatDate(entry.data.date)}</span>
             </div>
+
             <h2 class="text-base sm:text-lg font-bold text-[var(--text-primary)] group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug">
               {entry.data.topic}
             </h2>
+
             {excerpt && (
               <p class="mt-2.5 text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed line-clamp-3">
                 {excerpt}
               </p>
             )}
+
+            {entry.data.tags && entry.data.tags.length > 0 && (
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                {entry.data.tags.slice(0, 4).map((tag) => (
+                  <span class="text-[11px] px-2 py-0.5 rounded-md bg-[var(--bg-subtle)] text-[var(--text-muted)]">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
+
           <div class="mt-4 pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs text-[var(--text-muted)]">
-            <span>状态：{entry.data.status}</span>
-            <span class="font-medium group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">查看详情 →</span>
+            <div class="flex items-center gap-2">
+              <span>{formatYearMonth(entry.data.date)}</span>
+              {withCards && (
+                <span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300 font-mono text-[11px]">
+                  3:4 卡片
+                </span>
+              )}
+            </div>
+            <span class="font-medium group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              查看详情 →
+            </span>
           </div>
         </a>
       );
@@ -73,32 +167,67 @@ const entries = (await getCollection('daily')).sort(
   </div>
 
   <p id="empty-filter-msg" class="hidden text-center py-12 text-sm text-[var(--text-muted)] surface-card rounded-2xl mt-4">
-    该方向暂时还没有每日记录，完成对应周次学习后将自动出现在这里。
+    当前筛选条件下暂无笔记，试试切换其他专题或重置筛选。
   </p>
 
   <script is:inline>
-    const buttons = document.querySelectorAll('.filter-btn');
+    const trackBtns = document.querySelectorAll('.track-btn');
+    const typeBtns = document.querySelectorAll('.type-btn');
+    const cardsToggle = document.getElementById('cards-only-toggle');
     const cards = document.querySelectorAll('.daily-card');
     const emptyMsg = document.getElementById('empty-filter-msg');
 
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.getAttribute('data-filter');
-        buttons.forEach((b) => {
-          b.className =
-            'filter-btn px-3.5 py-1.5 rounded-xl text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors';
-        });
-        btn.className =
-          'filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-medium border border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 cursor-pointer transition-colors';
+    let selectedTrack = 'all';
+    let selectedType = 'all';
+    let onlyCards = false;
 
-        let visible = 0;
-        cards.forEach((card) => {
-          const match = target === 'all' || card.getAttribute('data-track') === target;
-          card.classList.toggle('hidden', !match);
-          if (match) visible++;
-        });
-        emptyMsg?.classList.toggle('hidden', visible > 0);
+    const trackActive =
+      'track-btn active px-3 py-1.5 rounded-xl text-xs font-medium border border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 cursor-pointer transition-colors';
+    const trackInactive =
+      'track-btn px-3 py-1.5 rounded-xl text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors';
+
+    const typeActive =
+      'type-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300 cursor-pointer transition-colors';
+    const typeInactive =
+      'type-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-transparent bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer transition-colors';
+
+    function applyFilters() {
+      let visible = 0;
+      cards.forEach((card) => {
+        const tracks = (card.getAttribute('data-tracks') || '').split(',');
+        const type = card.getAttribute('data-type') || 'study';
+        const hasCards = card.getAttribute('data-cards') === '1';
+
+        const okTrack = selectedTrack === 'all' || tracks.includes(selectedTrack);
+        const okType = selectedType === 'all' || type === selectedType;
+        const okCards = !onlyCards || hasCards;
+
+        const match = okTrack && okType && okCards;
+        card.classList.toggle('hidden', !match);
+        if (match) visible++;
       });
+      emptyMsg?.classList.toggle('hidden', visible > 0);
+    }
+
+    trackBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedTrack = btn.getAttribute('data-track-filter') || 'all';
+        trackBtns.forEach((b) => (b.className = b === btn ? trackActive : trackInactive));
+        applyFilters();
+      });
+    });
+
+    typeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedType = btn.getAttribute('data-type-filter') || 'all';
+        typeBtns.forEach((b) => (b.className = b === btn ? typeActive : typeInactive));
+        applyFilters();
+      });
+    });
+
+    cardsToggle?.addEventListener('change', (e) => {
+      onlyCards = !!e.target.checked;
+      applyFilters();
     });
   </script>
 </BaseLayout>

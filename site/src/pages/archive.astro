@@ -1,0 +1,112 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG, getTrackStyle } from '../config/tracks';
+import { formatDate, withBase } from '../utils/helpers';
+import { getAllTopicDocs } from '../utils/topics';
+
+const [dailyRaw, topicDocs] = await Promise.all([getCollection('daily'), getAllTopicDocs()]);
+const dailyEntries = dailyRaw.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+// Group daily entries by year -> month
+const byYear = new Map<string, typeof dailyEntries>();
+for (const e of dailyEntries) {
+  const year = formatDate(e.data.date).slice(0, 4);
+  const list = byYear.get(year) || [];
+  list.push(e);
+  byYear.set(year, list);
+}
+
+// Aggregate tag counts across both daily and topicDocs
+const tagCounts = new Map<string, number>();
+for (const e of dailyEntries) {
+  for (const t of e.data.tags || []) {
+    const clean = t.trim();
+    if (clean) tagCounts.set(clean, (tagCounts.get(clean) || 0) + 1);
+  }
+}
+for (const d of topicDocs) {
+  for (const t of d.tags || []) {
+    const clean = t.trim();
+    if (clean) tagCounts.set(clean, (tagCounts.get(clean) || 0) + 1);
+  }
+}
+const sortedTags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1]);
+---
+
+<BaseLayout title={`归档与标签 · ${SITE_CONFIG.name}`} activeNav="archive">
+  <header class="mb-8">
+    <span class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+      Archive &amp; Tags
+    </span>
+    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] mt-1">
+      时间归档与标签云
+    </h1>
+    <p class="text-sm text-[var(--text-muted)] mt-1">
+      跨专题串联所有学习记录：共 {dailyEntries.length} 篇日志、{sortedTags.length} 个标签
+    </p>
+  </header>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- Left: Timeline Archive -->
+    <div class="lg:col-span-8 space-y-6">
+      {Array.from(byYear.entries()).map(([year, list]) => (
+        <section class="surface-card rounded-2xl p-6">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-[var(--border-subtle)]">
+            <h2 class="text-lg font-bold font-mono text-[var(--text-primary)]">{year}</h2>
+            <span class="text-xs font-mono text-[var(--text-muted)]">{list.length} 篇</span>
+          </div>
+          <ul class="space-y-3">
+            {list.map((entry) => {
+              const s = getTrackStyle(entry.data.track);
+              return (
+                <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-1.5">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="text-xs font-mono text-[var(--text-muted)] shrink-0">
+                      {formatDate(entry.data.date)}
+                    </span>
+                    <a
+                      href={withBase(`/daily/${entry.id}`)}
+                      class="text-sm font-medium text-[var(--text-primary)] hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors truncate"
+                    >
+                      {entry.data.topic}
+                    </a>
+                  </div>
+                  <span class:list={['inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium border shrink-0 w-max', s.badgeClass]}>
+                    <span class:list={['w-1.5 h-1.5 rounded-full', s.dotClass]} />
+                    {s.shortName}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    <!-- Right: Tag Cloud -->
+    <aside class="lg:col-span-4">
+      <div class="surface-card rounded-2xl p-6 sticky top-22">
+        <h2 class="text-base font-bold text-[var(--text-primary)] mb-1">标签索引</h2>
+        <p class="text-xs text-[var(--text-muted)] mb-4">点击任意标签，跨专题查看所有相关笔记</p>
+        {sortedTags.length > 0 ? (
+          <div class="flex flex-wrap gap-2">
+            {sortedTags.map(([tag, count]) => (
+              <a
+                href={withBase(`/tags/${encodeURIComponent(tag)}`)}
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 text-[var(--text-secondary)] hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
+              >
+                <span>#{tag}</span>
+                <span class="font-mono text-[10px] text-[var(--text-muted)]">{count}</span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p class="text-xs text-[var(--text-muted)]">
+            还没有文章带有 <code class="font-mono">tags</code> 字段，在 Frontmatter 中添加后会自动出现在这里。
+          </p>
+        )}
+      </div>
+    </aside>
+  </div>
+</BaseLayout>

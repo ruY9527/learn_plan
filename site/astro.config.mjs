@@ -1,7 +1,14 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import { remarkRewriteRepoLinks } from './src/plugins/remark-rewrite-links.mjs';
+import { rehypeCardGallery } from './src/plugins/rehype-card-gallery.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(__dirname, '..');
 
 export default defineConfig({
   site: 'https://ruY9527.github.io',
@@ -10,8 +17,8 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   markdown: {
-    remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex],
+    remarkPlugins: [remarkMath, [remarkRewriteRepoLinks, { base: '/learn_plan', repoRoot }]],
+    rehypePlugins: [rehypeKatex, rehypeCardGallery],
     shikiConfig: {
       themes: {
         light: 'github-light',
