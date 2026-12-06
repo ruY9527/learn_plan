@@ -7,7 +7,8 @@ type: study
 topic: Day 5 - HSI-MSI 主流基准数据集（CAVE / Harvard / Pavia / Chikusei / Houston）与统一数据加载器
 summary: 系统梳理五大高光谱基准数据集的传感器、波段范围、存储格式与配对 SRF 口径，并用最小代码跑通统一加载规范。
 tags: [HSI-MSI, 基准数据集, CAVE, PaviaU, 数据加载]
-status: draft
+status: generated
+hasCards: true
 ---
 
 # 2026-12-02｜今日学习记录
@@ -181,8 +182,34 @@ print("all assertions passed")
 - **一句话总结（可做封面副标题）**：
 
 ## 4. 今日知识卡片预览
-<!-- 生成图片后保存至 assets/cards/YYYY-MM/YYYY-MM-DD_XX_功能.png，并用相对路径回写到此处，确保 GitHub 与 github.io 均可访问 -->
-<!-- 示例：![01 封面](../assets/cards/2026-11/2026-11-28_01_cover.png) -->
+
+共 6 张，均为 1080 × 1440 像素（3:4），以学术白、靛蓝与青蓝为统一视觉主题。
+
+![01 五套数据，五套口径](../assets/cards/2026-12/2026-12-02_01_cover.png)
+
+*01｜跨论文比较失效多半不是算法差异，而是数据集口径不同。*
+
+![02 五套数据的硬件出身](../assets/cards/2026-12/2026-12-02_02_table.png)
+
+*02｜仿真用 Nikon D700、实拍用 ROSIS-03 与 CASI-1500，SRF 不能通用。*
+
+![03 轴序反了，图还是能画的](../assets/cards/2026-12/2026-12-02_03_concept.png)
+
+*03｜Chikusei 的 HDF5 轴向是 (波段, 宽, 高)，漏一次 transpose 波段就全错位。*
+
+![04 四条断言把口径钉死](../assets/cards/2026-12/2026-12-02_04_code.png)
+
+*04｜加载器只做一件事：无论源文件怎么存，出口永远同形状、同量纲。*
+
+![05 切块之后再随机划分](../assets/cards/2026-12/2026-12-02_05_comparison.png)
+
+*05｜先滑窗切块再随机划分，相邻块重叠 75%，测试集被训练集看过一遍。*
+
+![06 口径对齐只有五件事](../assets/cards/2026-12/2026-12-02_06_summary.png)
+
+*06｜划分、缩放、模糊核、光谱响应、归一化，五项全同才算同一实验。*
+
+> 卡片口径说明：表中波段数与波长范围取自各数据集官方说明；CAVE 与 Harvard 的配对 SRF 均为 400–700 / 420–720 nm 区间的 31 波段响应。Chikusei 的轴序示例为本机 h5py 实测读出的原始 tuple，裁剪示例以 610 行、r = 4 计算，取整到 608。
 
 ## 5. 今日总结与思考
 - **底层脉络收束**：
