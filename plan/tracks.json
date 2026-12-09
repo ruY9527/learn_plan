@@ -40,6 +40,21 @@
       }
     },
     {
+      "id": "dip-exam",
+      "aliases": ["DIP", "dip_exam", "dip", "数字图像处理"],
+      "name": "数字图像处理 · 课程考试",
+      "shortName": "DIP 考试",
+      "status": "active",
+      "pinned": true,
+      "description": "2026 年硕士研究生《数字图像处理》课程考试（冈萨雷斯第四版第 1/2/3/4/6 章）：全量精讲、五大题型题库与全真模拟卷。",
+      "dir": "topics/dip_exam",
+      "theme": {
+        "color": "amber",
+        "gradient": ["#D97706", "#4F46E5"],
+        "tint": "#FFFBEB"
+      }
+    },
+    {
       "id": "dl-math",
       "aliases": ["DL", "Math", "DL-Math"],
       "name": "深度学习与数学基础",

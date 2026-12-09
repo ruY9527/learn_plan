@@ -66,6 +66,7 @@ export function remarkRewriteRepoLinks(options = {}) {
         const folder = parts[0];
         const sub = parts.slice(1).join('/');
         const folderToTrack = {
+          dip_exam: 'dip-exam',
           dl_math: 'dl-math',
           research_craft: 'research-craft',
           misc: 'misc',
