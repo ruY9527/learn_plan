@@ -1,0 +1,86 @@
+[
+  {
+    "file": "00-tokenization-and-llm-paradigm.md",
+    "block": 0,
+    "sha256": "dfb750316c92a504551d758d44af4f4d856bcf6707155b502d34e2b818fa3b72",
+    "returncode": 0,
+    "output": "round 1 all counts [(('d', 'e'), 3), (('e', 'r'), 2), (('e', 's'), 9), (('e', 'w'), 6), (('i', 'd'), 3), (('l', 'o'), 7), (('n', 'e'), 6), (('o', 'w'), 7), (('r', '</w>'), 2), (('s', 't'), 9), (('t', '</w>'), 9), (('w', '</w>'), 5), (('w', 'e'), 8), (('w', 'i'), 3)] merge ('e', 's')\nround 2 all counts [(('d', 'es'), 3), (('e', 'r'), 2), (('e', 'w'), 6), (('es', 't'), 9), (('i', 'd'), 3), (('l', 'o'), 7), (('n', 'e'), 6), (('o', 'w'), 7), (('r', '</w>'), 2), (('t', '</w>'), 9), (('w', '</w>'), 5), (('w', 'e'), 2), (('w', 'es'), 6), (('w', 'i'), 3)] merge ('es', 't')\nround 3 all counts [(('d', 'est'), 3), (('e', 'r'), 2), (('e', 'w'), 6), (('est', '</w>'), 9), (('i', 'd'), 3), (('l', 'o'), 7), (('n', 'e'), 6), (('o', 'w'), 7), (('r', '</w>'), 2), (('w', '</w>'), 5), (('w', 'e'), 2), (('w', 'est'), 6), (('w', 'i'), 3)] merge ('est', '</w>')\nround 4 all counts [(('d', 'est</w>'), 3), (('e', 'r'), 2), (('e', 'w'), 6), (('i', 'd'), 3), (('l', 'o'), 7), (('n', 'e'), 6), (('o', 'w'), 7), (('r', '</w>'), 2), (('w', '</w>'), 5), (('w', 'e'), 2), (('w', 'est</w>'), 6), (('w', 'i'), 3)] merge ('l', 'o')\nlow [14, 10, 0]\nlower [14, 10, 2, 7, 0]\nnewest [5, 2, 10, 13]\nwidest [10, 3, 1, 13]\ncompression 0.6421052631578947 embedding bytes 1245184000\n"
+  },
+  {
+    "file": "01-modern-llm-architecture-llama-to-moe.md",
+    "block": 0,
+    "sha256": "bdf2473a59cc50b3bbd091b98903698b297ab5d9c8acde1f85e5485423ce198a",
+    "returncode": 0,
+    "output": "block torch.Size([2, 16, 256]) RoPE shift error 1.7763568394002505e-15 8B params 8030261248\n"
+  },
+  {
+    "file": "02-pretraining-scaling-laws-and-long-context.md",
+    "block": 0,
+    "sha256": "7ed0101e20bb532f44a82fafad7155212081d8b9a18d979d5eab8a6ab0b1b9a1",
+    "returncode": 0,
+    "output": "stage 0 {'weight_GB': 14.0, 'grad_GB': 14.0, 'master_and_adam_GB': 84.0, 'total_GB': 112.0}\nstage 1 {'weight_GB': 14.0, 'grad_GB': 14.0, 'master_and_adam_GB': 10.5, 'total_GB': 38.5}\nstage 2 {'weight_GB': 14.0, 'grad_GB': 1.75, 'master_and_adam_GB': 10.5, 'total_GB': 26.25}\nstage 3 {'weight_GB': 1.75, 'grad_GB': 1.75, 'master_and_adam_GB': 10.5, 'total_GB': 14.0}\nFLOPs 42000000000000000000000 GPU-hours 29166.666666666664 ideal wall hours 3645.833333333333\none hidden tensor/layer activation subtotal GiB 1.0\nbase 10000 wavelengths [6.283185307179586, 62.83185307179586, 628.3185307179587, 54410.14313077674]\nbase 500000 wavelengths [6.283185307179586, 167.07919319459114, 4442.882938158366, 2559195.5173713593]\nbase 1000000 wavelengths [6.283185307179586, 198.691765315922, 6283.185307179586, 5063255.794048396]\n"
+  },
+  {
+    "file": "03-post-training-sft-dpo-and-grpo.md",
+    "block": 0,
+    "sha256": "8ad8c62040ec8ec36d11a01de642385461d5a2375394af12395630bf98c52ccd",
+    "returncode": 0,
+    "output": "labels tensor([[-100, -100, -100,    4,    5, -100],\n        [-100, -100, -100,    6,    7,    5]]) effective targets 5 SFT loss 2.2505431175231934\nDPO 0.5981388693815918 chosen/rejected gradients -0.04501660026875221 0.04501660026875221\nGRPO advantage tensor([[ 1., -1.,  1., -1.],\n        [ 0.,  0.,  0.,  0.]])\n"
+  },
+  {
+    "file": "04-lora-qlora-and-peft-deep-dive.md",
+    "block": 0,
+    "sha256": "238827249f49497e20302a0cf9667b9c80642f065dd13431721afcd6a8eb8f30",
+    "returncode": 0,
+    "output": "merge max error 7.771561172376096e-16 adapter params 41943040 16-byte state GiB 0.625\n"
+  },
+  {
+    "file": "06-inference-prefill-decode-and-kv-cache.md",
+    "block": 0,
+    "sha256": "f92d18643eb4f128e04b4742395a5d96fcde8a57a53d40c3495106d4959eb91a",
+    "returncode": 0,
+    "output": "cached False seconds 0.16448689997196198\ncached True seconds 0.06729280017316341\nmax logits error 1.7763568394002505e-15 measured speedup 2.444346193778393 KV GB/GiB 17.179869184 16.0\n"
+  },
+  {
+    "file": "07-flashattention-pagedattention-and-vllm.md",
+    "block": 0,
+    "sha256": "fb389d451862a21aa0eb30ffe71f46196eede3cc201a3cbc3ab42cbd4af74a5d",
+    "returncode": 0,
+    "output": "block 1 max error 1.6653345369377348e-16\nblock 2 max error 2.220446049250313e-16\nblock 3 max error 2.220446049250313e-16\nblock 8 max error 1.6653345369377348e-16\nblock 20 max error 2.220446049250313e-16\nonline m,l,p 5.0 1.4359821484280406 [0.03467109 0.25618664 0.01275478 0.69638749]\n"
+  },
+  {
+    "file": "07-flashattention-pagedattention-and-vllm.md",
+    "block": 1,
+    "sha256": "1db056f3feb07f255060e0e8aa0504aa71e0a9f4d75a9a969dc5e2598f861c45",
+    "returncode": 0,
+    "output": "static ticks 8 continuous ticks 6 timeline [[0, 1], [1, 2], [1, 3], [1, 3], [3], [3]]\nslot utilization 0.625 0.8333333333333334 throughput ratio 1.3333333333333333\n"
+  },
+  {
+    "file": "08-quantization-and-local-serving.md",
+    "block": 0,
+    "sha256": "c6917904681a531346b45ae674d9fc5a303926371c06f454a2bad9092784fbb9",
+    "returncode": 0,
+    "output": "group None asym False weight MSE 0.008904773437108727 test output MSE 116.94685414854786\ngroup None asym True weight MSE 0.004153778682317935 test output MSE 115.14404450712442\ngroup 128 asym False weight MSE 0.004424034951309273 test output MSE 115.74481814659977\ngroup 128 asym True weight MSE 0.001968003879561045 test output MSE 114.63516918517377\nAWQ-style alpha 0.7000000000000001 held-out output error 1.0514961925492718 raw/protected ratio 110.07630742436199\n"
+  },
+  {
+    "file": "09-cheatsheet-calculators-and-interview-qa.md",
+    "block": 0,
+    "sha256": "4c1aad23c498d7228a66566922bca9f52fd1d3963ecc20ed2ff62bfb9d047472",
+    "returncode": 0,
+    "output": "8B params 8030261248 7B adapter 39976960 32B batch 18\n4090 weight-only FP16/AWQ bounds 63.0 224.0\nA100-80-SXM weight-only FP16/AWQ bounds 127.4375 453.1111111111111\n7B LoRA GB 14.63963136 ideal QLoRA GB 4.24900636\n"
+  },
+  {
+    "file": "08-quantization-and-local-serving.md",
+    "block": 1,
+    "sha256": "9a54cdff4055f10d57131777e322dc1b50abd2e8717551baba981806fa6c641d",
+    "returncode": 0,
+    "output": "SSE parser fixture passed; no server requested\n"
+  },
+  {
+    "file": "05-finetuning-data-engineering-and-practice.md",
+    "block": 0,
+    "sha256": "78a8979c0c2b8c1d03c5f3089aa1828e22b8c66fe2e8870a609e5386aaf2a9b7",
+    "returncode": 0,
+    "output": "prepared input/labels [4, 6, 5, 7, 3] [-100, -100, -100, 7, 3] None\n{'loss': '2.347', 'grad_norm': '0.5653', 'learning_rate': '0', 'entropy': '2.299', 'mean_token_accuracy': '0', 'num_tokens': '10', 'epoch': '1'}\n{'eval_loss': '2.375', 'eval_runtime': '0.0099', 'eval_samples_per_second': '100.8', 'eval_steps_per_second': '100.8', 'eval_entropy': '2.299', 'eval_mean_token_accuracy': '0', 'eval_num_tokens': '10', 'epoch': '1'}\n{'loss': '2.347', 'grad_norm': '0.5663', 'learning_rate': '0.001', 'entropy': '2.299', 'mean_token_accuracy': '0', 'num_tokens': '20', 'epoch': '2'}\n{'eval_loss': '2.369', 'eval_runtime': '0.0092', 'eval_samples_per_second': '108.2', 'eval_steps_per_second': '108.2', 'eval_entropy': '2.299', 'eval_mean_token_accuracy': '0', 'eval_num_tokens': '20', 'epoch': '2'}\n{'train_runtime': '0.2597', 'train_samples_per_second': '15.4', 'train_steps_per_second': '7.701', 'train_loss': '2.347', 'epoch': '2'}\nSFT validation {'eval_loss': 2.369442939758301, 'eval_runtime': 0.01, 'eval_samples_per_second': 100.151, 'eval_steps_per_second': 100.151, 'eval_entropy': 2.2993109226226807, 'eval_mean_token_accuracy': 0.0, 'eval_num_tokens': 20.0, 'epoch': 2.0} adapter sft-output\\adapter\nW1210 19:44:39.725000 33644 site-packages\\torch\\utils\\flop_counter.py:29] triton not found; flop counting will not work for triton kernels\n\nTokenizing train dataset:   0%|          | 0/2 [00:00<?, ? examples/s]\nTokenizing train dataset: 100%|██████████| 2/2 [00:00<00:00, 330.78 examples/s]\n\nBuilding labels for train dataset:   0%|          | 0/2 [00:00<?, ? examples/s]\nBuilding labels for train dataset: 100%|██████████| 2/2 [00:00<00:00, 458.69 examples/s]\n\nTruncating train dataset:   0%|          | 0/2 [00:00<?, ? examples/s]\nTruncating train dataset: 100%|██████████| 2/2 [00:00<00:00, 423.11 examples/s]\n\nDropping fully masked examples from train dataset:   0%|          | 0/2 [00:00<?, ? examples/s]\nDropping fully masked examples from train dataset: 100%|██████████| 2/2 [00:00<00:00, 604.32 examples/s]\n\nTokenizing eval dataset:   0%|          | 0/1 [00:00<?, ? examples/s]\nTokenizing eval dataset: 100%|██████████| 1/1 [00:00<00:00, 234.71 examples/s]\n\nBuilding labels for eval dataset:   0%|          | 0/1 [00:00<?, ? examples/s]\nBuilding labels for eval dataset: 100%|██████████| 1/1 [00:00<00:00, 237.69 examples/s]\n\nTruncating eval dataset:   0%|          | 0/1 [00:00<?, ? examples/s]\nTruncating eval dataset: 100%|██████████| 1/1 [00:00<00:00, 234.21 examples/s]\n\nDropping fully masked examples from eval dataset:   0%|          | 0/1 [00:00<?, ? examples/s]\nDropping fully masked examples from eval dataset: 100%|██████████| 1/1 [00:00<00:00, 322.44 examples/s]\n\n  0%|          | 0/2 [00:00<?, ?it/s]\n 50%|█████     | 1/2 [00:00<00:00,  5.87it/s]\n                                             \n\n 50%|█████     | 1/2 [00:00<00:00,  5.87it/s]\n\n  0%|          | 0/1 [00:00<?, ?it/s]\u001b[A\n                                             \n\n\n                                     \n\u001b[A\n 50%|█████     | 1/2 [00:00<00:00,  5.87it/s]\n\n100%|██████████| 1/1 [00:00<00:00, 1628.22it/s]\u001b[A\n\n                                               \u001b[A\n                                             \n\n100%|██████████| 2/2 [00:00<00:00,  5.87it/s]\n\n  0%|          | 0/1 [00:00<?, ?it/s]\u001b[A\n                                             \n\n\n                                     \n\u001b[A\n100%|██████████| 2/2 [00:00<00:00,  5.87it/s]\n\n100%|██████████| 1/1 [00:00<00:00, 2246.55it/s]\u001b[A\n\n                                               \u001b[A\n                                             \n\n100%|██████████| 2/2 [00:00<00:00,  5.87it/s]\n100%|██████████| 2/2 [00:00<00:00,  7.73it/s]\n\n  0%|          | 0/1 [00:00<?, ?it/s]\n100%|██████████| 1/1 [00:00<00:00, 2820.65it/s]\n\nWriting model shards:   0%|          | 0/1 [00:00<?, ?it/s]\nWriting model shards: 100%|██████████| 1/1 [00:00<00:00, 423.88it/s]\n"
+  }
+]

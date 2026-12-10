@@ -1,0 +1,16 @@
+{
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+  "packages": {
+    "torch": "2.13.0+cu126",
+    "numpy": "2.3.5",
+    "transformers": "5.27.0",
+    "peft": "0.22.0",
+    "trl": "1.20.0",
+    "datasets": "5.2.0",
+    "bitsandbytes": "0.50.2",
+    "accelerate": "1.16.0",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0"
+  },
+  "environment": "Isolated venv reusing preinstalled NumPy and CUDA PyTorch"
+}

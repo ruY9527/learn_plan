@@ -1,0 +1,186 @@
+{
+  "checks": [
+    {
+      "topic": "langchain_foundations",
+      "documents": 11,
+      "python_blocks": 13,
+      "file_names_match_plan": true,
+      "code_hashes_match_execution": true,
+      "selftest_answers": 60,
+      "review_questions": 30,
+      "built_pages": 11,
+      "html_katex_errors": 0
+    },
+    {
+      "topic": "llm_foundations",
+      "documents": 11,
+      "python_blocks": 12,
+      "file_names_match_plan": true,
+      "code_hashes_match_execution": true,
+      "selftest_answers": 60,
+      "review_questions": 30,
+      "built_pages": 11,
+      "html_katex_errors": 0
+    }
+  ],
+  "manifest": [
+    {
+      "path": "topics/langchain_foundations/00-langchain-architecture-and-ecosystem.md",
+      "sha256": "8df5fa32e3c7453bc8bab1da5668820d40a941cc69cc60415efd7a0234426af2",
+      "lines": 173,
+      "characters": 6733,
+      "han": 2304
+    },
+    {
+      "path": "topics/langchain_foundations/01-models-messages-prompts-and-structured-output.md",
+      "sha256": "61fd3d9ada3ab0b180e23fa8b2127adde68c42d6a07137fad22599e9e03d5d2c",
+      "lines": 168,
+      "characters": 6752,
+      "han": 1821
+    },
+    {
+      "path": "topics/langchain_foundations/02-runnable-protocol-and-lcel.md",
+      "sha256": "97b46318fa98bf31462a6af0fbf4851e0d75824ddc82a0e80bf541e222dd029b",
+      "lines": 176,
+      "characters": 6280,
+      "han": 2045
+    },
+    {
+      "path": "topics/langchain_foundations/03-tools-binding-and-mcp-integration.md",
+      "sha256": "515fd5938fc7763b9122c7cc7653530ee64cd0480adfbbceeecb8af34bb71dc3",
+      "lines": 237,
+      "characters": 8527,
+      "han": 1639
+    },
+    {
+      "path": "topics/langchain_foundations/04-rag-pipeline-and-retrievers.md",
+      "sha256": "b5f423eeba0001db521373a660580898823cce5abad5f69c5063d1c7cbb1355f",
+      "lines": 212,
+      "characters": 8266,
+      "han": 2022
+    },
+    {
+      "path": "topics/langchain_foundations/05-langgraph-fundamentals-and-state-machine.md",
+      "sha256": "aad712a66d02a0506de2371b39a0660858268183c4ef59d579434e52017ba510",
+      "lines": 193,
+      "characters": 6797,
+      "han": 1692
+    },
+    {
+      "path": "topics/langchain_foundations/06-memory-checkpointing-and-hitl.md",
+      "sha256": "ad9a1c3f2789ca6081a9c315d069e6543a19b650bdf7e18c675d6617772a5f53",
+      "lines": 186,
+      "characters": 7103,
+      "han": 1816
+    },
+    {
+      "path": "topics/langchain_foundations/07-langgraph-multi-agent-and-subgraphs.md",
+      "sha256": "873252fb1aa8b1ff1af7cca9b0629f12723854a2ce62372888dcc807db972155",
+      "lines": 216,
+      "characters": 6899,
+      "han": 1567
+    },
+    {
+      "path": "topics/langchain_foundations/08-streaming-langsmith-evals-and-production.md",
+      "sha256": "e7eeadee497d0a7ce12ae7c72c3876f1751131499e064727d7f04d340bffbf84",
+      "lines": 226,
+      "characters": 7991,
+      "han": 1683
+    },
+    {
+      "path": "topics/langchain_foundations/09-cheatsheet-migration-and-interview-qa.md",
+      "sha256": "022026df26e05f93178d2ae44cd74f50579aae7d8ad2df1dbc6b4a52008e2621",
+      "lines": 273,
+      "characters": 8126,
+      "han": 3449
+    },
+    {
+      "path": "topics/langchain_foundations/README.md",
+      "sha256": "dc0c545c11f72d3b781af02260780b039dad33115f312bc98fd3c8cad0c757cc",
+      "lines": 123,
+      "characters": 4422,
+      "han": 1930
+    },
+    {
+      "path": "topics/llm_foundations/00-tokenization-and-llm-paradigm.md",
+      "sha256": "95c2919278f40ce516a1feb23fefd22a640534847952cf45d2f0c492af83ceb7",
+      "lines": 169,
+      "characters": 6004,
+      "han": 1880
+    },
+    {
+      "path": "topics/llm_foundations/01-modern-llm-architecture-llama-to-moe.md",
+      "sha256": "5bebee09a70b87f774516c1cf2625e0081418cb8dce399535aa205c7de472873",
+      "lines": 212,
+      "characters": 7385,
+      "han": 1887
+    },
+    {
+      "path": "topics/llm_foundations/02-pretraining-scaling-laws-and-long-context.md",
+      "sha256": "ea9e59d0fe65455c643e4ada4fe99dfd1b73a82bd701ade83b0f80e9a3a81aa0",
+      "lines": 154,
+      "characters": 5977,
+      "han": 2348
+    },
+    {
+      "path": "topics/llm_foundations/03-post-training-sft-dpo-and-grpo.md",
+      "sha256": "5e85da311e32da0a993ce4486b17468dabd64f1253c1aabbce019e88740a89c4",
+      "lines": 168,
+      "characters": 6734,
+      "han": 2360
+    },
+    {
+      "path": "topics/llm_foundations/04-lora-qlora-and-peft-deep-dive.md",
+      "sha256": "ba9ce0864e26aecd81e339a735eb16e25430a85016b153dcdc3f4372f2f0212b",
+      "lines": 163,
+      "characters": 5724,
+      "han": 2003
+    },
+    {
+      "path": "topics/llm_foundations/05-finetuning-data-engineering-and-practice.md",
+      "sha256": "3e1a3d8d18abd34d6e9068f0c2c47fca1f38535f3fcbb5841c1871bdd2dc974a",
+      "lines": 194,
+      "characters": 9088,
+      "han": 1835
+    },
+    {
+      "path": "topics/llm_foundations/06-inference-prefill-decode-and-kv-cache.md",
+      "sha256": "b3d47555923e52fc1ee4a77646dd8a4640ade08296bc2fa3946779b3c07dbedd",
+      "lines": 166,
+      "characters": 6397,
+      "han": 2137
+    },
+    {
+      "path": "topics/llm_foundations/07-flashattention-pagedattention-and-vllm.md",
+      "sha256": "a59d653ef31a56b6ce974e88530e6f4b27c203a10bbab27295eded40df9db95d",
+      "lines": 167,
+      "characters": 5839,
+      "han": 1907
+    },
+    {
+      "path": "topics/llm_foundations/08-quantization-and-local-serving.md",
+      "sha256": "55d66be5b2800f8cf03a38e66811d87fe1b270a0395d096333bcf08a1e42c6a0",
+      "lines": 218,
+      "characters": 8035,
+      "han": 1992
+    },
+    {
+      "path": "topics/llm_foundations/09-cheatsheet-calculators-and-interview-qa.md",
+      "sha256": "e9a0158c6857593117bf6cb47746c81758c8f1c8872cfdb821f847d44731b6ff",
+      "lines": 260,
+      "characters": 7422,
+      "han": 2898
+    },
+    {
+      "path": "topics/llm_foundations/README.md",
+      "sha256": "f8cc0632e66c5c88876da9fa904b34592e07e32ac8e25967b116cc47a712296a",
+      "lines": 110,
+      "characters": 3887,
+      "han": 1632
+    }
+  ],
+  "configuration_preserved": true,
+  "built_pages_total": 137,
+  "supplemental_checks": 4,
+  "tiny_nf4_training_passed": true
+}

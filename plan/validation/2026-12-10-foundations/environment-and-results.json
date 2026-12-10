@@ -1,0 +1,22 @@
+{
+  "python": "3.13.9",
+  "numpy": "2.3.5",
+  "torch": "2.13.0+cu126",
+  "pydantic": "2.12.4",
+  "cuda_available": true,
+  "resume": "epoch 5 to epoch 11 final model weights bitwise identical",
+  "overfit_train_loss": 0.0005152188241481781,
+  "gradient_relative_error": 2.372097835773349e-10,
+  "spiral_train_accuracy": 1.0,
+  "code_blocks_passed": 24,
+  "repository_check": "passed",
+  "site_build_pages": 115,
+  "not_executed": [
+    "CIFAR-10 download and real-data four-arm experiment",
+    "Live commercial LLM API calls",
+    "Full MCP network/auth implementation",
+    "Real external mail/payment/deployment actions"
+  ],
+  "mermaid": "12.4.1",
+  "jsdom": "31.0.1"
+}

@@ -1,0 +1,248 @@
+{
+  "mermaidParsed": true,
+  "rows": [
+    {
+      "folder": "nn_foundations",
+      "file": "00-math-and-tensor-foundations.md",
+      "lines": 250,
+      "characters": 8026,
+      "han": 2620,
+      "math": 123,
+      "mermaid": 2,
+      "python": 2,
+      "json": 0
+    },
+    {
+      "folder": "nn_foundations",
+      "file": "01-perceptron-mlp-and-activations.md",
+      "lines": 195,
+      "characters": 6526,
+      "han": 2110,
+      "math": 66,
+      "mermaid": 2,
+      "python": 1,
+      "json": 0
+    },
+    {
+      "folder": "nn_foundations",
+      "file": "02-loss-backprop-and-computation-graph.md",
+      "lines": 278,
+      "characters": 8053,
+      "han": 1972,
+      "math": 93,
+      "mermaid": 2,
+      "python": 1,
+      "json": 0
+    },
+    {
+      "folder": "nn_foundations",
+      "file": "03-training-dynamics-init-and-norm.md",
+      "lines": 198,
+      "characters": 7434,
+      "han": 3035,
+      "math": 46,
+      "mermaid": 2,
+      "python": 1,
+      "json": 0
+    },
+    {
+      "folder": "nn_foundations",
+      "file": "04-optimizers-lr-schedule-and-regularization.md",
+      "lines": 227,
+      "characters": 7778,
+      "han": 2076,
+      "math": 45,
+      "mermaid": 2,
+      "python": 2,
+      "json": 0
+    },
+    {
+      "folder": "nn_foundations",
+      "file": "05-cnn-fundamentals-and-receptive-field.md",
+      "lines": 237,
+      "characters": 7542,
+      "han": 2321,
+      "math": 53,
+      "mermaid": 2,
+      "python": 1,
+      "json": 0
+    },
+    {
+      "folder": "nn_foundations",
+      "file": "06-classic-vision-backbones-and-unet.md",
+      "lines": 226,
+      "characters": 7466,
+      "han": 2732,
+      "math": 20,
+      "mermaid": 2,
+      "python": 2,
+      "json": 0
+    },
+    {
+      "folder": "nn_foundations",
+      "file": "07-sequence-rnn-attention-and-transformer.md",
+      "lines": 226,
+      "characters": 8444,
+      "han": 2486,
+      "math": 50,
+      "mermaid": 3,
+      "python": 1,
+      "json": 0
+    },
+    {
+      "folder": "nn_foundations",
+      "file": "08-engineering-debugging-and-ablation.md",
+      "lines": 225,
+      "characters": 7683,
+      "han": 1907,
+      "math": 6,
+      "mermaid": 2,
+      "python": 1,
+      "json": 0
+    },
+    {
+      "folder": "nn_foundations",
+      "file": "09-cheatsheet-formulas-and-interview-qa.md",
+      "lines": 251,
+      "characters": 7998,
+      "han": 3759,
+      "math": 60,
+      "mermaid": 2,
+      "python": 1,
+      "json": 0
+    },
+    {
+      "folder": "nn_foundations",
+      "file": "README.md",
+      "lines": 125,
+      "characters": 4679,
+      "han": 2461,
+      "math": 3,
+      "mermaid": 2,
+      "python": 0,
+      "json": 0
+    },
+    {
+      "folder": "agent_foundations",
+      "file": "00-llm-api-and-structured-outputs.md",
+      "lines": 178,
+      "characters": 6012,
+      "han": 2084,
+      "math": 4,
+      "mermaid": 2,
+      "python": 1,
+      "json": 1
+    },
+    {
+      "folder": "agent_foundations",
+      "file": "01-agent-anatomy-and-minimal-loop.md",
+      "lines": 170,
+      "characters": 6526,
+      "han": 1463,
+      "math": 0,
+      "mermaid": 2,
+      "python": 1,
+      "json": 1
+    },
+    {
+      "folder": "agent_foundations",
+      "file": "02-tool-use-and-function-calling.md",
+      "lines": 204,
+      "characters": 7446,
+      "han": 2526,
+      "math": 0,
+      "mermaid": 2,
+      "python": 1,
+      "json": 1
+    },
+    {
+      "folder": "agent_foundations",
+      "file": "03-reasoning-planning-and-reflection.md",
+      "lines": 212,
+      "characters": 7289,
+      "han": 3518,
+      "math": 1,
+      "mermaid": 2,
+      "python": 1,
+      "json": 1
+    },
+    {
+      "folder": "agent_foundations",
+      "file": "04-context-engineering-and-memory.md",
+      "lines": 206,
+      "characters": 7834,
+      "han": 2858,
+      "math": 1,
+      "mermaid": 2,
+      "python": 1,
+      "json": 1
+    },
+    {
+      "folder": "agent_foundations",
+      "file": "05-rag-and-agentic-retrieval.md",
+      "lines": 235,
+      "characters": 8149,
+      "han": 2728,
+      "math": 3,
+      "mermaid": 2,
+      "python": 1,
+      "json": 1
+    },
+    {
+      "folder": "agent_foundations",
+      "file": "06-mcp-skills-and-sandbox-execution.md",
+      "lines": 219,
+      "characters": 7996,
+      "han": 1953,
+      "math": 0,
+      "mermaid": 3,
+      "python": 2,
+      "json": 1
+    },
+    {
+      "folder": "agent_foundations",
+      "file": "07-workflows-and-multi-agent-systems.md",
+      "lines": 211,
+      "characters": 7784,
+      "han": 3380,
+      "math": 0,
+      "mermaid": 2,
+      "python": 1,
+      "json": 1
+    },
+    {
+      "folder": "agent_foundations",
+      "file": "08-agent-evals-observability-and-safety.md",
+      "lines": 218,
+      "characters": 7356,
+      "han": 2838,
+      "math": 8,
+      "mermaid": 2,
+      "python": 1,
+      "json": 1
+    },
+    {
+      "folder": "agent_foundations",
+      "file": "09-cheatsheet-patterns-and-interview-qa.md",
+      "lines": 266,
+      "characters": 7913,
+      "han": 4623,
+      "math": 5,
+      "mermaid": 4,
+      "python": 1,
+      "json": 0
+    },
+    {
+      "folder": "agent_foundations",
+      "file": "README.md",
+      "lines": 111,
+      "characters": 3646,
+      "han": 1833,
+      "math": 0,
+      "mermaid": 2,
+      "python": 0,
+      "json": 0
+    }
+  ],
+  "errors": []
+}

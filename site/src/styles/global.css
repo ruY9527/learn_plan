@@ -334,6 +334,101 @@ body {
   border-color: var(--border-strong);
 }
 
+/* Mermaid diagram frame & interactive zoom viewer */
+.mermaid-frame {
+  position: relative;
+  margin: 1.25rem 0;
+  padding: 2.25rem 0.9rem 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mermaid-frame:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.14);
+}
+
+.dark .mermaid-frame:hover {
+  box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.55);
+}
+
+.mermaid-frame .mermaid {
+  cursor: zoom-in;
+}
+
+.mermaid-frame .mermaid svg {
+  height: auto;
+}
+
+.mermaid-zoom-btn {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.6rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.2;
+  border-radius: 0.45rem;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mermaid-zoom-btn:hover,
+.mermaid-zoom-btn:focus-visible {
+  color: var(--accent-indigo);
+  border-color: var(--border-strong);
+  background-color: var(--bg-card);
+}
+
+.mermaid-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.85rem;
+  min-width: 1.85rem;
+  padding: 0 0.4rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mermaid-ctrl-btn:hover,
+.mermaid-ctrl-btn:focus-visible {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background-color: var(--bg-card);
+}
+
+.mermaid-viewport {
+  background-color: var(--bg-page);
+  background-image: radial-gradient(rgba(79, 70, 229, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .mermaid-viewport {
+  background-image: radial-gradient(rgba(129, 140, 248, 0.12) 1px, transparent 1px);
+}
+
+.mermaid-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
 /* Shared H2–H5 navigation: desktop rail, inline card, and mobile sheet. */
 [data-toc-root] [hidden] { display: none !important; }
 

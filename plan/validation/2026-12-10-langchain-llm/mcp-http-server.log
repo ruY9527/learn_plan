@@ -1,0 +1,50 @@
+INFO:     Started server process [62996]
+INFO:     Waiting for application startup.
+StreamableHTTP session manager started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+Created new transport with session ID: 529485dbc5aa428db02d63857d31df7d
+INFO:     127.0.0.1:3703 - "GET /mcp HTTP/1.1" 406 Not Acceptable
+Terminating session: 529485dbc5aa428db02d63857d31df7d
+Created new transport with session ID: 8613138502f34dfb9181b832cf433739
+INFO:     127.0.0.1:1960 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1963 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:1964 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1966 - "POST /mcp HTTP/1.1" 200 OK
+Processing request of type ListToolsRequest
+Terminating session: 8613138502f34dfb9181b832cf433739
+INFO:     127.0.0.1:1970 - "DELETE /mcp HTTP/1.1" 200 OK
+Error in standalone SSE writer
+Traceback (most recent call last):
+  File "E:\thesis-code\gemini_env\learn_plan\.langchain-validation\venv\Lib\site-packages\mcp\server\streamable_http.py", line 765, in standalone_sse_writer
+    async for event_message in standalone_stream_reader:
+    ...<7 lines>...
+        await sse_stream_writer.send(event_data)
+  File "E:\thesis-code\gemini_env\learn_plan\.langchain-validation\venv\Lib\site-packages\anyio\abc\_streams.py", line 37, in __anext__
+    return await self.receive()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "E:\thesis-code\gemini_env\learn_plan\.langchain-validation\venv\Lib\site-packages\anyio\streams\memory.py", line 141, in receive
+    raise ClosedResourceError from None
+anyio.ClosedResourceError
+Created new transport with session ID: 69f1fea65a8f4caea7dd21b6c77bc1d3
+INFO:     127.0.0.1:1307 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1310 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:1311 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1313 - "POST /mcp HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+INFO:     127.0.0.1:1315 - "POST /mcp HTTP/1.1" 200 OK
+Processing request of type ListToolsRequest
+Terminating session: 69f1fea65a8f4caea7dd21b6c77bc1d3
+INFO:     127.0.0.1:1317 - "DELETE /mcp HTTP/1.1" 200 OK
+Error in standalone SSE writer
+Traceback (most recent call last):
+  File "E:\thesis-code\gemini_env\learn_plan\.langchain-validation\venv\Lib\site-packages\mcp\server\streamable_http.py", line 765, in standalone_sse_writer
+    async for event_message in standalone_stream_reader:
+    ...<7 lines>...
+        await sse_stream_writer.send(event_data)
+  File "E:\thesis-code\gemini_env\learn_plan\.langchain-validation\venv\Lib\site-packages\anyio\abc\_streams.py", line 37, in __anext__
+    return await self.receive()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "E:\thesis-code\gemini_env\learn_plan\.langchain-validation\venv\Lib\site-packages\anyio\streams\memory.py", line 141, in receive
+    raise ClosedResourceError from None
+anyio.ClosedResourceError

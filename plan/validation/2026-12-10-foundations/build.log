@@ -1,0 +1,220 @@
+npm warn Unknown user config "sass_binary_site". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown user config "home". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> learn-plan-site@1.0.0 build
+> astro build
+
+17:24:01 [content] Syncing content
+17:24:01 [WARN] [glob-loader] Duplicate id "agent_foundations/05-rag-and-agentic-retrieval" found in E:\thesis-code\gemini_env\learn_plan\topics\agent_foundations\05-rag-and-agentic-retrieval.md. Later items with the same id will overwrite earlier ones.
+17:24:02 [content] Synced content
+17:24:02 [types] Generated 1.24s
+17:24:02 [build] output: "static"
+17:24:02 [build] mode: "static"
+17:24:02 [build] directory: E:\thesis-code\gemini_env\learn_plan\site\dist\
+17:24:02 [build] Collecting build info...
+17:24:02 [build] ✓ Completed in 1.27s.
+17:24:02 [build] Building static entrypoints...
+17:24:04 [vite] ✓ built in 2.19s
+17:24:04 [build] ✓ Completed in 2.23s.
+
+ building client (vite) 
+17:24:04 [vite] transforming...
+17:24:04 [vite] ✓ 4 modules transformed.
+17:24:04 [vite] rendering chunks...
+17:24:04 [vite] computing gzip size...
+17:24:04 [vite] dist/_astro/DocView.astro_astro_type_script_index_0_lang.BnJWtRkJ.js  6.19 kB │ gzip: 2.36 kB
+17:24:04 [vite] ✓ built in 47ms
+
+ generating static routes 
+17:24:04 ▶ src/pages/404.astro
+17:24:04   └─ /404.html (+11ms) 
+17:24:04 ▶ src/pages/agent/[...slug].astro
+17:24:04 ▶ src/pages/agent/index.astro
+17:24:04   └─ /agent/index.html (+2ms) 
+17:24:04 ▶ src/pages/archive.astro
+17:24:04   └─ /archive/index.html (+13ms) 
+17:24:04 ▶ src/pages/daily/[...slug].astro
+17:24:04   ├─ /daily/2026-12-10-traditional-methods-comparison/index.html (+11ms) 
+17:24:04   ├─ /daily/2026-12-09-ltmr-nonlocal-tensor/index.html (+7ms) 
+17:24:04   ├─ /daily/2026-12-08-cstf-tucker-tensor/index.html (+5ms) 
+17:24:04   ├─ /daily/2026-12-07-admm-hqs-optimization/index.html (+9ms) 
+17:24:04   ├─ /daily/2026-12-06-hysure-subspace-vtv/index.html (+63ms) 
+17:24:05   ├─ /daily/2026-12-05-cnmf-spectral-unmixing/index.html (+6ms) 
+17:24:05   ├─ /daily/2026-12-04-week1-review-card-pipeline/index.html (+4ms) 
+17:24:05   ├─ /daily/2026-12-03-hsi-visualization-toolkit/index.html (+6ms) 
+17:24:05   ├─ /daily/2026-12-02-hsi-benchmark-datasets/index.html (+5ms) 
+17:24:05   ├─ /daily/2026-12-01-wald-qnr-preprocessing/index.html (+7ms) 
+17:24:05   ├─ /daily/2026-11-30-hsi-msi-metrics/index.html (+8ms) 
+17:24:05   ├─ /daily/2026-11-29-psf-fft-srf/index.html (+10ms) 
+17:24:05   └─ /daily/2026-11-28-hsi-msi-degradation/index.html (+8ms) 
+17:24:05 ▶ src/pages/daily/index.astro
+17:24:05   └─ /daily/index.html (+5ms) 
+17:24:05 ▶ src/pages/hsi-msi/[...slug].astro
+17:24:05   └─ /hsi-msi/experiments/ablation_log/index.html (+2ms) 
+17:24:05 ▶ src/pages/hsi-msi/index.astro
+17:24:05   └─ /hsi-msi/index.html (+1ms) 
+17:24:05 ▶ src/pages/index.astro
+17:24:05   └─ /index.html (+25ms) 
+17:24:05 ▶ src/pages/plan.astro
+17:24:05   └─ /plan/index.html (+4ms) 
+17:24:05 λ src/pages/search-index.json.ts
+17:24:05   └─ /search-index.json (+24ms) 
+17:24:05 ▶ src/pages/tags/[tag].astro
+17:24:05   ├─ /tags/HSI-MSI/index.html (+2ms) 
+17:24:05   ├─ /tags/传统方法横评/index.html (+2ms) 
+17:24:05   ├─ /tags/先验演进/index.html (+2ms) 
+17:24:05   ├─ /tags/深度展开/index.html (+1ms) 
+17:24:05   ├─ /tags/模型驱动/index.html (+3ms) 
+17:24:05   ├─ /tags/LTMR/index.html (+2ms) 
+17:24:05   ├─ /tags/非局部自相似/index.html (+5ms) 
+17:24:05   ├─ /tags/张量多秩/index.html (+2ms) 
+17:24:05   ├─ /tags/低秩先验/index.html (+20ms) 
+17:24:05   ├─ /tags/CSTF/index.html (+6ms) 
+17:24:05   ├─ /tags/张量分解/index.html (+7ms) 
+17:24:05   ├─ /tags/Tucker分解/index.html (+10ms) 
+17:24:05   ├─ /tags/稀疏先验/index.html (+3ms) 
+17:24:05   ├─ /tags/ADMM/index.html (+2ms) 
+17:24:05   ├─ /tags/HQS/index.html (+5ms) 
+17:24:05   ├─ /tags/凸优化/index.html (+7ms) 
+17:24:05   ├─ /tags/变量分裂/index.html (+3ms) 
+17:24:05   ├─ /tags/HySure/index.html (+2ms) 
+17:24:05   ├─ /tags/子空间表示/index.html (+18ms) 
+17:24:05   ├─ /tags/向量总变分/index.html (+3ms) 
+17:24:05   ├─ /tags/CNMF/index.html (+6ms) 
+17:24:05   ├─ /tags/矩阵分解/index.html (+3ms) 
+17:24:05   ├─ /tags/光谱解混/index.html (+3ms) 
+17:24:05   ├─ /tags/周复盘/index.html (+2ms) 
+17:24:05   ├─ /tags/难点池/index.html (+5ms) 
+17:24:05   ├─ /tags/卡片流水线/index.html (+2ms) 
+17:24:05   ├─ /tags/可视化/index.html (+3ms) 
+17:24:05   ├─ /tags/残差热力图/index.html (+2ms) 
+17:24:05   ├─ /tags/伪彩色/index.html (+5ms) 
+17:24:05   ├─ /tags/光谱曲线/index.html (+2ms) 
+17:24:05   ├─ /tags/基准数据集/index.html (+2ms) 
+17:24:05   ├─ /tags/CAVE/index.html (+2ms) 
+17:24:05   ├─ /tags/PaviaU/index.html (+3ms) 
+17:24:05   ├─ /tags/数据加载/index.html (+2ms) 
+17:24:05   ├─ /tags/Wald协议/index.html (+11ms) 
+17:24:05   ├─ /tags/QNR/index.html (+12ms) 
+17:24:05   ├─ /tags/数据预处理/index.html (+19ms) 
+17:24:05   ├─ /tags/尺度域偏移/index.html (+9ms) 
+17:24:05   ├─ /tags/评价指标/index.html (+2ms) 
+17:24:05   ├─ /tags/SAM/index.html (+4ms) 
+17:24:05   ├─ /tags/ERGAS/index.html (+4ms) 
+17:24:05   ├─ /tags/Q2n/index.html (+11ms) 
+17:24:05   ├─ /tags/PSF/index.html (+4ms) 
+17:24:05   ├─ /tags/FFT/index.html (+2ms) 
+17:24:05   ├─ /tags/SRF/index.html (+10ms) 
+17:24:05   ├─ /tags/退化建模/index.html (+3ms) 
+17:24:05   ├─ /tags/退化模型/index.html (+11ms) 
+17:24:05   ├─ /tags/矩阵展开/index.html (+2ms) 
+17:24:05   ├─ /tags/NumPy/index.html (+2ms) 
+17:24:05   ├─ /tags/数字图像处理/index.html (+2ms) 
+17:24:05   ├─ /tags/记忆卡片/index.html (+17ms) 
+17:24:05   ├─ /tags/考前总结/index.html (+6ms) 
+17:24:05   └─ /tags/公式速查/index.html (+2ms) 
+17:24:05 ▶ src/pages/topics/[track]/[...slug].astro
+17:24:05   ├─ /topics/hsi-msi/experiments/ablation_log/index.html (+6ms) 
+17:24:05   ├─ /topics/agent-foundations/00-llm-api-and-structured-outputs/index.html (+7ms) 
+17:24:05   ├─ /topics/agent-foundations/02-tool-use-and-function-calling/index.html (+6ms) 
+17:24:05   ├─ /topics/agent-foundations/01-agent-anatomy-and-minimal-loop/index.html (+6ms) 
+17:24:05   ├─ /topics/agent-foundations/03-reasoning-planning-and-reflection/index.html (+5ms) 
+17:24:05   ├─ /topics/agent-foundations/04-context-engineering-and-memory/index.html (+4ms) 
+17:24:05   ├─ /topics/agent-foundations/05-rag-and-agentic-retrieval/index.html (+4ms) 
+17:24:05   ├─ /topics/agent-foundations/06-mcp-skills-and-sandbox-execution/index.html (+7ms) 
+17:24:05   ├─ /topics/agent-foundations/07-workflows-and-multi-agent-systems/index.html (+6ms) 
+17:24:05   ├─ /topics/agent-foundations/08-agent-evals-observability-and-safety/index.html (+8ms) 
+17:24:05   ├─ /topics/agent-foundations/09-cheatsheet-patterns-and-interview-qa/index.html (+8ms) 
+17:24:05   ├─ /topics/dip-exam/01-ch1-intro-and-ch2-basics/index.html (+16ms) 
+17:24:05   ├─ /topics/dip-exam/02-ch3-spatial-enhancement/index.html (+12ms) 
+17:24:05   ├─ /topics/dip-exam/03-ch4-frequency-filtering/index.html (+10ms) 
+17:24:05   ├─ /topics/dip-exam/04-ch6-color-image-processing/index.html (+9ms) 
+17:24:05   ├─ /topics/dip-exam/05-exam-bank-terms-and-short-answers/index.html (+7ms) 
+17:24:05   ├─ /topics/dip-exam/06-exam-bank-calculations/index.html (+6ms) 
+17:24:05   ├─ /topics/dip-exam/07-exam-bank-cases-and-designs/index.html (+13ms) 
+17:24:05   ├─ /topics/dip-exam/08-mock-exam-a/index.html (+9ms) 
+17:24:05   ├─ /topics/dip-exam/09-mock-exam-b/index.html (+8ms) 
+17:24:05   ├─ /topics/dip-exam/10-memory-cards-and-final-summary/index.html (+11ms) 
+17:24:05   ├─ /topics/nn-foundations/00-math-and-tensor-foundations/index.html (+6ms) 
+17:24:05   ├─ /topics/nn-foundations/01-perceptron-mlp-and-activations/index.html (+4ms) 
+17:24:05   ├─ /topics/nn-foundations/02-loss-backprop-and-computation-graph/index.html (+4ms) 
+17:24:05   ├─ /topics/nn-foundations/03-training-dynamics-init-and-norm/index.html (+4ms) 
+17:24:05   ├─ /topics/nn-foundations/04-optimizers-lr-schedule-and-regularization/index.html (+4ms) 
+17:24:05   ├─ /topics/nn-foundations/05-cnn-fundamentals-and-receptive-field/index.html (+6ms) 
+17:24:05   ├─ /topics/nn-foundations/06-classic-vision-backbones-and-unet/index.html (+8ms) 
+17:24:05   ├─ /topics/nn-foundations/07-sequence-rnn-attention-and-transformer/index.html (+10ms) 
+17:24:05   ├─ /topics/nn-foundations/08-engineering-debugging-and-ablation/index.html (+5ms) 
+17:24:05   └─ /topics/nn-foundations/09-cheatsheet-formulas-and-interview-qa/index.html (+8ms) 
+17:24:05 ▶ src/pages/topics/[track]/index.astro
+17:24:05   ├─ /topics/hsi-msi/index.html (+4ms) 
+17:24:05   ├─ /topics/agent/index.html (+5ms) 
+17:24:05   ├─ /topics/dip-exam/index.html (+5ms) 
+17:24:05   ├─ /topics/nn-foundations/index.html (+3ms) 
+17:24:05   ├─ /topics/agent-foundations/index.html (+3ms) 
+17:24:05   ├─ /topics/dl-math/index.html (+4ms) 
+17:24:05   ├─ /topics/research-craft/index.html (+3ms) 
+17:24:05   ├─ /topics/review/index.html (+8ms) 
+17:24:05   └─ /topics/misc/index.html (+2ms) 
+17:24:05 ▶ src/pages/topics/index.astro
+17:24:05   └─ /topics/index.html (+17ms) 
+17:24:05 ✓ Completed in 1.03s.
+
+ generating optimized images 
+17:24:05   ▶ /_astro/2026-12-06_01_cover.BUECkpEg_w2fJt.webp (reused cache entry) (+6ms) (1/54)
+17:24:05   ▶ /_astro/2026-12-06_03_concept.CHzBjyEa_15CxTS.webp (reused cache entry) (+6ms) (2/54)
+17:24:05   ▶ /_astro/2026-12-06_02_formula.C9Lu9o60_1Kj6E8.webp (reused cache entry) (+7ms) (3/54)
+17:24:05   ▶ /_astro/2026-12-06_06_summary.eL3vOsyv_1dltTl.webp (reused cache entry) (+5ms) (4/54)
+17:24:05   ▶ /_astro/2026-12-06_04_architecture.8uGV-t-k_DR9L5.webp (reused cache entry) (+7ms) (5/54)
+17:24:05   ▶ /_astro/2026-12-05_01_cover.D9AiqWPb_Z1AYeA6.webp (reused cache entry) (+5ms) (6/54)
+17:24:05   ▶ /_astro/2026-12-05_03_architecture.BNamZLlN_1VqBQB.webp (reused cache entry) (+5ms) (7/54)
+17:24:05   ▶ /_astro/2026-12-05_04_code.CZL_V5U__ZCFhBz.webp (reused cache entry) (+5ms) (8/54)
+17:24:05   ▶ /_astro/2026-12-06_05_comparison.B3W-q3ue_2ds2jq.webp (reused cache entry) (+6ms) (9/54)
+17:24:05   ▶ /_astro/2026-12-05_02_formula.DUqWJSBf_Z25o6FO.webp (reused cache entry) (+6ms) (10/54)
+17:24:05   ▶ /_astro/2026-12-05_05_comparison.DD9bLhs0_8BA6p.webp (reused cache entry) (+7ms) (11/54)
+17:24:05   ▶ /_astro/2026-12-05_06_summary.KKG85lxi_23tpCK.webp (reused cache entry) (+7ms) (12/54)
+17:24:05   ▶ /_astro/2026-12-04_01_cover.DkkpCWSv_Z1jw1cJ.webp (reused cache entry) (+8ms) (13/54)
+17:24:05   ▶ /_astro/2026-12-04_04_concept.ByXOvH_G_ZHRaDa.webp (reused cache entry) (+9ms) (14/54)
+17:24:05   ▶ /_astro/2026-12-04_03_comparison.D1jsmIFH_Z19j0oE.webp (reused cache entry) (+10ms) (15/54)
+17:24:05   ▶ /_astro/2026-12-04_02_table.DdVekN7a_2aKQwv.webp (reused cache entry) (+11ms) (16/54)
+17:24:05   ▶ /_astro/2026-12-04_05_summary.B1T7OAEc_28jDvf.webp (reused cache entry) (+9ms) (17/54)
+17:24:05   ▶ /_astro/2026-12-04_06_code.DlHqVei4_Z1zykun.webp (reused cache entry) (+8ms) (18/54)
+17:24:05   ▶ /_astro/2026-12-03_03_comparison.Cg_zgc9d_Z17YClN.webp (reused cache entry) (+7ms) (19/54)
+17:24:05   ▶ /_astro/2026-12-03_02_formula.MR3zUNc9_1h71kV.webp (reused cache entry) (+7ms) (20/54)
+17:24:05   ▶ /_astro/2026-12-03_04_code.BcCDUw8D_ZJlkGz.webp (reused cache entry) (+7ms) (21/54)
+17:24:05   ▶ /_astro/2026-12-03_05_concept.C1Rp6Cfm_6jt6v.webp (reused cache entry) (+6ms) (22/54)
+17:24:05   ▶ /_astro/2026-12-03_01_cover.BpcKBm_g_1CR75J.webp (reused cache entry) (+10ms) (23/54)
+17:24:05   ▶ /_astro/2026-12-03_06_summary.DY17FLQG_Z19lQAG.webp (reused cache entry) (+8ms) (24/54)
+17:24:05   ▶ /_astro/2026-12-02_01_cover.Dk5_C4YP_SpbY8.webp (reused cache entry) (+13ms) (25/54)
+17:24:05   ▶ /_astro/2026-12-02_03_concept.C49ak4F0_1ds7s9.webp (reused cache entry) (+12ms) (26/54)
+17:24:05   ▶ /_astro/2026-12-02_05_comparison.DYN8wHxa_Z1PXi0R.webp (reused cache entry) (+12ms) (27/54)
+17:24:05   ▶ /_astro/2026-12-02_04_code.djc2zQKC_Z1hDb6i.webp (reused cache entry) (+12ms) (28/54)
+17:24:05   ▶ /_astro/2026-12-02_06_summary.vKfFfyMD_EXbaA.webp (reused cache entry) (+12ms) (29/54)
+17:24:05   ▶ /_astro/2026-12-02_02_table.XUKptL0r_1s1pCy.webp (reused cache entry) (+14ms) (30/54)
+17:24:05   ▶ /_astro/2026-12-01_01_cover.dHDV6B6S_1k5z0M.webp (reused cache entry) (+13ms) (31/54)
+17:24:05   ▶ /_astro/2026-12-01_02_formula.Dq1_yimJ_DAwWL.webp (reused cache entry) (+14ms) (32/54)
+17:24:05   ▶ /_astro/2026-12-01_03_comparison.DDPoGiyV_2tmFUg.webp (reused cache entry) (+11ms) (33/54)
+17:24:05   ▶ /_astro/2026-12-01_04_code.lWylWtYp_1kkkcE.webp (reused cache entry) (+5ms) (34/54)
+17:24:05   ▶ /_astro/2026-12-01_05_concept.C8VXDeXi_Z1a69Hb.webp (reused cache entry) (+5ms) (35/54)
+17:24:05   ▶ /_astro/2026-12-01_06_summary.B_icMxe2_ZkwWW7.webp (reused cache entry) (+6ms) (36/54)
+17:24:05   ▶ /_astro/2026-11-30_01_cover.BDoMUicN_1aCR7b.webp (reused cache entry) (+6ms) (37/54)
+17:24:05   ▶ /_astro/2026-11-30_02_formula.DQjcb_gg_ZjFFG9.webp (reused cache entry) (+6ms) (38/54)
+17:24:05   ▶ /_astro/2026-11-30_03_concept.Df1WMvCI_Z11zl3Y.webp (reused cache entry) (+4ms) (39/54)
+17:24:05   ▶ /_astro/2026-11-30_04_comparison.Qs0Ep1m6_Z1k7Cy5.webp (reused cache entry) (+5ms) (40/54)
+17:24:05   ▶ /_astro/2026-11-30_05_code.CC1SqdMl_OqxPP.webp (reused cache entry) (+4ms) (41/54)
+17:24:05   ▶ /_astro/2026-11-30_06_summary.Czgd7RMM_ZrWf7R.webp (reused cache entry) (+4ms) (42/54)
+17:24:05   ▶ /_astro/2026-11-29_01_cover.CN4Mtp1b_Z1STm3x.webp (reused cache entry) (+5ms) (43/54)
+17:24:05   ▶ /_astro/2026-11-29_03_formula.CA13_XFc_1p0ELD.webp (reused cache entry) (+5ms) (44/54)
+17:24:05   ▶ /_astro/2026-11-29_02_concept.CwyXKdJW_5J5ud.webp (reused cache entry) (+5ms) (45/54)
+17:24:05   ▶ /_astro/2026-11-29_04_comparison.DuH6OPgj_PIJNK.webp (reused cache entry) (+7ms) (46/54)
+17:24:05   ▶ /_astro/2026-11-29_05_code.Agh711IL_nl4Uh.webp (reused cache entry) (+12ms) (47/54)
+17:24:05   ▶ /_astro/2026-11-29_06_summary.DyF-CADM_Z1bi2K8.webp (reused cache entry) (+12ms) (48/54)
+17:24:05   ▶ /_astro/2026-11-28_02_concept.C21-IgiQ_18nWE5.webp (reused cache entry) (+12ms) (49/54)
+17:24:05   ▶ /_astro/2026-11-28_01_cover.BVFJBwp0_Z1lrfXw.webp (reused cache entry) (+12ms) (50/54)
+17:24:05   ▶ /_astro/2026-11-28_03_formula.iy9o53-Q_1BLb30.webp (reused cache entry) (+12ms) (51/54)
+17:24:05   ▶ /_astro/2026-11-28_04_architecture.kEWWPygs_usBHm.webp (reused cache entry) (+12ms) (52/54)
+17:24:05   ▶ /_astro/2026-11-28_05_code.BCCDXCWk_Z1SUoA6.webp (reused cache entry) (+12ms) (53/54)
+17:24:05   ▶ /_astro/2026-11-28_06_summary.C87iNstV_1IcjiW.webp (reused cache entry) (+10ms) (54/54)
+17:24:05 ✓ Completed in 48ms.
+
+17:24:05 [build] 115 page(s) built in 4.83s
+17:24:05 [build] Complete!

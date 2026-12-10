@@ -1,0 +1,31 @@
+[
+  {
+    "check": "MCP stdio + Streamable HTTP discovery and execution",
+    "passed": true,
+    "output": "discovered ['local_multiply', 'remote_multiply']\nlocal MCP receipt [{'type': 'text', 'text': '42', 'id': 'lc_8887ee3f-8744-4090-98e9-f84dae2a4cb2'}] artifact {'structured_content': {'result': 42}}\nremote MCP receipt [{'type': 'text', 'text': '42', 'id': 'lc_6aab2842-ee8c-44e0-b172-b9930d27f638'}] artifact {'structured_content': {'result': 42}}\n"
+  },
+  {
+    "check": "SSE HTTP client: content events, usage, TTFT, intervals",
+    "passed": true,
+    "output": {
+      "seconds": 0.0022597000934183598,
+      "ttft": 0.0020053000189363956,
+      "mean_content_chunk_interval": 0.00011060014367103577,
+      "content_chunks": 2,
+      "usage": {
+        "prompt_tokens": 5,
+        "completion_tokens": 3,
+        "total_tokens": 8
+      },
+      "end_to_end_output_tps": 1327.6098048311146
+    }
+  },
+  {
+    "check": "Added MoE, NTK, speculative distribution and attention numerator arithmetic",
+    "passed": true
+  },
+  {
+    "check": "Original site config and all original tracks preserved",
+    "passed": true
+  }
+]

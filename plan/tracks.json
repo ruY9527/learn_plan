@@ -55,6 +55,85 @@
       }
     },
     {
+      "id": "nn-foundations",
+      "aliases": [
+        "NN",
+        "nn_foundations",
+        "神经网络基础"
+      ],
+      "name": "神经网络基础精讲",
+      "shortName": "神经网络",
+      "status": "active",
+      "pinned": true,
+      "description": "从数学张量、手写反向传播到 CNN、Transformer 与可复现实验的完整基础教材。",
+      "dir": "topics/nn_foundations",
+      "theme": {
+        "color": "indigo",
+        "gradient": [
+          "#4F46E5",
+          "#06B6D4"
+        ],
+        "tint": "#EEF2FF"
+      }
+    },
+    {
+      "id": "agent-foundations",
+      "aliases": [
+        "agent_foundations",
+        "AI Agent 基础"
+      ],
+      "name": "AI Agent 基础精讲",
+      "shortName": "Agent 基础",
+      "status": "active",
+      "pinned": true,
+      "description": "从无状态 API、工具循环到上下文、RAG、MCP、协作与评测安全的完整工程教材。",
+      "dir": "topics/agent_foundations",
+      "theme": {
+        "color": "emerald",
+        "gradient": [
+          "#059669",
+          "#0D9488"
+        ],
+        "tint": "#ECFDF5"
+      }
+    },
+    {
+      "id": "langchain-foundations",
+      "aliases": [
+        "langchain_foundations",
+        "LangGraph"
+      ],
+      "name": "LangChain 与 LangGraph 精讲",
+      "shortName": "LangChain",
+      "status": "active",
+      "pinned": true,
+      "description": "现代模块化模型接口、LCEL、工具与RAG、LangGraph状态恢复及LangSmith流式评测全栈教材。",
+      "dir": "topics/langchain_foundations",
+      "theme": {
+        "color": "sky",
+        "gradient": [
+          "#0284C7",
+          "#6366F1"
+        ],
+        "tint": "#F0F9FF"
+      }
+    },
+    {
+      "id": "llm-foundations",
+      "aliases": ["llm_foundations", "LLM 底层原理"],
+      "name": "LLM 原理、微调与推理",
+      "shortName": "LLM 底层",
+      "status": "active",
+      "pinned": true,
+      "description": "现代语言模型架构、预训练与后训练、LoRA/QLoRA、KV Cache、FlashAttention 和量化部署的完整教材。",
+      "dir": "topics/llm_foundations",
+      "theme": {
+        "color": "violet",
+        "gradient": ["#7C3AED", "#EC4899"],
+        "tint": "#F5F3FF"
+      }
+    },
+    {
       "id": "dl-math",
       "aliases": ["DL", "Math", "DL-Math"],
       "name": "深度学习与数学基础",

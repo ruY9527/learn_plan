@@ -1,0 +1,194 @@
+[
+  {
+    "file": "00-math-and-tensor-foundations.md",
+    "block": 0,
+    "returncode": 0,
+    "output": "loop seconds 0.2318128002807498\nnumpy 1.690024510025978e-05 (64, 64)\ntorch 4.850002005696297e-05 (64, 64)\nstride (3, 1) (1, 3) flat tensor([0, 3, 1, 4, 2, 5])\nbroadcast bug torch.Size([4, 4])\n",
+    "folder": "nn_foundations",
+    "sha256": "8b1d4d226e797792604353d01ba1c81c8136abe0b019df671d6564df91748918"
+  },
+  {
+    "file": "00-math-and-tensor-foundations.md",
+    "block": 1,
+    "returncode": 0,
+    "output": "clear True w,b,loss 2.997588872909546 1.999999761581421 2.30557270697318e-06\nclear False w,b,loss 2.1935696601867676 1.542398452758789 2.4604969024658203\n",
+    "folder": "nn_foundations",
+    "sha256": "6b38fee4c9352bc0e077038ef50b808c9c3d599eca2432833d41ca417fd3c279"
+  },
+  {
+    "file": "01-perceptron-mlp-and-activations.md",
+    "block": 0,
+    "returncode": 0,
+    "output": "Identity val accuracy 0.8650000095367432\nReLU val accuracy 1.0\nGELU val accuracy 1.0\ndead fraction 1.0 gradient 0.0\n",
+    "folder": "nn_foundations",
+    "sha256": "e47014a6c3f946d4d824921fa89586457d9e616aaba805b22ddd4df7d7928a3d"
+  },
+  {
+    "file": "02-loss-backprop-and-computation-graph.md",
+    "block": 0,
+    "returncode": 0,
+    "output": "gradient relative error 2.372097835773349e-10\n0 batch loss 1.1600469678850336 train acc 0.585\n3500 batch loss 0.004516163809557761 train acc 1.0\n7000 batch loss 0.0019751770616851447 train acc 1.0\n10500 batch loss 0.001083345020075012 train acc 1.0\nfinal train accuracy 1.0\n",
+    "folder": "nn_foundations",
+    "sha256": "ad752fbf9508687e9d51535488e01f517b86a6b8024d1cfc787a45c1b34890e0"
+  },
+  {
+    "file": "03-training-dynamics-init-and-norm.md",
+    "block": 0,
+    "returncode": 0,
+    "output": "\nmode small\n1 mean/std 0.04534284025430679 0.06607120484113693\n2 mean/std 0.0034732103813439608 0.005168719682842493\n3 mean/std 0.0002861153625417501 0.000417129514971748\n4 mean/std 2.431938992231153e-05 3.3300402719760314e-05\n5 mean/std 2.07206198865606e-06 2.9247269139887067e-06\n6 mean/std 1.9281473839782848e-07 2.586609753052471e-07\n7 mean/std 1.3300296863860694e-08 2.20202061029795e-08\n8 mean/std 1.1389755805168988e-09 1.6502164079668091e-09\n9 mean/std 7.77734127099805e-11 1.2431780604948983e-10\n10 mean/std 6.505029587905442e-12 8.969954987114725e-12\n\nmode large\n1 mean/std 4.534284591674805 6.607120037078857\n2 mean/std 34.73210525512695 51.687198638916016\n3 mean/std 286.1153564453125 417.1295471191406\n4 mean/std 2431.939453125 3330.040771484375\n5 mean/std 20720.623046875 29247.2734375\n6 mean/std 192814.765625 258661.0\n7 mean/std 1330029.875 2202021.0\n8 mean/std 11389757.0 16502167.0\n9 mean/std 77773424.0 124317832.0\n10 mean/std 650503168.0 896995648.0\n\nmode he\n1 mean/std 0.5667855739593506 0.8258900046348572\n2 mean/std 0.5426891446113586 0.8076124787330627\n3 mean/std 0.558819055557251 0.8147061467170715\n4 mean/std 0.5937352180480957 0.8129982352256775\n5 mean/std 0.6323432326316833 0.8925559520721436\n6 mean/std 0.7355299592018127 0.9867134094238281\n7 mean/std 0.6342076659202576 1.0500054359436035\n8 mean/std 0.6788824200630188 0.9836058020591736\n9 mean/std 0.57945716381073 0.9262400269508362\n10 mean/std 0.6058282852172852 0.8353922963142395\n\nmode he_bn\n1 mean/std 0.4008413851261139 0.5809747576713562\n2 mean/std 0.40007850527763367 0.5877586603164673\n3 mean/std 0.3982170522212982 0.5777981281280518\n4 mean/std 0.3985815942287445 0.5905033349990845\n5 mean/std 0.39776134490966797 0.5818041563034058\n6 mean/std 0.39406734704971313 0.5911575555801392\n7 mean/std 0.3901927173137665 0.5904781818389893\n8 mean/std 0.3911278247833252 0.5932267308235168\n9 mean/std 0.38875341415405273 0.5872558355331421\n10 mean/std 0.39259153604507446 0.5840935707092285\nBN numerical tensor([-1.3242, -1.0835, -0.8427, -0.6019, -1.3242, -1.0835, -0.8427, -0.6019,\n         0.6019,  0.8427,  1.0835,  1.3242,  0.6019,  0.8427,  1.0835,  1.3242],\n       dtype=torch.float64)\nLN numerical tensor([-1.5275, -1.0911, -0.6547, -0.2182,  0.2182,  0.6547,  1.0911,  1.5275,\n        -1.5275, -1.0911, -0.6547, -0.2182,  0.2182,  0.6547,  1.0911,  1.5275],\n       dtype=torch.float64)\nwrong train mode 0.9999799728393555 -1.0\neval -0.22119757533073425 -0.22119757533073425\n",
+    "folder": "nn_foundations",
+    "sha256": "0ef354643ef64c05f4c7d5600751e8e447d2798e27f9685ef658225f11f87ea3"
+  },
+  {
+    "file": "04-optimizers-lr-schedule-and-regularization.md",
+    "block": 0,
+    "returncode": 0,
+    "output": "SGD 424 [0.14103345572948456, 0.0] objective 0.0009945217752829194\nMomentum 83 [0.12303796410560608, -0.00444123987108469] objective 0.0008555400418117642\nAdam 203 [0.14057503640651703, 1.1527024980750866e-05] objective 0.0009880677098408341\nAdamW 190 [0.13987097144126892, -1.5409415937028825e-05] objective 0.00097819569054991\n",
+    "folder": "nn_foundations",
+    "sha256": "d0d90b7883a730c7e17bf0359ad552d8c8e408f3ea3bc89d0b8720313311d4ea"
+  },
+  {
+    "file": "04-optimizers-lr-schedule-and-regularization.md",
+    "block": 1,
+    "returncode": 0,
+    "output": "synthetic pipeline check; not CIFAR performance\nbase train loss/acc 0.6933862566947937 0.453125 val loss/acc 0.6918256282806396 0.5703125 loss gap -0.0015606284141540527\ndecay train loss/acc 0.6933720409870148 0.453125 val loss/acc 0.691847026348114 0.578125 loss gap -0.0015250146389007568\ndropout train loss/acc 0.6911812126636505 0.5390625 val loss/acc 0.7126263976097107 0.453125 loss gap 0.02144518494606018\naugment_cosine train loss/acc 0.701545000076294 0.5390625 val loss/acc 0.7177326083183289 0.453125 loss gap 0.016187608242034912\n",
+    "folder": "nn_foundations",
+    "sha256": "04f3ff221ac752dfae1454ff46bc4b7e786245ba8d5076dccd227524f4d66928"
+  },
+  {
+    "file": "05-cnn-fundamentals-and-receptive-field.md",
+    "block": 0,
+    "returncode": 0,
+    "output": "Conv2d (1, 8, 32, 32) RF 3 jump 1 params 216 MACs/image 221184\nMaxPool2d (1, 8, 16, 16) RF 4 jump 2 params 0 MACs/image 0\nConv2d (1, 16, 16, 16) RF 8 jump 2 params 1152 MACs/image 294912\nConv2d (1, 16, 16, 16) RF 16 jump 2 params 2304 MACs/image 589824\nparams 18432 milliseconds 0.18835666899879774\nparams 2336 milliseconds 0.16695999850829443\n0 (1, 8, 32, 32) own params 216\n1 (1, 8, 16, 16) own params 0\n2 (1, 16, 16, 16) own params 1152\n3 (1, 16, 16, 16) own params 2304\n",
+    "folder": "nn_foundations",
+    "sha256": "040dc95e6bf172f5f9009168b29713e3a5bab44a8bcdad6c49252c7b43d253dc"
+  },
+  {
+    "file": "06-classic-vision-backbones-and-unet.md",
+    "block": 0,
+    "returncode": 0,
+    "output": "stage 1 (2, 64, 32, 32)\nstage 2 (2, 128, 16, 16)\nstage 3 (2, 256, 8, 8)\nstage 4 (2, 512, 4, 4)\n",
+    "folder": "nn_foundations",
+    "sha256": "da09f14d9c924391c3ae6b22d91507e970615bc0b5e1d453eda026885ba56f5c"
+  },
+  {
+    "file": "06-classic-vision-backbones-and-unet.md",
+    "block": 1,
+    "returncode": 0,
+    "output": "encoder torch.Size([2, 16, 128, 128]) torch.Size([2, 32, 64, 64]) torch.Size([2, 64, 32, 32]) mid torch.Size([2, 128, 16, 16])\nconcat (2, 192, 32, 32)\nconcat (2, 96, 64, 64)\nconcat (2, 48, 128, 128)\nencoder torch.Size([2, 16, 127, 127]) torch.Size([2, 32, 63, 63]) torch.Size([2, 64, 31, 31]) mid torch.Size([2, 128, 15, 15])\nconcat (2, 192, 31, 31)\nconcat (2, 96, 63, 63)\nconcat (2, 48, 127, 127)\n",
+    "folder": "nn_foundations",
+    "sha256": "83e073a76b9dfd76aa938f72a70e0d04c37242f8aa5632472ae95b7f3f6c8ebd"
+  },
+  {
+    "file": "07-sequence-rnn-attention-and-transformer.md",
+    "block": 0,
+    "returncode": 0,
+    "output": "logits torch.Size([2, 10]) attention torch.Size([2, 4, 17, 17]) row sums tensor([[[1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000,\n          1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000,\n          1.0000],\n         [1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000,\n          1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000,\n          1.0000],\n         [1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000,\n          1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000,\n          1.0000],\n         [1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000,\n          1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000,\n          1.0000]],\n\n        [[1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000,\n          1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000,\n          1.0000],\n         [1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000,\n          1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000,\n          1.0000],\n         [1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000,\n          1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000,\n          1.0000],\n         [1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000,\n          1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000,\n          1.0000]]])\ncausal test passed\n",
+    "folder": "nn_foundations",
+    "sha256": "7991d2c233c90d9366060a4135baa6e22bcfcaf421288413c27b4fc484df0781"
+  },
+  {
+    "file": "08-engineering-debugging-and-ablation.md",
+    "block": 0,
+    "returncode": 0,
+    "output": "0 train 1.0478363037109375 val 0.9544764161109924 grad_norm_before_clip 0.46300387382507324 lr 0.01\n1 train 0.8559513092041016 val 0.7620806396007538 grad_norm_before_clip 0.47834280133247375 lr 0.009797464868072488\n2 train 0.6503458817799886 val 0.5766655802726746 grad_norm_before_clip 0.4416426122188568 lr 0.009206267664155906\n3 train 0.473959743976593 val 0.4524422734975815 grad_norm_before_clip 0.32743868231773376 lr 0.008274303669726426\n4 train 0.34971033533414203 val 0.37394818663597107 grad_norm_before_clip 0.28440743684768677 lr 0.007077075065009433\n5 train 0.267937367161115 val 0.32414497435092926 grad_norm_before_clip 0.24836717545986176 lr 0.005711574191366427\n6 train 0.21364004040757814 val 0.2959652990102768 grad_norm_before_clip 0.2293039709329605 lr 0.004288425808633574\n7 train 0.18328438699245453 val 0.2808200716972351 grad_norm_before_clip 0.18851324915885925 lr 0.0029229249349905684\n8 train 0.1643375474959612 val 0.2720029503107071 grad_norm_before_clip 0.20147214829921722 lr 0.001725696330273575\n9 train 0.15370173131426176 val 0.26819776743650436 grad_norm_before_clip 0.20678266882896423 lr 0.0007937323358440934\n10 train 0.14857602616151175 val 0.26660343259572983 grad_norm_before_clip 0.19576172530651093 lr 0.00020253513192751372\n11 train 0.1470205013950666 val 0.2663460224866867 grad_norm_before_clip 0.2218235582113266 lr 0.0\n",
+    "folder": "nn_foundations",
+    "sha256": "5582306762ba2402f3f8c5e583c9d0e2177ef7f7d3481e30c59c0bcacf7038ed"
+  },
+  {
+    "file": "09-cheatsheet-formulas-and-interview-qa.md",
+    "block": 0,
+    "returncode": 0,
+    "output": "normalized axis 0 [[-1. -1.]\n [ 1.  1.]]\nnormalized axis 1 [[-1.  1.]\n [-1.  1.]]\ncausal False weights [[0.78698604 0.10650698 0.10650698]\n [0.10650698 0.78698604 0.10650698]\n [0.10650698 0.10650698 0.78698604]] output [[0.89349302 0.21301396]\n [0.21301396 0.89349302]\n [0.89349302 0.89349302]]\ncausal True weights [[1.         0.         0.        ]\n [0.11920292 0.88079708 0.        ]\n [0.10650698 0.10650698 0.78698604]] output [[1.         0.        ]\n [0.11920292 0.88079708]\n [0.89349302 0.89349302]]\n",
+    "folder": "nn_foundations",
+    "sha256": "dd4e016a4ce1e36487a4f87f4aa5a7cc526b6c0c247f050bbfa604858f651795"
+  },
+  {
+    "file": "00-llm-api-and-structured-outputs.md",
+    "block": 0,
+    "returncode": 0,
+    "output": "{\"tasks\":[{\"title\":\"审查报告草稿\",\"priority\":\"high\"}]}\n",
+    "folder": "agent_foundations",
+    "sha256": "7c8b0db22f62806f87784e8e9de966cd8c0ab48a0f3ac141c2116ad3a2a9a610"
+  },
+  {
+    "file": "01-agent-anatomy-and-minimal-loop.md",
+    "block": 0,
+    "returncode": 0,
+    "output": "\u001b[36mstep=0 tool=read_local_note\u001b[0m\n\u001b[36mstep=1 tool=calculator\u001b[0m\n\u001b[36mstep=2 tool=get_current_time\u001b[0m\n[\n  {\n    \"role\": \"system\",\n    \"content\": \"只用已提供工具；结果来自观察。\"\n  },\n  {\n    \"role\": \"user\",\n    \"content\": \"读取 task.txt，计算总数并记录 UTC 时间。\"\n  },\n  {\n    \"role\": \"assistant\",\n    \"content\": null,\n    \"tool_calls\": [\n      {\n        \"id\": \"c0\",\n        \"type\": \"function\",\n        \"function\": {\n          \"name\": \"read_local_note\",\n          \"arguments\": \"{\\\"name\\\": \\\"task.txt\\\"}\"\n        }\n      }\n    ]\n  },\n  {\n    \"role\": \"tool\",\n    \"tool_call_id\": \"c0\",\n    \"content\": \"{\\\"ok\\\": true, \\\"result\\\": \\\"计算 12+30。\\\"}\"\n  },\n  {\n    \"role\": \"assistant\",\n    \"content\": null,\n    \"tool_calls\": [\n      {\n        \"id\": \"c1\",\n        \"type\": \"function\",\n        \"function\": {\n          \"name\": \"calculator\",\n          \"arguments\": \"{\\\"expression\\\": \\\"12+30\\\"}\"\n        }\n      }\n    ]\n  },\n  {\n    \"role\": \"tool\",\n    \"tool_call_id\": \"c1\",\n    \"content\": \"{\\\"ok\\\": true, \\\"result\\\": 42}\"\n  },\n  {\n    \"role\": \"assistant\",\n    \"content\": null,\n    \"tool_calls\": [\n      {\n        \"id\": \"c2\",\n        \"type\": \"function\",\n        \"function\": {\n          \"name\": \"get_current_time\",\n          \"arguments\": \"{}\"\n        }\n      }\n    ]\n  },\n  {\n    \"role\": \"tool\",\n    \"tool_call_id\": \"c2\",\n    \"content\": \"{\\\"ok\\\": true, \\\"result\\\": \\\"2026-12-10T09:07:01.514786+00:00\\\"}\"\n  },\n  {\n    \"role\": \"assistant\",\n    \"content\": \"[{\\\"ok\\\": true, \\\"result\\\": \\\"计算 12+30。\\\"}, {\\\"ok\\\": true, \\\"result\\\": 42}, {\\\"ok\\\": true, \\\"result\\\": \\\"2026-12-10T09:07:01.514786+00:00\\\"}]\"\n  }\n]\nfinal: [{\"ok\": true, \"result\": \"计算 12+30。\"}, {\"ok\": true, \"result\": 42}, {\"ok\": true, \"result\": \"2026-12-10T09:07:01.514786+00:00\"}]\n",
+    "folder": "agent_foundations",
+    "sha256": "56d032f5d5fe85ecd9095d701f47710fa0d304e5e3cc5166c799842f04364437"
+  },
+  {
+    "file": "02-tool-use-and-function-calling.md",
+    "block": 0,
+    "returncode": 0,
+    "output": "[{\"type\": \"function\", \"function\": {\"name\": \"search_notes\", \"description\": \"只读搜索本地笔记；可安全重复执行。\", \"parameters\": {\"additionalProperties\": false, \"properties\": {\"query\": {\"description\": \"笔记检索词，例如 attention\", \"maxLength\": 80, \"minLength\": 1, \"title\": \"Query\", \"type\": \"string\"}, \"limit\": {\"default\": 2, \"description\": \"返回条数，范围 1—5\", \"maximum\": 5, \"minimum\": 1, \"title\": \"Limit\", \"type\": \"integer\"}}, \"required\": [\"query\"], \"title\": \"search_notesArgs\", \"type\": \"object\"}}}]\n[{\"role\": \"tool\", \"tool_call_id\": \"a0\", \"content\": \"{\\\"ok\\\": false, \\\"error\\\": {\\\"code\\\": \\\"validation\\\", \\\"retryable\\\": true, \\\"message\\\": \\\"1 validation error for search_notesArgs\\\\nlimit\\\\n  Input should be less than or equal to 5 [type=less_than_equal, input_value=99, input_type=int]\\\\n    For further information visit https://errors.pydantic.dev/2.12/v/less_than_equal\\\", \\\"hint\\\": \\\"根据参数 Schema 修正后使用新 ID 重试\\\"}}\"}]\n[{\"role\": \"tool\", \"tool_call_id\": \"a1\", \"content\": \"{\\\"ok\\\": true, \\\"result\\\": [{\\\"id\\\": \\\"n1\\\", \\\"title\\\": \\\"attention scaling\\\"}, {\\\"id\\\": \\\"n2\\\", \\\"title\\\": \\\"causal attention\\\"}]}\"}]\n",
+    "folder": "agent_foundations",
+    "sha256": "0b4d5458eb4e4c9e86db74ccd04a7ab5a9c602dae6c13ab2d4e261a93cf0d80a"
+  },
+  {
+    "file": "03-reasoning-planning-and-reflection.md",
+    "block": 0,
+    "returncode": 0,
+    "output": "0 [{\"id\": \"fetch\", \"desc\": \"读取实验数据\", \"status\": \"done\", \"result\": {\"A\": 10, \"B\": 20, \"C\": 30}}, {\"id\": \"report\", \"desc\": \"生成对照报告\", \"status\": \"pending\", \"result\": null}]\n1 [{\"id\": \"fetch\", \"desc\": \"读取实验数据\", \"status\": \"done\", \"result\": {\"A\": 10, \"B\": 20, \"C\": 30}}, {\"id\": \"unit\", \"desc\": \"核对测量单位\", \"status\": \"pending\", \"result\": null}, {\"id\": \"report\", \"desc\": \"生成对照报告\", \"status\": \"pending\", \"result\": {\"candidate\": {\"values\": {\"A\": 10, \"B\": 20, \"C\": 30}, \"unit\": null}, \"feedback\": \"缺少经数据字典核对的 ms 单位\"}}]\n2 [{\"id\": \"fetch\", \"desc\": \"读取实验数据\", \"status\": \"done\", \"result\": {\"A\": 10, \"B\": 20, \"C\": 30}}, {\"id\": \"unit\", \"desc\": \"核对测量单位\", \"status\": \"done\", \"result\": \"ms\"}, {\"id\": \"report\", \"desc\": \"生成对照报告\", \"status\": \"pending\", \"result\": {\"candidate\": {\"values\": {\"A\": 10, \"B\": 20, \"C\": 30}, \"unit\": null}, \"feedback\": \"缺少经数据字典核对的 ms 单位\"}}]\n3 [{\"id\": \"fetch\", \"desc\": \"读取实验数据\", \"status\": \"done\", \"result\": {\"A\": 10, \"B\": 20, \"C\": 30}}, {\"id\": \"unit\", \"desc\": \"核对测量单位\", \"status\": \"done\", \"result\": \"ms\"}, {\"id\": \"report\", \"desc\": \"生成对照报告\", \"status\": \"done\", \"result\": {\"candidate\": {\"values\": {\"A\": 10, \"B\": 20, \"C\": 30}, \"unit\": \"ms\"}, \"feedback\": \"通过\"}}]\n{'values': {'A': 10, 'B': 20, 'C': 30}, 'unit': 'ms'}\nexpected breaker: 相同环境下重复动作熔断\n",
+    "folder": "agent_foundations",
+    "sha256": "eb9b239b139a6f19f34e36d5e3f68bee432c9e9541f8e0a54a01ecfc407063b8"
+  },
+  {
+    "file": "04-context-engineering-and-memory.md",
+    "block": 0,
+    "returncode": 0,
+    "output": "estimated tokens before/after 4759 1292\n[('limit', '1—100', 'spec-v2-explicit-replacement')]\n",
+    "folder": "agent_foundations",
+    "sha256": "481a70ae6b2896bf93e09557ed8c4d89c98aa3f8c109fb7a9a55de19ac8a8761"
+  },
+  {
+    "file": "05-rag-and-agentic-retrieval.md",
+    "block": 0,
+    "returncode": 0,
+    "output": "[\n  {\n    \"role\": \"user\",\n    \"content\": \"项目 A 指标怎样计算？\"\n  },\n  {\n    \"role\": \"assistant\",\n    \"content\": null,\n    \"tool_calls\": [\n      {\n        \"id\": \"r0\",\n        \"type\": \"function\",\n        \"function\": {\n          \"name\": \"hybrid_search\",\n          \"arguments\": \"{\\\"query\\\": \\\"project A metric\\\", \\\"limit\\\": 1}\"\n        }\n      }\n    ]\n  },\n  {\n    \"role\": \"tool\",\n    \"tool_call_id\": \"r0\",\n    \"content\": \"[{\\\"source_id\\\": \\\"A\\\", \\\"text\\\": \\\"Project A uses ScoreX as its evaluation metric.\\\", \\\"rrf\\\": 0.03278688524590164}]\"\n  },\n  {\n    \"role\": \"assistant\",\n    \"content\": null,\n    \"tool_calls\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"function\",\n        \"function\": {\n          \"name\": \"hybrid_search\",\n          \"arguments\": \"{\\\"query\\\": \\\"ScoreX definition formula\\\", \\\"limit\\\": 1}\"\n        }\n      }\n    ]\n  },\n  {\n    \"role\": \"tool\",\n    \"tool_call_id\": \"r1\",\n    \"content\": \"[{\\\"source_id\\\": \\\"B\\\", \\\"text\\\": \\\"ScoreX definition formula is 2PR/(P+R) when P+R>0. P is precision R is recall.\\\", \\\"rrf\\\": 0.03278688524590164}]\"\n  },\n  {\n    \"role\": \"assistant\",\n    \"content\": \"项目 A 使用 ScoreX [A]；ScoreX=2PR/(P+R)，P+R>0 [B]。\"\n  }\n]\nhand calculation {'A': 0.032266458495966696, 'B': 0.03252247488101534, 'C': 0.03200204813108039, 'D': 0.03125}\n",
+    "folder": "agent_foundations",
+    "sha256": "ec972c7dde1be190d011cc76c8bc68cf50b893d8a333aca959f10f2320d8c5f2"
+  },
+  {
+    "file": "06-mcp-skills-and-sandbox-execution.md",
+    "block": 0,
+    "returncode": 0,
+    "output": "C> {\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"client\", \"version\": \"1.0\"}}} \nS> {\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {\"tools\": {}}, \"serverInfo\": {\"name\": \"lesson\", \"version\": \"1.0\"}}}\nC> {\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"} \nS> None\nC> {\"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"tools/list\", \"params\": {}} \nS> {\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"tools\": [{\"name\": \"add\", \"description\": \"\\u53ea\\u8bfb\\u4e24\\u6570\\u6c42\\u548c\", \"inputSchema\": {\"type\": \"object\", \"properties\": {\"a\": {\"type\": \"number\"}, \"b\": {\"type\": \"number\"}}, \"required\": [\"a\", \"b\"], \"additionalProperties\": false}}]}}\nC> {\"jsonrpc\": \"2.0\", \"id\": 3, \"method\": \"tools/call\", \"params\": {\"name\": \"add\", \"arguments\": {\"a\": 2, \"b\": 3}}} \nS> {\"jsonrpc\": \"2.0\", \"id\": 3, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"5\"}], \"structuredContent\": {\"sum\": 5}, \"isError\": false}}\n",
+    "folder": "agent_foundations",
+    "sha256": "5cf635a65065286bcfed895532700af61b33233cb3513d8802618b410f244eb0"
+  },
+  {
+    "file": "06-mcp-skills-and-sandbox-execution.md",
+    "block": 1,
+    "returncode": 0,
+    "output": "layer 1 {'review': '审查本地差异与测试'}\nlayer 2 ---\nname: review\ndescription: 审查本地差异与测试\n---\n先读差异，再核对测试。\nlayer 3 核对目标、边界与退出码。\n",
+    "folder": "agent_foundations",
+    "sha256": "568b83d8ea6a84a17756706f0c2726802f18df4cbf4abea29766bfa9de23d2b8"
+  },
+  {
+    "file": "07-workflows-and-multi-agent-systems.md",
+    "block": 0,
+    "returncode": 0,
+    "output": "worker complete paper private messages 2\nworker complete code private messages 2\nworker complete config private messages 2\n{\n  \"workers\": [\n    {\n      \"task_id\": \"paper\",\n      \"claims\": [\n        {\n          \"text\": \"论文目标为图像恢复\",\n          \"evidence\": \"paper.md#objective\"\n        }\n      ],\n      \"open_questions\": [],\n      \"artifact\": \"C:\\\\Users\\\\ADMINI~1\\\\AppData\\\\Local\\\\Temp\\\\tmphao8b6f_\\\\paper\\\\report.json\",\n      \"input_tokens\": 20000,\n      \"output_tokens\": 500\n    },\n    {\n      \"task_id\": \"code\",\n      \"claims\": [\n        {\n          \"text\": \"接口输入为图像张量\",\n          \"evidence\": \"model.py#forward\"\n        }\n      ],\n      \"open_questions\": [],\n      \"artifact\": \"C:\\\\Users\\\\ADMINI~1\\\\AppData\\\\Local\\\\Temp\\\\tmphao8b6f_\\\\code\\\\report.json\",\n      \"input_tokens\": 20000,\n      \"output_tokens\": 500\n    },\n    {\n      \"task_id\": \"config\",\n      \"claims\": [\n        {\n          \"text\": \"数据版本尚未记录\",\n          \"evidence\": \"train.json#dataset_version\"\n        }\n      ],\n      \"open_questions\": [\n        \"需要数据快照标识\"\n      ],\n      \"artifact\": \"C:\\\\Users\\\\ADMINI~1\\\\AppData\\\\Local\\\\Temp\\\\tmphao8b6f_\\\\config\\\\report.json\",\n      \"input_tokens\": 20000,\n      \"output_tokens\": 500\n    }\n  ],\n  \"failures\": [],\n  \"open_questions\": [\n    \"需要数据快照标识\"\n  ],\n  \"fixture_total_tokens\": 65500,\n  \"seconds\": 0.032094300258904696,\n  \"status\": \"reviewed_with_open_questions\"\n}\n",
+    "folder": "agent_foundations",
+    "sha256": "6ddfa3b9234582cc9a1253e3bd14014ee9ede90767ec027cd61a1424b8323a91"
+  },
+  {
+    "file": "08-agent-evals-observability-and-safety.md",
+    "block": 0,
+    "returncode": 0,
+    "output": "20 cases [{'case': 0, 'pass_at_k': 1.0, 'pass_all_k_without_replacement': 0.6, 'pass_power_k_iid_plugin': 0.6400000000000001, 'mean_steps': 1.0}, {'case': 1, 'pass_at_k': 1.0, 'pass_all_k_without_replacement': 0.6, 'pass_power_k_iid_plugin': 0.6400000000000001, 'mean_steps': 1.0}, {'case': 2, 'pass_at_k': 1.0, 'pass_all_k_without_replacement': 0.6, 'pass_power_k_iid_plugin': 0.6400000000000001, 'mean_steps': 1.0}, {'case': 3, 'pass_at_k': 1.0, 'pass_all_k_without_replacement': 0.6, 'pass_power_k_iid_plugin': 0.6400000000000001, 'mean_steps': 1.0}, {'case': 4, 'pass_at_k': 1.0, 'pass_all_k_without_replacement': 0.6, 'pass_power_k_iid_plugin': 0.6400000000000001, 'mean_steps': 1.0}, {'case': 5, 'pass_at_k': 1.0, 'pass_all_k_without_replacement': 0.6, 'pass_power_k_iid_plugin': 0.6400000000000001, 'mean_steps': 1.0}, {'case': 6, 'pass_at_k': 1.0, 'pass_all_k_without_replacement': 0.6, 'pass_power_k_iid_plugin': 0.6400000000000001, 'mean_steps': 1.0}, {'case': 7, 'pass_at_k': 1.0, 'pass_all_k_without_replacement': 0.6, 'pass_power_k_iid_plugin': 0.6400000000000001, 'mean_steps': 1.0}, {'case': 8, 'pass_at_k': 1.0, 'pass_all_k_without_replacement': 0.6, 'pass_power_k_iid_plugin': 0.6400000000000001, 'mean_steps': 1.0}, {'case': 9, 'pass_at_k': 1.0, 'pass_all_k_without_replacement': 0.6, 'pass_power_k_iid_plugin': 0.6400000000000001, 'mean_steps': 1.0}, {'case': 10, 'pass_at_k': 1.0, 'pass_all_k_without_replacement': 0.6, 'pass_power_k_iid_plugin': 0.6400000000000001, 'mean_steps': 1.0}, {'case': 11, 'pass_at_k': 1.0, 'pass_all_k_without_replacement': 0.6, 'pass_power_k_iid_plugin': 0.6400000000000001, 'mean_steps': 1.0}, {'case': 12, 'pass_at_k': 1.0, 'pass_all_k_without_replacement': 0.6, 'pass_power_k_iid_plugin': 0.6400000000000001, 'mean_steps': 1.0}, {'case': 13, 'pass_at_k': 1.0, 'pass_all_k_without_replacement': 0.6, 'pass_power_k_iid_plugin': 0.6400000000000001, 'mean_steps': 1.0}, {'case': 14, 'pass_at_k': 1.0, 'pass_all_k_without_replacement': 0.6, 'pass_power_k_iid_plugin': 0.6400000000000001, 'mean_steps': 1.0}, {'case': 15, 'pass_at_k': 1.0, 'pass_all_k_without_replacement': 0.6, 'pass_power_k_iid_plugin': 0.6400000000000001, 'mean_steps': 1.0}, {'case': 16, 'pass_at_k': 1.0, 'pass_all_k_without_replacement': 0.6, 'pass_power_k_iid_plugin': 0.6400000000000001, 'mean_steps': 1.0}, {'case': 17, 'pass_at_k': 1.0, 'pass_all_k_without_replacement': 0.6, 'pass_power_k_iid_plugin': 0.6400000000000001, 'mean_steps': 1.0}, {'case': 18, 'pass_at_k': 1.0, 'pass_all_k_without_replacement': 0.6, 'pass_power_k_iid_plugin': 0.6400000000000001, 'mean_steps': 1.0}, {'case': 19, 'pass_at_k': 1.0, 'pass_all_k_without_replacement': 0.6, 'pass_power_k_iid_plugin': 0.6400000000000001, 'mean_steps': 1.0}]\np=.8, k=5: 0.99968 0.3276800000000001\nten independent steps: 0.3486784401000001\nunapproved action blocked\n{\n  \"trace_id\": \"9a7a5882-a0b3-41fb-a6f5-65573862e8fe\",\n  \"spans\": [\n    {\n      \"id\": \"ee969fc2-e50f-4f1a-a4f8-4a4c318c2543\",\n      \"parent\": null,\n      \"name\": \"eval_case\",\n      \"kind\": \"eval\",\n      \"input_tokens\": 0,\n      \"output_tokens\": 0,\n      \"cached_tokens\": 0,\n      \"status\": \"ok\",\n      \"case_id\": 0,\n      \"attempt\": 0,\n      \"outcome\": false,\n      \"ms\": 0.004099681973457336\n    },\n    {\n      \"id\": \"2d7cde76-02d5-4010-a54b-2875e21020ec\",\n      \"parent\": null,\n      \"name\": \"eval_case\",\n      \"kind\": \"eval\",\n      \"input_tokens\": 0,\n      \"output_tokens\": 0,\n      \"cached_tokens\": 0,\n      \"status\": \"ok\",\n      \"case_id\": 0,\n      \"attempt\": 1,\n      \"outcome\": true,\n      \"ms\": 0.002699904143810272\n    },\n    {\n      \"id\": \"85b48e15-a126-474a-abce-2ece188a1991\",\n      \"parent\": null,\n      \"name\": \"eval_case\",\n      \"kind\": \"eval\",\n      \"input_tokens\": 0,\n      \"output_tokens\": 0,\n      \"cached_tokens\": 0,\n      \"status\": \"ok\",\n      \"case_id\": 0,\n      \"attempt\": 2,\n      \"outcome\": true,\n      \"ms\": 0.001700129359960556\n    },\n    {\n      \"id\": \"84eded62-0e0f-409a-8cc8-edb0a6f066b0\",\n      \"parent\": null,\n      \"name\": \"eval_case\",\n      \"kind\": \"eval\",\n      \"input_tokens\": 0,\n      \"output_tokens\": 0,\n      \"cached_tokens\": 0,\n      \"status\": \"ok\",\n      \"case_id\": 0,\n      \"attempt\": 3,\n      \"outcome\": true,\n      \"ms\": 0.0010998919606208801\n    },\n    {\n      \"id\": \"d284ec71-9f90-4925-8648-468d6e5809d5\",\n      \"parent\": null,\n      \"name\": \"eval_case\",\n      \"kind\": \"eval\",\n      \"input_tokens\": 0,\n      \"output_tokens\": 0,\n      \"cached_tokens\": 0,\n      \"status\": \"ok\",\n      \"case_id\": 0,\n      \"attempt\": 4,\n      \"outcome\": true,\n      \"ms\": 0.0028996728360652924\n    }\n  ]\n}\n",
+    "folder": "agent_foundations",
+    "sha256": "f1c11e2496e9bcbbffde0d10aa2c7e790feca22b07ddf191b545627b6dac4e76"
+  },
+  {
+    "file": "09-cheatsheet-patterns-and-interview-qa.md",
+    "block": 0,
+    "returncode": 0,
+    "output": "coding {\"goal\": \"修复隔离副本\", \"state\": \"版本与patch\", \"tools\": [\"read\", \"edit\", \"test\"], \"verification\": \"测试与diff\", \"budget\": 15000, \"recovery\": \"核对现状与patch\", \"authorization\": \"本地范围\"}\nresearch {\"goal\": \"有边界证据综合\", \"state\": \"证据账本\", \"tools\": [\"search\", \"read\"], \"verification\": \"主张与引用\", \"budget\": 21000, \"recovery\": \"查询与来源记录\", \"authorization\": \"来源访问\"}\nsupport {\"goal\": \"授权知识与工单\", \"state\": \"租户与工单ID\", \"tools\": [\"retrieve\", \"draft\", \"submit\"], \"verification\": \"ACL、引用、状态\", \"budget\": 12000, \"recovery\": \"幂等状态查询\", \"authorization\": \"策略与具体审批\"}\nevals {\"goal\": \"版本回归比较\", \"state\": \"run_id与环境版本\", \"tools\": [\"run\", \"grade\", \"trace\"], \"verification\": \"留出集与人工校准\", \"budget\": 120000, \"recovery\": \"失败计入分母\", \"authorization\": \"隔离运行权限\"}\n",
+    "folder": "agent_foundations",
+    "sha256": "d61c83f165e947824698c68ee2fefa0680c1397b4894fd490c534f234643a3a6"
+  }
+]
