@@ -36,8 +36,8 @@
 | 05 | [`05-exam-bank-terms-and-short-answers.md`](./05-exam-bank-terms-and-short-answers.md) | 题型专项一：高频名词解释 32 题（三段式）+ 简答题 12 题（四步法） | 模板 1、2 | ✅ 已完成 |
 | 06 | [`06-exam-bank-calculations.md`](./06-exam-bank-calculations.md) | 题型专项二：五大计算母题共 10 题（6 分基础 + 10 分综合各 5 题）分步详解 | 模板 3 | ✅ 已完成 |
 | 07 | [`07-exam-bank-cases-and-designs.md`](./07-exam-bank-cases-and-designs.md) | 题型专项三：五大案例分析（14 分）+ 四大综合设计（20 分，含 4 张流程图） | 模板 4、5 | ✅ 已完成 |
-| 08 | [`08-mock-exam-A.md`](./08-mock-exam-A.md) | 全真模拟试卷 A（100 分）+ 参考答案与逐点采分标准 + 失分诊断表 | 全卷 | ✅ 已完成 |
-| 09 | [`09-mock-exam-B.md`](./09-mock-exam-B.md) | 全真模拟试卷 B（100 分）+ 参考答案与逐点采分标准（与 A 互补、题干不重复） | 全卷 | ✅ 已完成 |
+| 08 | [`08-mock-exam-a.md`](./08-mock-exam-a.md) | 全真模拟试卷 A（100 分）+ 参考答案与逐点采分标准 + 失分诊断表 | 全卷 | ✅ 已完成 |
+| 09 | [`09-mock-exam-b.md`](./09-mock-exam-b.md) | 全真模拟试卷 B（100 分）+ 参考答案与逐点采分标准（与 A 互补、题干不重复） | 全卷 | ✅ 已完成 |
 | 10 | [`10-memory-cards-and-final-summary.md`](./10-memory-cards-and-final-summary.md) | 全量知识点记忆卡片与考前终极总结（31 张翻面闪卡 + 9 组易混横评 + 20 条核心公式 + Top 15 避坑雷区） | 全大纲 25 细目 | ✅ 已完成 |
 
 **状态图例**：✅ 已完成并自检　🚧 生成中　⬜ 待生成

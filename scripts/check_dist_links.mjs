@@ -12,10 +12,10 @@ const walk = (dir) =>
       )
     : [];
 
-function resolveDistTarget(distDir, rawUrl) {
+function resolveDistTarget(distDir, rawUrl, exactFiles) {
   const clean = rawUrl.split('#')[0].split('?')[0];
   if (!clean || clean === BASE_PREFIX || clean === `${BASE_PREFIX}/`) {
-    return path.join(distDir, 'index.html');
+    return exactFiles.has('index.html') ? path.join(distDir, 'index.html') : null;
   }
   if (!clean.startsWith(`${BASE_PREFIX}/`)) return null;
   let rel;
@@ -26,11 +26,12 @@ function resolveDistTarget(distDir, rawUrl) {
   }
   const direct = path.resolve(distDir, rel);
   if (!direct.startsWith(distDir + path.sep) && direct !== distDir) return '__OUT_OF_DIST__';
-  if (fs.existsSync(direct) && fs.statSync(direct).isFile()) return direct;
-  const asIndex = path.join(direct, 'index.html');
-  if (fs.existsSync(asIndex) && fs.statSync(asIndex).isFile()) return asIndex;
-  const asHtml = `${direct}.html`;
-  if (fs.existsSync(asHtml) && fs.statSync(asHtml).isFile()) return asHtml;
+  const norm = path.relative(distDir, direct).split(path.sep).join('/');
+  if (exactFiles.has(norm)) return direct;
+  const asIndex = norm ? `${norm}/index.html` : 'index.html';
+  if (exactFiles.has(asIndex)) return path.join(distDir, asIndex);
+  const asHtml = `${norm}.html`;
+  if (exactFiles.has(asHtml)) return path.join(distDir, asHtml);
   return null;
 }
 
@@ -40,7 +41,9 @@ export function checkDistLinks(root = defaultRoot) {
     return { ok: false, files: 0, checked: 0, errors: ['site/dist 不存在，请先执行 npm --prefix site run build'] };
   }
 
-  const htmlFiles = walk(distDir).filter((f) => f.endsWith('.html'));
+  const allFiles = walk(distDir);
+  const exactFiles = new Set(allFiles.map((f) => path.relative(distDir, f).split(path.sep).join('/')));
+  const htmlFiles = allFiles.filter((f) => f.endsWith('.html'));
   const errors = [];
   let checked = 0;
 
@@ -51,7 +54,7 @@ export function checkDistLinks(root = defaultRoot) {
       const url = match[1].trim();
       if (!url.startsWith(`${BASE_PREFIX}/`) && url !== BASE_PREFIX) continue;
       checked++;
-      const resolved = resolveDistTarget(distDir, url);
+      const resolved = resolveDistTarget(distDir, url, exactFiles);
       if (!resolved || resolved === '__INVALID_URI__' || resolved === '__OUT_OF_DIST__') {
         errors.push(`站内死链：${relFile} → ${url}`);
       }
