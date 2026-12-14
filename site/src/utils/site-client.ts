@@ -118,23 +118,64 @@ function initSiteShell() {
         return;
       }
       if (pre.querySelector('.copy-code-btn')) return;
+      const rawCode = pre.querySelector('code')?.textContent || pre.textContent || '';
+      const copyCode = async (targetBtn: HTMLButtonElement, defaultLabel: string) => {
+        try {
+          await navigator.clipboard.writeText(rawCode);
+          targetBtn.textContent = '已复制';
+          setTimeout(() => {
+            targetBtn.textContent = defaultLabel;
+          }, 1500);
+        } catch {
+          targetBtn.textContent = '失败';
+        }
+      };
+
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'copy-code-btn';
       btn.textContent = '复制';
-      btn.addEventListener('click', async () => {
-        const code = pre.querySelector('code')?.textContent || pre.textContent || '';
-        try {
-          await navigator.clipboard.writeText(code);
-          btn.textContent = '已复制';
-          setTimeout(() => {
-            btn.textContent = '复制';
-          }, 1500);
-        } catch {
-          btn.textContent = '失败';
-        }
-      });
+      btn.addEventListener('click', () => void copyCode(btn, '复制'));
       pre.appendChild(btn);
+
+      // Collapse multi-line code blocks by default (keep short snippets & text/ASCII diagrams open)
+      const isPlainDiagram = lang === '' || lang === 'text' || lang === 'plaintext' || lang === 'ascii';
+      const lineCount = rawCode.replace(/\r?\n$/, '').split(/\r?\n/).length;
+      if (!isPlainDiagram && lineCount >= 8 && !pre.closest('details')) {
+        const details = document.createElement('details');
+        details.className = 'il-code-fold';
+
+        const summary = document.createElement('summary');
+        summary.className = 'il-code-summary';
+
+        const langBadge = document.createElement('span');
+        langBadge.className = 'il-code-lang';
+        langBadge.textContent = lang.toUpperCase();
+
+        const labelEl = document.createElement('span');
+        labelEl.className = 'il-code-label';
+        const closedText = `点击展开查看完整代码（${lineCount} 行）`;
+        const openText = `收起代码（${lineCount} 行）`;
+        labelEl.textContent = closedText;
+
+        const quickCopy = document.createElement('button');
+        quickCopy.type = 'button';
+        quickCopy.className = 'il-code-copy';
+        quickCopy.textContent = '复制代码';
+        quickCopy.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          void copyCode(quickCopy, '复制代码');
+        });
+
+        summary.append(langBadge, labelEl, quickCopy);
+        details.addEventListener('toggle', () => {
+          labelEl.textContent = details.open ? openText : closedText;
+        });
+
+        pre.parentNode?.insertBefore(details, pre);
+        details.append(summary, pre);
+      }
     });
 
     if (mermaidPres.length > 0) {
