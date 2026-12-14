@@ -76,7 +76,10 @@ export function estimateReadingMinutes(body: string | undefined): number {
 export function hasEmbeddedCards(body: string | undefined, flag?: boolean): boolean {
   if (typeof flag === 'boolean') return flag;
   if (!body) return false;
-  return /\.\.\/assets\/cards\/.+\.png/i.test(body);
+  const cleaned = body
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/```[\s\S]*?```/g, '');
+  return /\.\.\/assets\/cards\/[^\s)>]+\.png/i.test(cleaned);
 }
 
 const TYPE_LABELS: Record<string, string> = {
@@ -92,9 +95,21 @@ export function getTypeLabel(type: string | undefined): string {
   return TYPE_LABELS[type] ?? type;
 }
 
-export function computeStreak(dateStrings: string[]): number {
-  const unique = Array.from(new Set(dateStrings)).sort().reverse();
+export function getBeijingToday(now = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now);
+}
+
+export function computeStreak(dateStrings: string[], today = getBeijingToday()): number {
+  const unique = Array.from(new Set(dateStrings)).filter((d) => d <= today).sort().reverse();
   if (unique.length === 0) return 0;
+  const todayMs = new Date(`${today}T00:00:00Z`).getTime();
+  const latestMs = new Date(`${unique[0]}T00:00:00Z`).getTime();
+  if (todayMs - latestMs > 86400000) return 0;
   let streak = 1;
   for (let i = 1; i < unique.length; i++) {
     const prev = new Date(`${unique[i - 1]}T00:00:00Z`).getTime();
@@ -108,6 +123,28 @@ export function computeStreak(dateStrings: string[]): number {
   return streak;
 }
 
-export function countPendingReviewItems(body: string | undefined, today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()), mode: 'pending' | 'due' = 'pending'): number {
+export function computeLongestStreak(dateStrings: string[]): number {
+  const unique = Array.from(new Set(dateStrings)).sort();
+  if (unique.length === 0) return 0;
+  let longest = 1;
+  let current = 1;
+  for (let i = 1; i < unique.length; i++) {
+    const prev = new Date(`${unique[i - 1]}T00:00:00Z`).getTime();
+    const curr = new Date(`${unique[i]}T00:00:00Z`).getTime();
+    if (curr - prev === 86400000) {
+      current++;
+      if (current > longest) longest = current;
+    } else {
+      current = 1;
+    }
+  }
+  return longest;
+}
+
+export function countPendingReviewItems(
+  body: string | undefined,
+  today = getBeijingToday(),
+  mode: 'pending' | 'due' = 'pending'
+): number {
   return getReviewCounts(body, today)[mode];
 }

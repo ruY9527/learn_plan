@@ -1,4 +1,14 @@
+function getBeijingToday(): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+}
+
 export function initHeatmaps() {
+  const clientToday = getBeijingToday();
   document.querySelectorAll<HTMLElement>('[data-heatmap]').forEach((root) => {
     if (root.dataset.heatmapReady) return;
     root.dataset.heatmapReady = 'true';
@@ -6,6 +16,22 @@ export function initHeatmaps() {
     const tooltip = root.querySelector<HTMLElement>('[data-heatmap-tooltip]')!;
     const buttons = root.querySelectorAll<HTMLButtonElement>('[data-heatmap-select]');
     const views = root.querySelectorAll<HTMLElement>('[data-heatmap-view]');
+    // Calibrate today & future cells against browser Beijing date so static builds stay fresh
+    views.forEach((view) => {
+      view.querySelectorAll<HTMLElement>('[data-tip-date]').forEach((cell) => {
+        const d = cell.dataset.tipDate || '';
+        const isToday = d === clientToday;
+        const isFuture = d > clientToday;
+        cell.classList.toggle('heatmap-today', isToday);
+        cell.dataset.tipFuture = isFuture ? 'true' : 'false';
+        if (isToday) cell.tabIndex = 0;
+        else if (cell.tabIndex === 0) cell.tabIndex = -1;
+        if (!cell.matches('a')) {
+          cell.classList.toggle('heatmap-future', isFuture);
+          cell.classList.toggle('heatmap-empty', !isFuture);
+        }
+      });
+    });
     const closeTip = () => { tooltip.hidden = true; };
     const latest = () => requestAnimationFrame(() => { scroll.scrollLeft = scroll.scrollWidth; });
     buttons.forEach((button) => button.addEventListener('click', () => {

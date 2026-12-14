@@ -30,6 +30,11 @@ site/.astro/
 output/*
 !output/.gitkeep
 
+# 日志与本地 AI 客户端记忆目录
+*.log
+.workbuddy/
+.nn-validation/
+
 # 环境变量与密钥
 .env
 .env.local

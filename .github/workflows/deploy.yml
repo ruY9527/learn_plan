@@ -3,6 +3,9 @@ name: Deploy BaoyLab to GitHub Pages
 on:
   push:
     branches: ["main"]
+  schedule:
+    # Daily 00:10 Asia/Shanghai (16:10 UTC) to keep heatmap "today" and due review counts fresh
+    - cron: "10 16 * * *"
   workflow_dispatch:
 
 permissions:
@@ -35,7 +38,7 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Check repository assets and links
+      - name: Check repository assets and metadata
         run: node scripts/check_repo.mjs
 
       - name: Build Astro static site
@@ -43,6 +46,9 @@ jobs:
         env:
           ASTRO_TELEMETRY_DISABLED: "1"
         run: npm run build
+
+      - name: Check built internal links (0 broken links)
+        run: node scripts/check_dist_links.mjs
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

@@ -1,7 +1,18 @@
 import rawConfig from '../../../plan/tracks.json';
 
 export type TrackStatus = 'active' | 'evergreen' | 'archived';
-export type TrackColorKey = 'indigo' | 'emerald' | 'sky' | 'violet' | 'amber' | 'slate';
+export type TrackColorKey =
+  | 'indigo'
+  | 'emerald'
+  | 'sky'
+  | 'violet'
+  | 'amber'
+  | 'slate'
+  | 'cyan'
+  | 'teal'
+  | 'orange'
+  | 'rose'
+  | 'fuchsia';
 
 export interface TrackConfig {
   id: string;
@@ -93,6 +104,53 @@ const COLOR_STYLES: Record<TrackColorKey, Omit<TrackStyle, 'id' | 'label' | 'sho
       'bg-amber-50/70 dark:bg-amber-500/10 border-amber-200/50 dark:border-amber-400/20',
     barGradientClass: 'from-amber-500 to-indigo-400',
     accentTextClass: 'text-amber-700 dark:text-amber-300',
+  },
+  cyan: {
+    badgeClass:
+      'bg-cyan-50 text-cyan-700 border-cyan-200/80 dark:bg-cyan-500/15 dark:text-cyan-300 dark:border-cyan-400/25',
+    dotClass: 'bg-cyan-500 dark:bg-cyan-400',
+    cellClass: 'bg-cyan-500 dark:bg-cyan-400 hover:ring-cyan-300',
+    cardTintClass: 'bg-cyan-50/70 dark:bg-cyan-500/10 border-cyan-200/50 dark:border-cyan-400/20',
+    barGradientClass: 'from-cyan-500 to-blue-500',
+    accentTextClass: 'text-cyan-700 dark:text-cyan-300',
+  },
+  teal: {
+    badgeClass:
+      'bg-teal-50 text-teal-700 border-teal-200/80 dark:bg-teal-500/15 dark:text-teal-300 dark:border-teal-400/25',
+    dotClass: 'bg-teal-500 dark:bg-teal-400',
+    cellClass: 'bg-teal-500 dark:bg-teal-400 hover:ring-teal-300',
+    cardTintClass: 'bg-teal-50/70 dark:bg-teal-500/10 border-teal-200/50 dark:border-teal-400/20',
+    barGradientClass: 'from-teal-500 to-emerald-400',
+    accentTextClass: 'text-teal-700 dark:text-teal-300',
+  },
+  orange: {
+    badgeClass:
+      'bg-orange-50 text-orange-700 border-orange-200/80 dark:bg-orange-500/15 dark:text-orange-300 dark:border-orange-400/25',
+    dotClass: 'bg-orange-500 dark:bg-orange-400',
+    cellClass: 'bg-orange-500 dark:bg-orange-400 hover:ring-orange-300',
+    cardTintClass:
+      'bg-orange-50/70 dark:bg-orange-500/10 border-orange-200/50 dark:border-orange-400/20',
+    barGradientClass: 'from-orange-500 to-amber-400',
+    accentTextClass: 'text-orange-700 dark:text-orange-300',
+  },
+  rose: {
+    badgeClass:
+      'bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-400/25',
+    dotClass: 'bg-rose-500 dark:bg-rose-400',
+    cellClass: 'bg-rose-500 dark:bg-rose-400 hover:ring-rose-300',
+    cardTintClass: 'bg-rose-50/70 dark:bg-rose-500/10 border-rose-200/50 dark:border-rose-400/20',
+    barGradientClass: 'from-rose-500 to-pink-400',
+    accentTextClass: 'text-rose-700 dark:text-rose-300',
+  },
+  fuchsia: {
+    badgeClass:
+      'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200/80 dark:bg-fuchsia-500/15 dark:text-fuchsia-300 dark:border-fuchsia-400/25',
+    dotClass: 'bg-fuchsia-500 dark:bg-fuchsia-400',
+    cellClass: 'bg-fuchsia-500 dark:bg-fuchsia-400 hover:ring-fuchsia-300',
+    cardTintClass:
+      'bg-fuchsia-50/70 dark:bg-fuchsia-500/10 border-fuchsia-200/50 dark:border-fuchsia-400/20',
+    barGradientClass: 'from-fuchsia-500 to-purple-400',
+    accentTextClass: 'text-fuchsia-700 dark:text-fuchsia-300',
   },
   slate: {
     badgeClass:

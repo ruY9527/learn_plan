@@ -10,6 +10,21 @@ import {
 } from '../utils/helpers';
 import { getAllTopicDocs } from '../utils/topics';
 
+const MAX_CONTENT_CHARS = 1200;
+
+function extractHeadings(body: string | undefined): string {
+  if (!body) return '';
+  return Array.from(body.matchAll(/^#{1,4}\s+(.+)$/gm))
+    .map((m) => m[1].replace(/[*_`]/g, '').trim())
+    .join(' · ');
+}
+
+function buildCompactContent(body: string | undefined): string {
+  const headings = extractHeadings(body);
+  const plain = stripMarkdownForSearch(body).slice(0, MAX_CONTENT_CHARS);
+  return headings ? `${headings} | ${plain}` : plain;
+}
+
 export const GET: APIRoute = async () => {
   const [daily, topicDocs, planDocs] = await Promise.all([
     getCollection('daily'),
@@ -26,7 +41,7 @@ export const GET: APIRoute = async () => {
         url: withBase(`/daily/${d.id}`),
         excerpt: d.data.summary || extractExcerpt(d.body, 110),
         tags: d.data.tags || [],
-        content: stripMarkdownForSearch(d.body),
+        content: buildCompactContent(d.body),
       };
     }),
     ...topicDocs.map((d) => {
@@ -37,7 +52,7 @@ export const GET: APIRoute = async () => {
         url: d.url,
         excerpt: d.summary,
         tags: d.tags,
-        content: stripMarkdownForSearch(d.entry.body),
+        content: buildCompactContent(d.entry.body),
       };
     }),
     ...planDocs.map((d) => {
@@ -48,7 +63,7 @@ export const GET: APIRoute = async () => {
         url: isReview ? withBase('/plan#review') : withBase('/plan'),
         excerpt: extractExcerpt(d.body, 110),
         tags: [],
-        content: stripMarkdownForSearch(d.body),
+        content: buildCompactContent(d.body),
       };
     }),
   ];

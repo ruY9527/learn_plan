@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Heatmap from '../components/Heatmap.astro';
 import { SITE_CONFIG, TRACKS, getTrackStyle, resolveTrackId } from '../config/tracks';
 import {
+  computeLongestStreak,
   computeStreak,
   countPendingReviewItems,
   extractExcerpt,
@@ -24,6 +25,7 @@ const dailyEntries = dailyRaw.sort((a, b) => b.data.date.getTime() - a.data.date
 const dateStrings = dailyEntries.map((e) => formatDate(e.data.date));
 const uniqueDays = new Set(dateStrings).size;
 const streakDays = computeStreak(dateStrings);
+const longestStreakDays = computeLongestStreak(dateStrings);
 const totalNotes = dailyEntries.length;
 
 // Count daily entries per track (including secondaryTracks)
@@ -48,7 +50,9 @@ for (const doc of allTopicDocs) {
 }
 
 const pinnedTracks = TRACKS.filter((t) => t.pinned);
-const statTracks = TRACKS.filter((t) => t.pinned || (trackDailyCounts.get(t.id) || 0) > 0).slice(0, 4);
+const statTracks = TRACKS.filter(
+  (t) => t.pinned || (trackDailyCounts.get(t.id) || 0) > 0 || (trackDocCounts.get(t.id) || 0) > 0
+).slice(0, 4);
 const portalTracks = TRACKS.filter((t) => t.status !== 'archived');
 
 const reviewDoc = planDocs.find((d) => d.id.toLowerCase().includes('review'));
@@ -140,8 +144,11 @@ const recentEntries = dailyEntries.slice(0, 6);
       <div class="surface-card rounded-2xl p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-xs font-medium text-[var(--text-muted)]">长期学习累计</span>
-          <span class="text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-400">
-            连续 {streakDays} 天
+          <span
+            class="text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-400"
+            title={`历史最长连续 ${longestStreakDays} 天`}
+          >
+            连续 {streakDays} 天{longestStreakDays > streakDays ? ` · 最长 ${longestStreakDays} 天` : ''}
           </span>
         </div>
         <div class="my-3 flex items-baseline gap-4">

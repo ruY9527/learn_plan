@@ -7,6 +7,7 @@ week: Week 1                    # 可选：处于某阶段计划时填写，非�
 topic: 今日主题（例如：空间退化算子与 SRF 工程建模）
 summary: 一句话总结今日核心收获（≤60字，展示在首页卡片与搜索摘要中）
 tags: [关键词1, 关键词2]
+hasCards: false                 # 渲染并回写 3:4 卡片后改为 true
 status: draft                   # draft | generated | published
 ---
 

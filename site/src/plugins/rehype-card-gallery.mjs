@@ -10,7 +10,10 @@ export function rehypeCardGallery() {
     const nodes = tree.children;
     let inCards = false;
     for (let i = 0; i < nodes.length; i++) {
-      if (/^h[12]$/.test(nodes[i].tagName || '')) inCards = /^4\.\s*今日知识卡片预览$/.test(plainText(nodes[i]).trim());
+      if (/^h[12]$/.test(nodes[i].tagName || '')) {
+        const headingText = plainText(nodes[i]).trim();
+        inCards = /^4\.\s*.*知识卡片/.test(headingText) || /^今日知识卡片预览/.test(headingText);
+      }
       if (!inCards || !imageParagraph(nodes[i])) continue;
       const figures = [];
       let end = i;

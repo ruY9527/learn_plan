@@ -1,6 +1,6 @@
 # LLM底层、微调与推理：从Token到显存与吞吐
 
-> 日期：2026-12-10。大纲：[LLM全量总规划](../../plan/2026-12-10-llm-foundations-plan.md)。本专题承接[神经网络基础](../nn_foundations/README.md)，解释[Agent](../agent_foundations/README.md)与[LangChain工程](../langchain_foundations/README.md)背后的模型、成本和部署机制。
+> 日期：2026-12-10。大纲：[LLM全量总规划](../../plan/archive/2026-12-10-llm-foundations-plan.md)。本专题承接[神经网络基础](../nn_foundations/README.md)，解释[Agent](../agent_foundations/README.md)与[LangChain工程](../langchain_foundations/README.md)背后的模型、成本和部署机制。
 
 ## 1. 一条完整生命周期
 

@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 
 function walkTree(node, visitor) {
@@ -10,9 +11,30 @@ function walkTree(node, visitor) {
   }
 }
 
+function loadTracksConfig(repoRoot) {
+  const configPath = path.join(repoRoot, 'plan', 'tracks.json');
+  try {
+    return JSON.parse(fs.readFileSync(configPath, 'utf8'));
+  } catch {
+    return { site: {}, tracks: [] };
+  }
+}
+
 export function remarkRewriteRepoLinks(options = {}) {
   const base = (options.base || '/learn_plan').replace(/\/$/, '');
   const repoRoot = path.resolve(options.repoRoot || path.resolve(process.cwd(), '..'));
+  const config = loadTracksConfig(repoRoot);
+  const repoUrl = (config?.site?.repoUrl || '').replace(/\/$/, '');
+
+  // Build normalized dir -> trackId table from plan/tracks.json (SSOT)
+  const dirMappings = (config?.tracks || [])
+    .filter((t) => typeof t.dir === 'string' && t.dir.trim())
+    .map((t) => ({
+      dir: t.dir.replace(/\\/g, '/').replace(/^\/+|\/+$/g, ''),
+      lowerDir: t.dir.replace(/\\/g, '/').replace(/^\/+|\/+$/g, '').toLowerCase(),
+      id: t.id,
+    }))
+    .sort((a, b) => b.lowerDir.length - a.lowerDir.length);
 
   return (tree, file) => {
     const filePath = file?.history?.[0] || file?.path;
@@ -45,38 +67,46 @@ export function remarkRewriteRepoLinks(options = {}) {
 
       if (lower === 'plan/plan.md') {
         node.url = `${base}/plan${hash}`;
-      } else if (lower === 'plan/review_pool.md') {
+        return;
+      }
+      if (lower === 'plan/review_pool.md') {
         node.url = `${base}/plan#review`;
-      } else if (lower.startsWith('daily/')) {
+        return;
+      }
+      if (lower.startsWith('daily/')) {
         const slug = rel.slice('daily/'.length).replace(/\.md$/i, '');
         node.url = `${base}/daily/${slug}${hash}`;
-      } else if (lower === 'hsi_msi_fusion/readme.md') {
-        node.url = `${base}/topics/hsi-msi${hash}`;
-      } else if (lower.startsWith('hsi_msi_fusion/')) {
-        const slug = rel.slice('hsi_msi_fusion/'.length).replace(/\.md$/i, '');
-        node.url = `${base}/topics/hsi-msi/${slug}${hash}`;
-      } else if (lower === 'ai_agent/readme.md') {
-        node.url = `${base}/topics/agent${hash}`;
-      } else if (lower.startsWith('ai_agent/')) {
-        const slug = rel.slice('ai_agent/'.length).replace(/\.md$/i, '');
-        node.url = `${base}/topics/agent/${slug}${hash}`;
-      } else if (lower.startsWith('topics/')) {
+        return;
+      }
+
+      for (const mapping of dirMappings) {
+        if (lower === `${mapping.lowerDir}/readme.md`) {
+          node.url = `${base}/topics/${mapping.id}${hash}`;
+          return;
+        }
+        if (lower.startsWith(`${mapping.lowerDir}/`)) {
+          const sub = rel.slice(mapping.dir.length + 1).replace(/\.md$/i, '');
+          node.url = `${base}/topics/${mapping.id}/${sub}${hash}`;
+          return;
+        }
+      }
+
+      // Fallback for unregistered topics/<folder>/... directories
+      if (lower.startsWith('topics/')) {
         const rest = rel.slice('topics/'.length).replace(/\.md$/i, '');
         const parts = rest.split('/');
-        const folder = parts[0];
+        const folder = parts[0].toLowerCase().replace(/_/g, '-');
         const sub = parts.slice(1).join('/');
-        const folderToTrack = {
-          dip_exam: 'dip-exam',
-          dl_math: 'dl-math',
-          research_craft: 'research-craft',
-          misc: 'misc',
-        };
-        const trackId = folderToTrack[folder.toLowerCase()] || folder.toLowerCase();
-        if (!sub || sub.toLowerCase() === 'readme') {
-          node.url = `${base}/topics/${trackId}${hash}`;
-        } else {
-          node.url = `${base}/topics/${trackId}/${sub}${hash}`;
-        }
+        node.url =
+          !sub || sub.toLowerCase() === 'readme'
+            ? `${base}/topics/${folder}${hash}`
+            : `${base}/topics/${folder}/${sub}${hash}`;
+        return;
+      }
+
+      // Repo-only markdown files (e.g. plan/archive/*, README.md) -> link to GitHub blob
+      if (repoUrl) {
+        node.url = `${repoUrl}/blob/main/${rel}${hash}`;
       }
     });
   };

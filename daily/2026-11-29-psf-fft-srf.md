@@ -1,7 +1,7 @@
 ---
 date: 2026-11-29
 week: Week 1
-track: HSI-MSI
+track: hsi-msi
 topic: Day 2 - 空间退化算子 B/S（PSF 卷积与 FFT 等价实现）与光谱响应函数 SRF 工程建模
 summary: 从卷积与FFT等价性、抽样相位到真实SRF约束，理解退化失配及波段外推边界。
 tags: [HSI-MSI, PSF, FFT, SRF, 退化建模]

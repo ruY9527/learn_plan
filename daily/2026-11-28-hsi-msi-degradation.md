@@ -1,11 +1,12 @@
 ---
 date: 2026-11-28
 week: Week 1
-track: HSI-MSI
+track: hsi-msi
 type: study
 topic: Day 1 - HSI-MSI 成像特性与物理退化模型 Y=ZBS / X=RZ
 summary: 从光子预算权衡出发，用矩阵展开与左右乘讲透 HSI-MSI 双路物理退化模型与 MAP 逆问题框架。
 tags: [HSI-MSI, 退化模型, 矩阵展开, NumPy]
+hasCards: true
 status: generated
 ---
 

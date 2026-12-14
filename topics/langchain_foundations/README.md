@@ -1,6 +1,6 @@
 # LangChain 与 LangGraph：从统一积木到可恢复的工程系统
 
-> 创建于2026-12-10。课程大纲：[全量总规划](../../plan/2026-12-10-langchain-foundations-plan.md)。本专题对应框架工程；[AI Agent 原理专题](../agent_foundations/README.md)对应无框架机制，两者可以交叉学习。
+> 创建于2026-12-10。课程大纲：[全量总规划](../../plan/archive/2026-12-10-langchain-foundations-plan.md)。本专题对应框架工程；[AI Agent 原理专题](../agent_foundations/README.md)对应无框架机制，两者可以交叉学习。
 
 ## 1. 先知道每块积木负责什么
 

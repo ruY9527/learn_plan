@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check:repo": "node ../scripts/check_repo.mjs",
+    "check:links": "node ../scripts/check_dist_links.mjs",
+    "check": "npm run check:repo && npm run build && npm run check:links"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.11",
