@@ -13,78 +13,97 @@ hasCards: true
 
 # 2026-11-30｜今日学习记录
 
-## 1. 晨间复习（15 分钟）
-- [ ] **前 8 分钟：复看昨日笔记要点**（[2026-11-29 空间退化算子与 SRF 工程建模](./2026-11-29-psf-fft-srf.md#21-论文--理论要点)，昨日尚为草稿未出图）。遮住正文，口头复述：① 为什么同尺寸 2D-FFT 等价于循环边界卷积而非反射边界？② 为什么步长同为 $r$、输出尺寸相同，`0::r` 与 `1::r` 仍会造成系统性空间失配？
-- [ ] **随后 4 分钟：核对复习池进度**（[REVIEW_POOL.md](../plan/REVIEW_POOL.md)）。当前 `H-01`（示例：SAM 与 ERGAS 的区别）与 `A-01`（示例：Workflow vs Agent 边界）均为「待复习」，下次复习日期为 `2026-12-01`（明日到期）。今天正好系统推导 `SAM` 与 `ERGAS`，学完后可在明日到期时闭卷完成首次回顾。
-- [ ] **最后 3 分钟：带着问题进正文**。如果一个融合模型把整幅高光谱图像的像素值整体放大了 5%，`PSNR`、`SAM`、`ERGAS` 哪一个会完全“失明”？先写下直觉判断，再用 2.2 节脚本验证。
-- 发现仍模糊的点（学完后决定是否同步登记到 `plan/REVIEW_POOL.md`）：
+## 1. 核心知识精讲
 
-## 2. 今日核心学习内容（原始记录）
+### 1.1 理论 / 论文要点
 
-### 2.1 论文 / 理论要点
+> **今日 3 条硬核精华（TL;DR）**
+> 1. **指标不是裁判而是探针**：`PSNR` 对高频模糊迟钝、`SAM` 对整体亮暗缩放完全失明（$0^\circ$）、逐波段 `mSSIM` 对跨波段光谱扭曲极迟钝（仍 `0.995+`），顶会论文必须并列空间与光谱互补指标。
+> 2. **PSNR 两大口径坑**：因 $-10\log_{10}(t)$ 严格凸，由 Jensen 不等式恒有 $\operatorname{mPSNR} \ge \operatorname{gPSNR}$；且把动态范围 `MAX` 从 `1.0` 换成逐波段峰值 `max(Z_k)`，同一份结果可凭空相差 **3~6 dB**（1.2 节实测相差 `4.83 dB`）。
+> 3. **SAM 与 ERGAS 的精准分工**：`SAM` 测像素光谱向量夹角（需核对 `deg` vs `rad` 相差 $57.3\times$），`ERGAS` 逐波段除以均值 $\mu(Z_k)$ 并乘以 $100/r$，补足了 `SAM` 的幅值盲区，但**严禁用于零均值（`z-score`）或含近零坏波段的数据**。
 
-**今日位置与目标**：按照 [PLAN.md](../plan/PLAN.md) 与 [hsi_msi_fusion/README.md](../hsi_msi_fusion/README.md)，Day 3–4 属于 Week 1 的评价体系与验证协议奠基期。前两天把前向退化 $Y = Z\mathbf{B}S$、$X = RZ$ 讲清之后，今天先把 **有参考评价指标（Full-Reference Metrics）** 逐项推透、写通代码并拆穿常见论文口径陷阱；明日（Day 4）在此基础上承接 **Wald's Protocol（降尺度验证协议）**、全分辨率无参考指标（`QNR` / $D_\lambda$ / $D_s$）以及归一化与坏波段清洗等工程预处理。
-
-**统一符号约定**（沿用 Day 1–2）：
-- 参考真值（Ground Truth）HR-HSI 立方体记为 $\mathcal{Z} \in \mathbb{R}^{H \times W \times B}$，融合重建结果记为 $\widehat{\mathcal{Z}} \in \mathbb{R}^{H \times W \times B}$。
-- 按「行＝波段，列＝像素」展开为二维矩阵 $Z, \widehat{Z} \in \mathbb{R}^{B \times N}$（总像素数 $N = HW$）：
-  - 第 $k$ 个波段的二维图像记为 $Z_k, \widehat{Z}_k \in \mathbb{R}^{H \times W}$（$k = 1, \dots, B$）；
-  - 第 $p$ 个像素的光谱列向量记为 $z_p, \hat{z}_p \in \mathbb{R}^{B \times 1}$（$p = 1, \dots, N$）。
-- 空间下采样倍率记为 $r = H/h = W/w$（部分遥感文献写作 $l/h$ 或 $1/(h/l)$，下文专门标注）。
-
-**权威来源定位**：
-- 综述与评测口径：Yokoya et al. (*IEEE GRSM*, 2017) *Hyperspectral and Multispectral Data Fusion*；Dian et al. (*Information Fusion*, 2021) *Recent Advances and New Guidelines on Hyperspectral and Multispectral Image Fusion*。
-- 指标原始文献：Kruse et al. (1993, *RSE*) 提出 `SAM`；Wald (2000 / 2002) 提出 `ERGAS`；Wang & Bovik (2002, *IEEE SPL*) 提出 `UIQI`，Wang et al. (2004, *IEEE TIP*) 提出 `SSIM`；Alparone et al. (2004) 与 Garzelli & Nencini (2009, *IEEE TGRS*) 将 `UIQI` 经超复数拓展至 `Q4` 与 `Q2n`。
+**位置与权威来源**：Week 1 Day 3（有参考评价体系奠基），承接 [Day 2 空间与光谱算子](./2026-11-29-psf-fft-srf.md)，为明日 [Day 4 Wald 协议与 QNR](./2026-12-01-wald-qnr-preprocessing.md) 铺路。统一符号：参考真值 $\mathcal{Z}\in\mathbb{R}^{H\times W\times B}$（矩阵展开 $Z\in\mathbb{R}^{B\times N}, N=HW$），重建结果 $\widehat{\mathcal{Z}}$；第 $k$ 波段图 $Z_k\in\mathbb{R}^{H\times W}$，第 $p$ 像素光谱列向量 $z_p\in\mathbb{R}^{B\times 1}$，下采样倍率 $r = H/h = W/w$。权威来源：Yokoya et al. (*IEEE GRSM*, 2017)；Dian et al. (*Information Fusion*, 2021)；Kruse et al. (1993, `SAM`)；Wald (2000, `ERGAS`)；Wang et al. (2002/2004, `UIQI/SSIM`)；Garzelli & Nencini (2009, `Q2n`)。
 
 ---
 
-#### 1. 为什么高光谱融合不能只看 PSNR？
+#### 1. 为什么高光谱融合不能只看 PSNR？（三大盲区手算拆解）
 
-**Why｜单指标必然存在盲区。** 高光谱立方体同时承载**空间纹理结构**（每一张单波段图清不清楚）、**光谱曲线形状**（每个像素的“光谱指纹”有没有畸变）以及**辐射幅值尺度**（各波段反射率/辐亮度有没有整体偏移）。没有任何单一标量能同时无损压缩这三个维度的误差：
-- **只看 `PSNR`**：逐像素 L2 均方误差对高频模糊不敏感，且无法区分“所有波段一致偏移”与“局部波段光谱扭曲”；
-- **只看 `SAM`**：只测光谱向量夹角，对整条光谱乘以正标量完全不敏感（暗处变亮一倍，`SAM` 仍为 $0^\circ$）；
-- **只看逐波段 `mSSIM / mUIQI`**：每个波段各自与真值比较结构，对跨波段的相对增益错配（光谱失真）极其迟钝。
+**Why｜单指标必然存在盲区。** 高光谱立方体同时承载**空间纹理结构**、**光谱曲线形状**与**辐射幅值尺度**三个维度，任何单一标量都无法无损压缩三者误差。点击下方标签页，通过 3 个极简数值手算例一眼看穿 `PSNR`、`SAM` 与 `ERGAS` 的盲区与陷阱：
 
-因此，HSI-MSI 顶会/顶刊论文几乎都要求至少同时汇报 **`PSNR`、`SSIM`、`SAM`、`ERGAS`、`Q2n`（或 `UIQI`）** 这组互补指标。
+<div class="il-tabs" data-title="三大指标核心陷阱 · 具体数值手算例">
+<section data-tab="1. mPSNR vs gPSNR（Jensen 不等式）">
+
+设 $B=2$ 个波段，固定 $\mathrm{MAX} = 1.0$，两波段误差不均匀：$\operatorname{MSE}_1 = 0.0001$（较干净），$\operatorname{MSE}_2 = 0.0009$（较差）。
+
+- **逐波段平均 `mPSNR`**：
+  - $\operatorname{PSNR}_1 = 10\log_{10}(1/0.0001) = 40.00\text{ dB}$
+  - $\operatorname{PSNR}_2 = 10\log_{10}(1/0.0009) = 30.46\text{ dB}$
+  - $\operatorname{mPSNR} = \frac{40.00 + 30.46}{2} = \mathbf{35.23\text{ dB}}$
+- **全局平均 `gPSNR`**：
+  - 全局均方误差 $\overline{\operatorname{MSE}} = \frac{0.0001 + 0.0009}{2} = 0.0005$
+  - $\operatorname{gPSNR} = 10\log_{10}(1/0.0005) = \mathbf{33.01\text{ dB}}$
+
+**结论**：同一份结果，`mPSNR` 天然比 `gPSNR` 高出 **`2.22 dB`**！若再把第 2 波段动态范围换成逐波段峰值 $\mathrm{MAX}_2 = 0.5$，该波段 PSNR 直接再掉 $20\log_{10}(0.5) = -6.02\text{ dB}$。
+
+</section>
+<section data-tab="2. SAM 整体缩放失明 vs 波段扭曲">
+
+取某像素 3 波段真实光谱 $z = [0.4,\ 0.8,\ 0.6]^\top$（模长 $\|z\|_2 = \sqrt{0.16+0.64+0.36} = \sqrt{1.16}$）：
+
+- **情形 A（整体放大 1.5 倍）**：$\hat{z}_A = 1.5 z = [0.6,\ 1.2,\ 0.9]^\top$
+  $$
+  \cos\theta_A = \frac{z^\top(1.5z)}{\|z\|_2 \cdot 1.5\|z\|_2} = \frac{1.5}{1.5} = 1 \;\Longrightarrow\; \theta_A = \mathbf{0.00^\circ}
+  $$
+  像素亮暗全错了一半，**`SAM` 却打满分 $0^\circ$**！
+- **情形 B（波段增益偏斜 $[1.1, 0.9, 1.0]$）**：$\hat{z}_B = [0.44,\ 0.72,\ 0.60]^\top$
+  - 内积 $z^\top \hat{z}_B = 0.176 + 0.576 + 0.360 = 1.112$；模长 $\|\hat{z}_B\|_2 = \sqrt{1.072}$
+  - $\cos\theta_B = \frac{1.112}{\sqrt{1.16 \times 1.072}} \approx 0.99719 \;\Longrightarrow\; \theta_B = \arccos(0.99719) \approx \mathbf{4.30^\circ}$
+
+**结论**：`SAM` 只认向量方向、不认长短；整体缩放完全免疫，但对跨波段相对扭曲极度敏感。
+
+</section>
+<section data-tab="3. ERGAS 暗波段均值爆炸">
+
+设 $B=2$ 个波段、倍率 $r=4$（系数 $100/r = 25$），两波段绝对误差完全相同：$\operatorname{RMSE}_1 = \operatorname{RMSE}_2 = 0.01$。
+
+- **正常亮度**：两波段均值 $\mu_1 = 0.50,\ \mu_2 = 0.50$：
+  $$
+  \operatorname{ERGAS} = 25 \sqrt{\frac{(0.01/0.50)^2 + (0.01/0.50)^2}{2}} = 25 \times 0.02 = \mathbf{0.50}
+  $$
+- **混入 1 个暗/水汽波段**：$\mu_1 = 0.50$，但第 2 波段均值 $\mu_2 = 0.01$：
+  $$
+  \operatorname{ERGAS} = 25 \sqrt{\frac{0.02^2 + 1.00^2}{2}} \approx 25 \times 0.7072 = \mathbf{17.68}
+  $$
+
+**结论**：仅仅把 1 个波段的均值从 `0.50` 降到 `0.01`，哪怕绝对误差丝毫没变，`ERGAS` 也瞬间暴涨 **35 倍**！若做 `z-score` 零均值化（$\mu_k \approx 0$），分母趋零直接导致指标报废。
+
+</section>
+</div>
 
 ---
 
 #### 2. PSNR（峰值信噪比）：全局 PSNR vs 逐波段 mPSNR 与 MAX 口径坑
 
-**Why｜最通用的像素级保真度基准。** PSNR 从均方误差（MSE）出发，用对数分贝（dB）刻度放大高精度区间的差异，便于与传统图像复原任务对齐。
-
-**What & How｜两种常见定义与维度标注**：
 - **第 $k$ 波段 MSE 与单波段 PSNR**：
   $$
   \operatorname{MSE}_k = \frac{1}{HW}\sum_{u=1}^{H}\sum_{v=1}^{W}\bigl(\underbrace{Z_k[u,v]}_{\text{真值}} - \underbrace{\widehat{Z}_k[u,v]}_{\text{重建}}\bigr)^2, \qquad
   \operatorname{PSNR}_k = 10 \log_{10}\!\left(\frac{\mathrm{MAX}_k^2}{\operatorname{MSE}_k}\right)
   $$
-- **逐波段平均 PSNR（mPSNR / MPSNR，HSI-MSI 论文最常用）**：
+- **逐波段平均 PSNR（`mPSNR`，HSI-MSI 论文最常用）** vs **全局 PSNR（`gPSNR`）**：
   $$
-  \operatorname{mPSNR} = \frac{1}{B}\sum_{k=1}^{B} \operatorname{PSNR}_k = \frac{1}{B}\sum_{k=1}^{B} 10 \log_{10}\!\left(\frac{\mathrm{MAX}_k^2}{\operatorname{MSE}_k}\right)
-  $$
-- **全局 PSNR（gPSNR，先对整个立方体求均值 MSE 再取对数）**：
-  $$
+  \operatorname{mPSNR} = \frac{1}{B}\sum_{k=1}^{B} 10 \log_{10}\!\left(\frac{\mathrm{MAX}_k^2}{\operatorname{MSE}_k}\right), \qquad
   \operatorname{gPSNR} = 10 \log_{10}\!\left(\frac{\mathrm{MAX}^2}{\frac{1}{B}\sum_{k=1}^{B}\operatorname{MSE}_k}\right)
   $$
 
 **Boundary｜两个让跨论文对比直接失效的口径陷阱**：
-1. **$\operatorname{mPSNR} \ge \operatorname{gPSNR}$ 恒成立（当 $\mathrm{MAX}_k \equiv \mathrm{MAX}$ 时）**：
-   因为 $f(t) = -10\log_{10}(t)$ 是严格凸函数，由 **Jensen 不等式**，$\frac{1}{B}\sum_k f(\operatorname{MSE}_k) \ge f\!\bigl(\frac{1}{B}\sum_k \operatorname{MSE}_k\bigr)$。只要不同波段的误差不均匀（高光谱中暗波段绝对误差通常更小），`mPSNR` 就会系统性高于 `gPSNR`。
-2. **`MAX`（动态范围 `data_range`）怎么取？**：
-   - 归一化到 $[0, 1]$ 后固定取 $\mathrm{MAX} = 1.0$（或 16-bit 原始数据取 $65535$ / 某固定标定上限）；
-   - 取整幅参考图最大值 $\max(\mathcal{Z})$；
-   - 取**逐波段参考图最大值** $\mathrm{MAX}_k = \max(Z_k)$（常见于部分 MATLAB 评测脚本）。
-   > **避坑警告**：同一组重建结果，仅仅把 $\mathrm{MAX}=1.0$ 换成逐波段峰值 $\max(Z_k)$，在暗波段较多的场景下 `mPSNR` 可相差 **3~6 dB**（见 2.2 节实测相差 4.83 dB）。复现与写实验表时，必须统一所有基线到同一份评测代码，并显式注明 `mPSNR` 还是 `gPSNR` 以及 `MAX` 口径。
+1. **$\operatorname{mPSNR} \ge \operatorname{gPSNR}$ 恒成立（当 $\mathrm{MAX}_k \equiv \mathrm{MAX}$）**：$f(t) = -10\log_{10}(t)$ 严格凸，由 Jensen 不等式，只要各波段误差不均匀，`mPSNR` 必然系统性高于 `gPSNR`。
+2. **`MAX`（`data_range`）取法不同可差 3~6 dB**：常见有固定 `1.0`（归一化后）、全图峰值 $\max(\mathcal{Z})$、以及逐波段峰值 $\max(Z_k)$ 三种口径。复现对比必须统一所有基线到同一份评测代码，并显式注明 `mPSNR/gPSNR` 与 `MAX` 口径。
 
 ---
 
 #### 3. SSIM 与 UIQI：亮度、对比度、结构三因子拆解
 
-**Why｜MSE 把空间结构打散了。** 同样大小的 MSE，可以是轻微均匀噪声，也可以是毁掉边缘的模糊。UIQI（Universal Image Quality Index）与 SSIM（Structural Similarity）在局部窗口内联合比较均值（亮度）、方差（对比度）和协方差（结构相关性）。
-
-**What & How｜单波段局部窗口公式**：
-在波段 $k$ 的某个局部窗口（如 $8\times 8$ 均值窗或 $11\times 11$ 高斯窗）内，记真值块与估计块的均值为 $\mu_x, \mu_y$，方差为 $\sigma_x^2, \sigma_y^2$，协方差为 $\sigma_{xy}$，则：
+在波段 $k$ 的局部窗口（如 $8\times 8$ 均值窗或 $11\times 11$ 高斯窗）内，记真值与估计块的均值、方差与协方差为 $\mu_x, \mu_y, \sigma_x^2, \sigma_y^2, \sigma_{xy}$：
 
 $$
 \operatorname{UIQI}(x, y)
@@ -94,97 +113,89 @@ $$
 = \frac{4\sigma_{xy}\,\mu_x\mu_y}{(\sigma_x^2 + \sigma_y^2)(\mu_x^2 + \mu_y^2)}
 $$
 
-在分子分母引入稳定常数 $C_1 = (K_1 L)^2$、$C_2 = (K_2 L)^2$（默认 $K_1 = 0.01,\ K_2 = 0.03$，$L$ 为动态范围 `data_range`），即得到标准 **SSIM**（令 $\alpha=\beta=\gamma=1, C_3=C_2/2$）：
+引入稳定常数 $C_1 = (K_1 L)^2,\ C_2 = (K_2 L)^2$（默认 $K_1=0.01, K_2=0.03$，$L$ 为 `data_range`），即得标准 **SSIM**：
 
 $$
 \operatorname{SSIM}(x, y)
 = \frac{(2\mu_x\mu_y + C_1)(2\sigma_{xy} + C_2)}{(\mu_x^2 + \mu_y^2 + C_1)(\sigma_x^2 + \sigma_y^2 + C_2)}
 $$
 
-对所有局部窗口取均值，再对 $B$ 个波段求平均，即得 **`mSSIM`** 与 **`mUIQI`**（理想值均为 $1$，越接近 $1$ 越好）。
-
-**Boundary｜三个容易忽略的工程细节**：
-1. **UIQI 是 $C_1 = C_2 = 0$ 的 SSIM 特例**：在全黑背景或完全平坦的窗口中，$\sigma_x^2 + \sigma_y^2 = 0$ 或 $\mu_x^2 + \mu_y^2 = 0$ 会直接导致 UIQI 除零（`NaN`），因此工程实现必须加极小值 $\epsilon$ 或过滤退化窗口。
-2. **滑窗 vs 全局统计**：严格定义是在局部滑窗上逐窗计算再平均（捕捉局部纹理）；2.2 节为保持代码简洁演示了单波段全局统计，实际论文评测务必使用 `skimage.metrics.structural_similarity` 或与基线一致的局部窗口实现，并核对 `win_size`、是否使用高斯窗以及 `data_range`。
-3. **跨波段盲区**：逐波段计算 `SSIM / UIQI` 再求平均时，哪怕第 1 波段偏亮 8%、第 2 波段偏暗 8%，只要每个波段内部的空间纹理形状没变，`mSSIM` 仍可高达 `0.99+`——它无法独立充当光谱保真度裁判。
+**Boundary｜三个工程细节**：
+1. **UIQI 是 $C_1=C_2=0$ 的特例**：平坦/全黑块极易除零报 `NaN`，实现必加 $\epsilon$ 或过滤退化窗口；
+2. **滑窗 vs 全局**：严格定义是在局部滑窗上逐窗计算再平均（1.2 节脚本为简洁采用全局统计，正式评测用 `skimage.metrics.structural_similarity` 并锁定 `win_size` 与 `data_range`）；
+3. **跨波段盲区**：哪怕不同波段增益反向偏斜 $\pm 8\%$，只要单波段内部纹理未变，`mSSIM` 仍可达 `0.995+`。
 
 ---
 
 #### 4. SAM（光谱角映射）：只认“光谱形状”，不认“整体亮暗”
 
-**Why｜高光谱的核心价值是地物识别。** 在遥感分类与目标检测中，同一地物在阴影区和光照区的光谱幅值会整体缩放，但跨波段的相对比例（光谱曲线形状）保持不变。把每个像素的 $B$ 维光谱看作 $\mathbb{R}^B$ 中的一个向量，两者的夹角就是最直接的光谱畸变度量。
-
-**What & How｜逐像素向量夹角公式**：
-对第 $p$ 个像素的真值光谱列向量 $z_p \in \mathbb{R}^{B \times 1}$ 与重建光谱列向量 $\hat{z}_p \in \mathbb{R}^{B \times 1}$：
+对第 $p$ 个像素的真值与重建光谱列向量 $z_p, \hat{z}_p \in \mathbb{R}^{B \times 1}$：
 
 $$
-\theta_p = \arccos\!\left(\frac{\langle \underbrace{z_p}_{B\times 1},\, \underbrace{\hat{z}_p}_{B\times 1} \rangle}{\|z_p\|_2 \, \|\hat{z}_p\|_2}\right)
-= \arccos\!\left(\frac{z_p^\top \hat{z}_p}{\|z_p\|_2 \, \|\hat{z}_p\|_2}\right)
-$$
-
-整幅图像的 **SAM** 为所有像素夹角的平均值（理想值为 $0$，越小越好）：
-
-$$
+\theta_p = \arccos\!\left(\frac{\langle \underbrace{z_p}_{B\times 1},\, \underbrace{\hat{z}_p}_{B\times 1} \rangle}{\|z_p\|_2 \, \|\hat{z}_p\|_2}\right), \qquad
 \operatorname{SAM}(Z, \widehat{Z}) = \frac{1}{N}\sum_{p=1}^{N} \theta_p
 $$
 
-**Boundary｜读论文与写代码的三连坑**：
-1. **弧度（rad）vs 角度（deg）相差 $180/\pi \approx 57.3$ 倍**：
-   - `CAVE / Harvard` 深度学习论文常见角度制（例如 `2.15°`），也有不少论文直接汇报弧度制（例如 `0.0375 rad`），但表格表头只写 `SAM` 不标单位！看到 `0.03` 与 `2.1` 务必先核对单位，切勿直接横比。
-2. **正标量缩放不变性（核心盲区）**：
-   - 对任意常数 $\alpha > 0$，令 $\widehat{Z} = \alpha Z$，则分子分母中的 $\alpha$ 精确抵消，$\operatorname{SAM}(Z, \alpha Z) \equiv 0$。
-   - **但若对每个波段乘不同系数**（如 $\widehat{Z} = D Z$，其中对角阵 $D \neq \alpha I$），光谱向量方向被偏转，`SAM` 会立刻敏感地升高！
-3. **数值实现两处必防的 `NaN`**：
-   - 浮点舍入可能让余弦值算出 `1.0000000000000002`，直接丢进 `np.arccos` 会返回 `NaN`，**必须先 `np.clip(cos_val, -1.0, 1.0)`**；
-   - 图像存在全零背景像素（如裁剪掩码区域）时分母 $\|z_p\|_2 \|\hat{z}_p\|_2 = 0$，需要加 `eps` 保护或排除无效掩码像素。
+**Boundary｜三连坑**：
+1. **弧度（`rad`）vs 角度（`deg`）相差 $180/\pi \approx 57.3$ 倍**：论文表头常只写 `SAM` 不标单位，看到 `0.03` vs `2.1` 务必先核对单位；
+2. **整体正标量缩放不变**：$\operatorname{SAM}(Z, \alpha Z) \equiv 0$（$\alpha>0$），但逐波段乘不同系数（$\widehat{Z}=DZ$）会立刻飙升；
+3. **数值防 `NaN`**：`np.arccos` 前**必须 `np.clip(cos_val, -1.0, 1.0)`** 防浮点舍入越界（如 `1.0000000000000002`），并对全零掩码像素加 `eps` 或排除。
 
 ---
 
 #### 5. ERGAS（相对无量纲全局综合误差）：统一倍率与多波段量纲
-
-**Why｜不同波段幅值差异大、不同实验下采样倍率不同。** 在真实高光谱中，可见光与近红外波段的反射率均值可能相差数倍；直接用绝对 RMSE 求和会被高亮度波段垄断。Wald 提出的 **ERGAS**（法语 *Erreur Relative Globale Adimensionnelle de Synthèse* 缩写）通过“逐波段 RMSE 除以该波段真值均值”消除量纲与亮度差异，再乘以空间分辨率比 $h/l$ 对不同难度倍率做尺度标定。
-
-**What & How｜公式与记号核对**：
 
 $$
 \operatorname{ERGAS}(Z, \widehat{Z})
 = 100 \cdot \underbrace{\frac{h}{l}}_{\text{分辨率比 } 1/r} \sqrt{\frac{1}{B}\sum_{k=1}^{B}\left(\frac{\operatorname{RMSE}(Z_k, \widehat{Z}_k)}{\mu(Z_k)}\right)^2}
 $$
 
-其中：
-- $\operatorname{RMSE}(Z_k, \widehat{Z}_k) = \sqrt{\operatorname{MSE}_k}$ 为第 $k$ 波段均方根误差；
-- $\mu(Z_k) = \frac{1}{HW}\sum_{u,v} Z_k[u,v]$ 为**参考真值**第 $k$ 波段的像素均值；
-- **记号避坑**：在 Wald 原论文中，$h$ 表示高分辨率像素地面采样距离（GSD，数值小），$l$ 表示低分辨率 GSD（数值大），因此 $h/l = 1/r$（例如 $r=4$ 倍融合时，$100 \cdot \frac{h}{l} = 25$）。注意不要把这里的 $h/l$ 与笔记里表示图像行数的 $H, h$ 混淆！
-
-**Boundary｜三个核心适用边界**：
-1. **无量纲与全局缩放特性**：将 $Z$ 与 $\widehat{Z}$ 同时乘以同一正数 $c$（例如反射率从 $[0, 1]$ 换成 $[0, 10000]$），分子 RMSE 与分母 $\mu(Z_k)$ 同步放大 $c$ 倍并抵消——**ERGAS 对全局单位缩放完全不变**（只要没有加性平移）。但如果仅估计图偏大 5%（$\widehat{Z}=1.05Z$），分子非零，ERGAS 立刻反映幅值误差（补足了 SAM 的盲区）。
-2. **暗波段 / 零均值灾难**：如果某个波段均值 $\mu(Z_k) \approx 0$（例如未清洗的水汽吸收波段，或经过零均值标准化 `z-score` 的数据），$\operatorname{RMSE}_k / \mu(Z_k)$ 会剧烈爆炸，直接毁掉整幅图的 ERGAS。因此**绝不能在零均值化后的数据上算 ERGAS**。
-3. **跨倍率不可直接比绝对值**：因为系数是 $100 / r$，$r=8$ 的系数只有 $r=4$ 的一半；看到 $r=8$ 的 ERGAS 数值比 $r=4$ 还小，未必代表重建绝对误差更小，而是倍率因子缩小了。经验上，同一遥感基准下 ERGAS $< 3$ 常被视为较高品质参考线，但仍需结合具体数据集与倍率判断。
+- **记号避坑**：Wald 原文中 $h$ 为高分地面采样距离 GSD（小）、$l$ 为低分 GSD（大），故 $h/l = 1/r$（如 $r=4 \Rightarrow 100/r = 25$），切勿与图像行数 $H, h$ 混淆；
+- **适用边界**：对全局单位缩放（$cZ, c\widehat{Z}$）不变，对单侧幅值偏移（$\widehat{Z}=1.05Z$）敏感；**严禁用于零均值数据**；不同倍率 $r$ 之间不可直接横比绝对值（$r=8$ 的系数只有 $r=4$ 的一半）。
 
 ---
 
-#### 6. $Q2^n$（超复数拓展）：把全部波段打包成整体来评
+#### 6. $Q2^n$（超复数拓展）：分步拆解空间-光谱联合评测
 
-**Why｜弥补 `mUIQI / mSSIM` 的跨波段盲区。** 前面看到，把每个波段单独算 UIQI 再取平均，丢失了波段之间的联合相关性。为了同时在**一个标量里联合度量空间失真与光谱失真**，Alparone 等先针对 4 波段多光谱提出基于四元数（Quaternion）的 `Q4`，随后 Garzelli & Nencini 利用 Cayley-Dickson 构造将其推广到任意 $2^n$ 维超复数（Hypercomplex Number），即 **$Q2^n$**。
+为了弥补 `mUIQI / mSSIM` 丢失波段间联合相关性的短板，Garzelli & Nencini 利用 Cayley-Dickson 构造将四元数指标 `Q4` 推广至 $2^n$ 维超复数 **$Q2^n$**。点击下方分步推演器理清其计算流：
 
-**What & How｜核心思想（避免陷入繁琐代数展开）**：
-1. **超复数编码**：选择最小的 $2^n \ge B$（如 $B=31 \Rightarrow 2^5 = 32$，空余维度补零），将每个像素 $p$ 的光谱向量映射为一个 $2^n$ 维超复数 $z_p \in \mathbb{H}_{2^n}$。
-2. **局部块超复数统计**：将图像划分为若干 $N_{\text{blk}} \times N_{\text{blk}}$（遥感基准常用 $32 \times 32$）的局部块，在块内定义超复数均值 $\bar{z}, \bar{\hat{z}}$、实值方差 $\sigma_z^2, \sigma_{\hat{z}}^2$ 与超复数协方差 $\sigma_{z,\hat{z}}$，并构造与 UIQI 同构的模长指标：
-   $$
-   Q2^n_{\text{blk}}
-   = \frac{|\sigma_{z,\hat{z}}|}{\sigma_z \sigma_{\hat{z}}}
-   \cdot \frac{2\sigma_z \sigma_{\hat{z}}}{\sigma_z^2 + \sigma_{\hat{z}}^2}
-   \cdot \frac{2|\bar{z}|\,|\bar{\hat{z}}|}{|\bar{z}|^2 + |\bar{\hat{z}}|^2}
-   $$
-3. **全局汇总**：对所有局部块的 $Q2^n_{\text{blk}}$ 取平均，值域在 $[0, 1]$，越接近 $1$ 越好。
+<div class="il-stepper" data-title="Q2n 超复数空间-光谱联合指标 · 四步计算流">
+<section data-step="1. 2ⁿ 维超复数补零编码">
 
-**Boundary｜为什么复现 `Q2n` 容易对不上原论文？**
-- 局部块尺寸 $N_{\text{blk}}$（如 `16` vs `32`）、是否重叠滑窗、零填充波段的排列顺序以及边界裁切方式都会轻微影响最终小数点后第 3~4 位。
-- 工程实践建议：自己理解原理即可，正式发论文对比时优先调用领域公认标准实现（如 Vivone / Yokoya 基准工具箱的 `Q2n` 参考代码）并锁定块大小参数。
+选择满足 $2^n \ge B$ 的最小 2 的幂次（例如 CAVE $B=31 \Rightarrow 2^5 = 32$，补 1 个零通道；PaviaU $B=103 \Rightarrow 2^7 = 128$），将每个像素 $p$ 的光谱向量映射为 $2^n$ 维超复数 $z_p \in \mathbb{H}_{2^n}$。
+
+</section>
+<section data-step="2. 局部块划分">
+
+将 $H \times W$ 图像划分为若干 $N_{\text{blk}} \times N_{\text{blk}}$ 局部块（遥感标准基准常用 `32×32` 或 `16×16`）。
+
+- 注意：块尺寸、是否重叠滑窗与边界裁切会轻微影响最终小数点后第 3~4 位。
+
+</section>
+<section data-step="3. 块内超复数统计">
+
+在每个局部块内计算超复数均值 $\bar{z}, \bar{\hat{z}}$、实值方差 $\sigma_z^2, \sigma_{\hat{z}}^2$ 与超复数协方差 $\sigma_{z,\hat{z}}$，代入与 UIQI 同构的模长三因子公式：
+
+$$
+Q2^n_{\text{blk}}
+= \frac{|\sigma_{z,\hat{z}}|}{\sigma_z \sigma_{\hat{z}}}
+\cdot \frac{2\sigma_z \sigma_{\hat{z}}}{\sigma_z^2 + \sigma_{\hat{z}}^2}
+\cdot \frac{2|\bar{z}|\,|\bar{\hat{z}}|}{|\bar{z}|^2 + |\bar{\hat{z}}|^2}
+$$
+
+</section>
+<section data-step="4. 全局平均与工程复现">
+
+对所有局部块的 $Q2^n_{\text{blk}}$ 求平均，得值域 $[0, 1]$（越接近 1 越好）的联合质量分。
+
+- **工程建议**：发论文正式对比时，优先调用领域公认标准实现（Vivone / Yokoya 基准工具箱）并锁定块尺寸参数。
+
+</section>
+</div>
 
 ---
 
-#### 7. 五大指标横向对比与口径避坑总表
+#### 7. 五大指标决策级横评与交互灵敏度沙盒
 
 | 指标 | 理想值（最优方向） | 核心测什么 | 对整体缩放 $\alpha Z$ | 对空间模糊 | 对波段光谱扭曲 | 论文/工程高频避坑点 |
 | :--- | :---: | :--- | :---: | :---: | :---: | :--- |
@@ -195,11 +206,51 @@ $$
 | **`ERGAS`** | $0$（越小越好） | 跨波段相对 RMSE + 倍率标定 | 敏感（相对误差） | 敏感 | 敏感 | 严禁用于零均值数据；不同倍率 $r$ 的数值不可直接横比 |
 | **`Q2n`** | $1$（越大越好） | 空间-光谱联合超复数质量 | 敏感 | 敏感 | 敏感 | 必查块尺寸 $N_{\text{blk}}$ 与基准工具箱版本 |
 
-**衔接下一课（Day 4）**：今天所有指标都建立在一个强前提之上——**我们手里有高分辨率真值 $\mathcal{Z}$**。但真实卫星拍摄到的只有 LR-HSI 与 HR-MSI，根本没有 HR-HSI 真值！明天我们学习 **Wald's Protocol（降尺度验证协议）** 如何构造“伪真值”，它带来的尺度域偏移问题，以及不依赖 GT 的全分辨率无参考指标（`QNR` / $D_\lambda$ / $D_s$）与预处理避坑。
+拖动下方交互沙盒滑块，实时观察 `RMSE`、倍率 `r`、波段均值 `μ(Z_k)` 与动态范围 `MAX` 如何剧烈撬动 `PSNR` 与 `ERGAS`：
+
+```il-sim
+{
+  "title": "PSNR / ERGAS / SAM 灵敏度与口径陷阱交互沙盒",
+  "subtitle": "拖动 RMSE、倍率 r、波段均值 μ 与动态范围 MAX，观察暗波段 ERGAS 爆炸与 MAX 口径导致的 PSNR 跳变",
+  "params": [
+    { "id": "rmse", "label": "波段均方根误差 RMSE", "min": 0.005, "max": 0.10, "step": 0.005, "value": 0.02 },
+    { "id": "r", "label": "空间下采样倍率 r", "min": 2, "max": 16, "step": 1, "value": 4 },
+    { "id": "mu", "label": "波段真值均值 μ(Z_k)", "min": 0.02, "max": 0.80, "step": 0.02, "value": 0.40 },
+    { "id": "maxv", "label": "PSNR 动态范围 MAX", "min": 0.40, "max": 1.00, "step": 0.05, "value": 1.00 }
+  ],
+  "metrics": [
+    { "label": "PSNR (当前 MAX)", "expr": "10 * log10((maxv^2) / (rmse^2))", "unit": "dB", "precision": 2, "highlight": true },
+    { "label": "ERGAS (当前 r, μ)", "expr": "(100 / r) * (rmse / mu)", "precision": 2, "highlight": true },
+    { "label": "MAX 口径偏移 (vs 1.0)", "expr": "20 * log10(maxv)", "unit": "dB", "precision": 2 },
+    { "label": "纯整体缩放时 SAM", "expr": "0", "unit": "°", "precision": 2 }
+  ],
+  "chart": {
+    "type": "line",
+    "xLabel": "波段真值均值 μ(Z_k)",
+    "yLabel": "ERGAS 数值",
+    "xMin": 0.02,
+    "xMax": 0.60,
+    "steps": 29,
+    "yMin": 0,
+    "yMax": 40,
+    "series": [
+      { "label": "当前倍率 r 的 ERGAS", "expr": "min(40, (100 / r) * (rmse / x))", "color": "#6366f1" },
+      { "label": "基准 r=4 的 ERGAS", "expr": "min(40, 25 * (rmse / x))", "color": "#f59e0b" },
+      { "label": "经验参考线 (ERGAS=3)", "expr": "3", "color": "#10b981" }
+    ]
+  },
+  "insights": [
+    { "when": "mu <= 0.08", "text": "暗波段警报！波段均值 μ 趋近 0 时 ERGAS 按 1/μ 急剧爆炸，水汽坏波段或 z-score 标准化会直接毁掉整图 ERGAS！" },
+    { "when": "maxv <= 0.85", "text": "MAX 口径陷阱：仅把 MAX 从 1.0 降到当前值，在完全相同的 RMSE 下 PSNR 就凭空掉了好几个 dB！" },
+    { "when": "r >= 8", "text": "倍率缩放效应：r ≥ 8 时前置系数 100/r 变小，相同 RMSE 下 ERGAS 数值反而更低，因此跨倍率不可直接比绝对值。" },
+    { "when": "mu > 0.08", "text": "正常亮度区间：ERGAS 稳定度量相对误差，与对整体缩放失明的 SAM（0°）形成完美互补。" }
+  ]
+}
+```
 
 ---
 
-### 2.2 代码实践 / 实验现象
+### 1.2 代码实践 / 实验现象
 
 **实验目的**：用 40 行纯 NumPy 脚本实现 `gPSNR`、`mPSNR`、`mSSIM`、`SAM`、`ERGAS` 与 `mUIQI`，在同一合成高光谱立方体上施加 **4 种受控失真**（整体缩放 1.05×、空间 3×3 模糊、波段光谱扭曲、加性高斯噪声），直观验证每个指标的灵敏度与盲区，并实测 `MAX` 口径差异导致的 `mPSNR` 跳变。
 
@@ -269,20 +320,71 @@ print(f"口径对比(波段光谱扭曲): fixed MAX=1.0 -> {metrics_report(Z, ca
 - **实验边界**：本脚本中的 `mSSIM / mUIQI` 采用全波段全局均值与方差（便于 40 行内零外部依赖跑通），真实论文评测需使用局部滑窗（如 `11×11` 高斯窗或 `8×8` 块）并补充标准 `Q2n` 实现；上述数值仅用于展示指标特性与口径敏感度，不对应任何公开数据集榜单分数。
 - 实验指标 / 对比图路径：数值结果见上表；本次不生成图像。
 
-**费曼自测题（闭卷回答，先不填复盘）**
+---
+
+#### 8. 交互式即时自测与费曼检验
+
+```il-quiz
+{
+  "title": "Day 3 核心概念即时自测（点击作答）",
+  "items": [
+    {
+      "q": "在动态范围 MAX 相同的情况下，为什么逐波段平均 mPSNR 总是大于等于全局 gPSNR？",
+      "options": [
+        "因为 mPSNR 忽略了误差最大的波段",
+        "因为 f(t) = -10·log10(t) 是严格凸函数，由 Jensen 不等式，均值先取对数再平均 ≥ 先平均再取对数",
+        "因为 mPSNR 使用的是自然对数 ln 而 gPSNR 使用 log10"
+      ],
+      "answer": 1,
+      "explain": "f(t) = -10 log10(t) 的二阶导数 f''(t) = 10/(t² ln 10) > 0 严格凸。只要各波段 MSE 不完全相等，mPSNR 就严格高于 gPSNR。"
+    },
+    {
+      "q": "某融合模型把整幅高光谱图像的反射率整体错误放大了 5%（Ẑ = 1.05 Z），以下哪个指标会完全“失明”？",
+      "options": [
+        "PSNR",
+        "ERGAS",
+        "SAM"
+      ],
+      "answer": 2,
+      "explain": "SAM 只计算像素光谱向量的夹角，整体乘以正标量 α=1.05 时分子分母的 α 精确抵消，SAM 恒为 0°；而 PSNR 和 ERGAS 都会立刻报警。"
+    },
+    {
+      "q": "复现论文时，为什么绝对不能在经过 z-score（零均值）标准化的数据上直接计算 ERGAS？",
+      "options": [
+        "因为 z-score 会把图像尺寸缩小 r 倍",
+        "因为 ERGAS 的分母是各波段真值均值 μ(Z_k)，零均值化后分母趋近于 0，导致 ERGAS 直接爆炸失真",
+        "因为 z-score 之后无法计算均方根误差 RMSE"
+      ],
+      "answer": 1,
+      "explain": "ERGAS 逐波段计算 RMSE_k / μ(Z_k)。零均值化后 μ(Z_k) ≈ 0，除以极小值会让比值飙升至天文数字，彻底丧失评价意义。"
+    }
+  ]
+}
+```
+
+**开放式费曼自测题（闭卷回答，先不填复盘）**
 
 1. **物理直觉**：为什么对整幅高光谱图乘以 `1.05` 时 `SAM` 严格等于 $0^\circ$，而给不同波段分别乘 `[1.08, 0.92, ...]` 时 `mSSIM` 仍有 `0.995+` 但 `SAM` 飙升？这说明单看某一个指标有什么风险？
 2. **公式与维度推导**：不看笔记，写出 `SAM` 与 `ERGAS` 的数学公式并标出向量/波段维度；用 Jensen 不等式解释为什么在 `MAX` 相同时 `mPSNR` 总是大于等于 `gPSNR`。
 3. **口径与工程避坑**：复现别人论文表格时，如果发现你的 `PSNR` 比对方低了 4 dB、或者 `SAM` 比对方大了几十倍，在怀疑自己模型训坏之前，应该先排查哪 3 个评测口径问题？为什么不能在 `z-score`（零均值）标准化后的数据上直接算 `ERGAS`？
 
-## 3. 费曼复盘
+<details class="il-fold">
+<summary>点击核对：3 道费曼自测题核心参考要点</summary>
+
+1. **第 1 题要点**：整体乘 `1.05` 不改变像素光谱向量的方向，夹角为 $0^\circ$（SAM 失明）；波段分别乘 `[1.08, 0.92, ...]` 改变了光谱方向（SAM 飙升），但单个波段内部只是常数缩放、空间纹理相关性未变，故逐波段 `mSSIM` 仍高达 `0.995+`。单看任何指标都会放过其盲区里的严重失真，必须联合空间与光谱指标。
+2. **第 2 题要点**：$\operatorname{SAM} = \frac{1}{N}\sum_{p=1}^N \arccos\!\bigl(\frac{z_p^\top \hat{z}_p}{\|z_p\|_2\|\hat{z}_p\|_2}\bigr)$（$z_p, \hat{z}_p\in\mathbb{R}^{B\times 1}$）；$\operatorname{ERGAS} = \frac{100}{r}\sqrt{\frac{1}{B}\sum_{k=1}^B (\frac{\operatorname{RMSE}_k}{\mu(Z_k)})^2}$。因 $f(t)=-10\log_{10}(t)$ 严格凸，由 Jensen 不等式 $\frac{1}{B}\sum_k f(\operatorname{MSE}_k) \ge f(\frac{1}{B}\sum_k \operatorname{MSE}_k)$，即 $\operatorname{mPSNR} \ge \operatorname{gPSNR}$。
+3. **第 3 题要点**：优先排查 3 个口径：① `PSNR` 的动态范围 `MAX` 是固定 `1.0` 还是逐波段峰值 `max(Z_k)`（以及 `mPSNR` vs `gPSNR`）；② `SAM` 单位是角度制 `deg` 还是弧度制 `rad`（相差 $57.3\times$）；③ 是否包含边界裁切或不同归一化还原方式。`z-score` 使 $\mu(Z_k)\approx 0$，会导致 `ERGAS` 分母趋零直接爆炸。
+
+</details>
+
+## 2. 费曼复盘
 - **今日最大收获 1**：
 - **今日最大收获 2**：
 - **今日最大收获 3**：
 - **今日踩坑 / 避坑点**：
 - **一句话总结（可做封面副标题）**：
 
-## 4. 今日知识卡片预览
+## 3. 今日知识卡片预览
 
 共 6 张，均为 1080 × 1440 像素（3:4），以学术白、靛蓝与青蓝为统一视觉主题。
 
@@ -312,6 +414,6 @@ print(f"口径对比(波段光谱扭曲): fixed MAX=1.0 -> {metrics_report(Z, ca
 
 > 卡片口径说明：PSNR 的 L 取数据动态范围（本仓统一按 1.0 归一化，对应 0 dB 基准的约定）；SAM 一律以度为单位，弧度值乘以 57.3 换算；ERGAS 的 r 为 HR-MSI 与 LR-HSI 的空间比。四组实验数值均来自本日 notebook 的受控退化脚本，未经二次平滑。
 
-## 5. 今日总结与思考
+## 4. 今日总结与思考
 - **底层脉络收束**：
 - **延伸思考与联想**：

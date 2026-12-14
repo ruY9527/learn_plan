@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import { remarkRewriteRepoLinks } from './src/plugins/remark-rewrite-links.mjs';
+import { remarkInteractiveWidgets } from './src/plugins/remark-interactive-widgets.mjs';
 import { rehypeCardGallery } from './src/plugins/rehype-card-gallery.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -17,7 +18,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   markdown: {
-    remarkPlugins: [remarkMath, [remarkRewriteRepoLinks, { base: '/learn_plan', repoRoot }]],
+    remarkPlugins: [remarkMath, remarkInteractiveWidgets, [remarkRewriteRepoLinks, { base: '/learn_plan', repoRoot }]],
     rehypePlugins: [rehypeKatex, rehypeCardGallery],
     shikiConfig: {
       themes: {

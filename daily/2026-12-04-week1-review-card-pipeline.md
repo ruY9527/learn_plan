@@ -13,20 +13,20 @@ hasCards: true
 
 # 2026-12-04｜今日学习记录
 
-## 1. 晨间复习（15 分钟）
-- [ ] **前 5 分钟：复看昨日笔记与示范图**（[2026-12-03 科研级高光谱可视化](./2026-12-03-hsi-visualization-toolkit.md#21-论文--理论要点) 与 [2026-12-03_vis_demo.png](../hsi_msi_fusion/assets/2026-12-03_vis_demo.png)）。闭卷回答：为什么跨方法残差图必须强制共享 `vmin=0` 与 `shared_vmax`？为什么伪彩色图必须共享 GT 的 `2%–98%` 拉伸界？
-- [ ] **随后 10 分钟：集中抽查本周复习池到期条目**（[REVIEW_POOL.md](../plan/REVIEW_POOL.md)）。先不看下方 2.1 节第 2 部分的参考解析，闭卷口述 `H-01` 与 `A-01` 的核心要点，完成后手动在 `REVIEW_POOL.md` 中更新复习次数（`0 → 1`）与下次复习日期（`+7d`）。
-- 发现仍模糊的点（周复盘结束后集中登记到 `plan/REVIEW_POOL.md`）：
+## 1. 核心知识精讲
 
-## 2. 今日核心学习内容（原始记录）
+### 1.1 理论 / 论文要点
 
-### 2.1 论文 / 理论要点
+> **今日 3 条硬核精华（TL;DR）**
+> 1. **Week 1 底层一句话收束**：在训练任何神经网络之前，前 6 天只做一件事——**确保物理观测方程不写错、数据不泄漏、指标不算歪、对比图不造假**，任何一环静默出错都会让后续全部实验失真。
+> 2. **静默错误比报错更危险**：循环 FFT 混用反射边界、逐波段归一化破坏 $X=RZ$、`Chikusei` 漏转置 `(B, W, H)`、残差图不共享 `vmax`，这四类 Bug **都不会触发程序报错**，但会系统性污染科研结论。
+> 3. **3:4 知识卡片的自动化质量门禁**：`scripts/render_cards.py --test` 通过 **有效词密度护栏（70–130 词）+ KaTeX 渲染检查 + 元素边界/重叠检测（1080×1440）** 把排版返工关进本地测试沙盒，确认 `ok: true` 后再写入正式资产目录。
 
-**今日位置与目标**：按照 [PLAN.md](../plan/PLAN.md)，今天是 **Week 1 · Day 7（阶段周复盘 + 跑通本地 3:4 卡片出图流水线）**。过去六天我们集中完成了 HSI-MSI 图像融合的全部基础设施奠基；今天做三件事：① 把 6 天零散知识串成一条端到端科研闭环主线；② 逐条扫尾复习池并筛出本周最值得登记的高频难点；③ 在本地实测跑通 `scripts/render_cards.py --test` 卡片渲染与质量门禁闭环。
+**位置与目标**：Week 1 Day 7（周复盘 + 出图流水线闭环），系统收束 [Day 1](./2026-11-28-hsi-msi-degradation.md) ~ [Day 6](./2026-12-03-hsi-visualization-toolkit.md) 的全部底座知识，解析复习池到期条目，并跑通本地 3:4 卡片测试渲染闭环，为 Week 2 传统模型驱动方法（CNMF / HySure / 张量分解）做好铺垫。
 
 ---
 
-#### 1. Week 1 知识串联图谱（6 天主线一次打通）
+#### 1. Week 1 知识串联图谱（6 天端到端科研闭环）
 
 ```text
 [Day 1 物理建模] 光子预算 E ∝ ΔxΔy·Δλ·Δt → 空间-光谱硬权衡
@@ -49,30 +49,61 @@ hasCards: true
                    → 已沉淀至 hsi_msi_fusion/code/hsi_vis.py
 ```
 
-**一句话看穿 Week 1 底层脉络**：前 6 天解决的核心问题只有一个——**在训练任何神经网络之前，先确保物理观测方程不写错、数据不泄漏、指标不算歪、对比图不造假。**
+---
+
+#### 2. Week 1 核心公式、暗坑与复习池精解（多视角选项卡）
+
+点击下方标签页，按「物理算子 / 评价口径 / 数据可视化 / 复习池到期条目」四个视角复盘本周全部高危知识点与具体排错案例：
+
+<div class="il-tabs" data-title="Week 1 核心公式、静默坑点与复习池复盘">
+<section data-tab="物理建模与算子边界">
+
+**核心方程**：$Y = Z\mathbf{B}S + N_h$（右乘混像素），$X = RZ + N_m$（左乘混波段），对应 MAP 目标：
+$$
+\widehat{Z} = \arg\min_{Z}\; \frac{1}{2}\|Y - Z\mathbf{B}S\|_F^2 + \frac{\lambda}{2}\|X - RZ\|_F^2 + \mu\Phi(Z)
+$$
+**高频排查实例**：
+1. **循环 FFT vs 反射边界**：同尺寸 2D-FFT 严格等价于循环卷积（BCCB），必须先将 PSF 核中心移到 `(0, 0)`；若与反射延拓混用，图像四边会出现明显的周期性亮暗伪影。
+2. **真卷积 vs `conv2d` 互相关**：PyTorch `conv2d` 默认执行互相关（不翻转卷积核 $180^\circ$），对称高斯核下误差为 0，一旦换非对称真实 PSF 会立刻暴露偏移。
+3. **SRF 零空间盲区**：对于 MSI 未覆盖的波段，$R$ 存在非零零空间扰动 $\Delta Z$ 满足 $R\Delta Z = 0$，仅靠光谱保真项永远看不到这些波段的误差。
+
+</section>
+<section data-tab="指标口径与无参考盲区">
+
+**具体数值口径案例**：
+- **Jensen 不等式**：固定 `MAX` 下恒有 $\operatorname{mPSNR} \ge \operatorname{gPSNR}$；不同论文把 `MAX` 设为 `1.0` 还是逐波段 `max(Z_k)`，同一张图能硬生生差出 **`4.83 dB`**！
+- **`SAM` 缩放不变与 `ERGAS` 分母爆炸**：将融合图整体乘以 `1.05`，`SAM` 仍为 `0°`（完全失明），而 `ERGAS` 立刻报警；但若误用 `z-score` 零均值标准化，`ERGAS` 分母 $\mu(Z_k) \to 0$ 会直接炸成 `Inf`。
+- **Wald 协议与 `QNR` 盲区**：Wald 降尺度存在“尺度域偏移”；全分辨率 `QNR` 中，毫无空间细节的纯上采样能拿到 $D_\lambda \approx 0$ 从而拉高总分，必须同报 $D_\lambda, D_s, \text{QNR}$ 与四合一视觉图。
+
+</section>
+<section data-tab="数据契约与可视化铁律">
+
+**四大静默数据/出图坑**：
+1. **轴序反转**：`Chikusei`（MATLAB v7.3 HDF5）读入为 `(B, W, H)`，必须 `.transpose(2, 1, 0)` 才能对齐统一契约 `(H, W, B)`。
+2. **空间数据泄漏**：`PaviaU` 单景图先滑窗切块（`64×64, stride=16`）再随机分 Train/Test，相邻块重叠 **75%**，必须先按原图物理坐标隔离切分。
+3. **伪彩色独立拉伸**：各方法独立做 2%–98% 拉伸会约掉全局缩放因子，掩盖辐射色偏——必须仅在 GT 上算一次 `(L_GT, U_GT)`。
+4. **残差图独立 `vmax`**：不共享 `vmin=0, vmax=shared_vmax`（合并 99.5% 分位）会让最大误差更大的差方法在视觉上反而更暗更干净。
+
+</section>
+<section data-tab="复习池到期条目 (H-01 / A-01)">
+
+针对 [REVIEW_POOL.md](../plan/REVIEW_POOL.md) 到期条目的闭卷核对解析（自测通过后手动将复习次数 `0 → 1`，下次复习日顺延 `+7d`）：
+
+| 编号 | 核心差异与决策边界 |
+| :--- | :--- |
+| **`H-01`（SAM vs ERGAS）** | `SAM` 测逐像素光谱向量夹角（只认形状、对正标量缩放 `1.05×` 完全不变，但对跨波段增益扭曲极敏感）；`ERGAS` 测逐波段相对 RMSE 并乘以 $100/r$，能抓出整体幅值偏移，但分母含 $\mu(Z_k)$，遇 `z-score` 零均值或坏波段会直接爆炸。 |
+| **`A-01`（Workflow vs Agent）** | 步骤固定、输入输出清晰、追求确定性与低延迟（如 `render_cards.py` 渲染卡片、固定评测脚本）用 **Workflow**；任务路径不可穷举、需根据中间工具反馈动态规划与试错（如开放式论文调研、多轮报错定位修复）再用 **Agent**。 |
+
+**本周新增登记入 `REVIEW_POOL.md` 的 4 条候选难点**：① 循环 FFT 与反射边界；② `mPSNR ≥ gPSNR` 与 `MAX` 口径差；③ Wald 尺度域偏移与 `QNR` 纯上采样盲区；④ `Chikusei` HDF5 轴序与残差图共享 `vmax`。
+
+</section>
+</div>
 
 ---
 
-#### 2. 复习池（`REVIEW_POOL.md`）到期条目抽查与精炼解析
+#### 3. Week 1 高频易混概念决策横评表
 
-以下针对 [REVIEW_POOL.md](../plan/REVIEW_POOL.md) 中当前状态为「待复习」且已到期的两条示例条目给出闭卷检验题与精炼解析（不替代本人回顾，自测通过后再手动更新复习记录）：
-
-| 编号 | 抽查自测题 | 精炼解析（核对用） |
-| :--- | :--- | :--- |
-| **`H-01`**<br>SAM vs ERGAS | 若将一幅高光谱融合结果整体乘以 `1.05`，`SAM` 与 `ERGAS` 分别怎么变化？如果改用 `z-score` 零均值标准化后计算，谁会直接爆炸？ | **本质差异**：`SAM` 测逐像素光谱向量夹角（只认“形状”），对正标量缩放完全不变（`1.05×` 下仍为 $0^\circ$），但对跨波段增益扭曲极敏感；`ERGAS` 测逐波段相对 RMSE 并按空间倍率 $100/r$ 缩放，能立刻抓出幅值偏移，但分母含真值均值 $\mu(Z_k)$，遇零均值 `z-score` 或近零坏波段会直接爆炸。 |
-| **`A-01`**<br>Workflow vs Agent | 什么场景应该坚持用确定性 Workflow，什么场景才值得把控制权交给自主 Agent？ | **选型边界**：步骤固定、输入输出清晰、追求低延迟与高确定性（如每日固定脚本渲染 3:4 卡片、跑固定评测管线）用 **Workflow**；当任务路径事先不可穷举、需要根据中间工具反馈动态规划与探索（如开放式论文调研、多轮报错定位与自动修复）时再用 **Agent**。 |
-
-**本周建议新增登记入 `REVIEW_POOL.md` 的 4 条高频候选难点**（学完后勾选仍模糊的条目登记）：
-1. **循环 FFT 与反射卷积边界**：同尺寸 2D-FFT 严格等价于循环边界（BCCB），与反射边界仅在图像内部一致、边缘不等价，且必须先把核中心移至 `(0, 0)`。
-2. **PSNR 两大口径坑**：固定 `MAX` 下由 Jensen 不等式恒有 $\operatorname{mPSNR} \ge \operatorname{gPSNR}$；`MAX=1.0` 与逐波段 `max(Z_k)` 可差 4~5 dB。
-3. **Wald 尺度域偏移与 QNR 盲区**：降尺度训练过拟合人为 PSF 导致全分辨率泛化下降；纯上采样可拿到 $D_\lambda \approx 0$ 拉高 `QNR`，必须同报 $D_\lambda, D_s, \text{QNR}$ 与视觉图。
-4. **工程格式与可视化铁律**：`Chikusei`（MATLAB v7.3 HDF5）读入为 `(B, W, H)` 需 `.transpose(2, 1, 0)`；跨方法残差热力图必须强制共享 `vmin=0` 与 `shared_vmax`。
-
----
-
-#### 3. Week 1 高频易混概念横评表
-
-| 易混概念对 | 核心区别 | 常见踩坑后果 |
+| 易混概念对 | 核心判据差异 | 静默踩坑后果 |
 | :--- | :--- | :--- |
 | **`Z` 展开方向**（$B\times HW$ vs $HW\times B$） | 前者右乘空间算子 $Y=Z\mathbf{B}S$、左乘 $X=RZ$；后者全部转置为 $Y=S\mathbf{B}Z$、$X=ZR^\top$ | 读论文不先看维度定义，公式推导与代码转置全错 |
 | **真卷积 vs `conv2d` 互相关** | 真卷积需将空间核翻转 $180^\circ$；PyTorch `conv2d` 默认执行互相关 | 对称高斯核下隐藏错误，一旦换非对称真实 PSF 立刻失配 |
@@ -83,20 +114,84 @@ hasCards: true
 
 ---
 
-#### 4. Week 1 周报素材提炼与 Week 2 衔接
+#### 4. 3:4 知识卡片自动化出图流水线（分步推演 + 布局密度沙盒）
 
-- **Week 1 进度盘点**：
-  - 连续 6 天完成 Week 1 全部学习主题（[Day 1](./2026-11-28-hsi-msi-degradation.md) ~ [Day 6](./2026-12-03-hsi-visualization-toolkit.md)），覆盖物理退化、算子实现、指标体系、无参考协议、基准数据与可视化工具；
-  - 代码沉淀：在 [hsi_vis.py](../hsi_msi_fusion/code/hsi_vis.py) 落地可复用四合一科研绘图工具箱，并产出示范图 [2026-12-03_vis_demo.png](../hsi_msi_fusion/assets/2026-12-03_vis_demo.png)；
-  - 卡片产出进度：已完成 Day 1 正式卡片 1 套（6 张），其余草稿笔记可在定稿后按需批量渲染。
-- **Week 2 核心目标预习衔接（传统模型驱动方法与数学先验）**：
-  1. **Day 1–3（矩阵分解与稀疏表示）**：精读 **CNMF** 与 **HySure**，吃透端元（Endmember）× 丰度（Abundance）低秩/非负分解与 ADMM / HQS 交替优化；
-  2. **Day 4–5（张量分解）**：精读 **CSTF** 与 **LTMR**，从三阶张量 Tucker / CP 低秩视角理解空间-光谱联合先验；
-  3. **Day 6–7（传统方法横评与双周总复盘）**：输出传统先验对比表，为 Week 3 的**模型驱动深度展开（Deep Unfolding）**彻底铺平数学地基。
+本周除了打通科研代码底座，还在本地跑通了 `Markdown 笔记 → Spec JSON → HTML/KaTeX → Playwright 3:4 PNG → 自动质检门禁` 的完整卡片渲染闭环。点击逐步查看单张卡片的生成与排障流程：
+
+<div class="il-stepper" data-title="Markdown → Spec → Playwright 3:4 卡片自动化流水线">
+<section data-step="1. 提炼结构化 Spec JSON">
+
+- 从每日笔记的 `TL;DR`、核心公式与实验表中抽取 6 张卡片结构（`cover / formula / comparison / concept / code / summary`）；
+- 每张卡片严格控制为 **1 个核心论点**，正文目标落在 **`70–130` 有效词**密度窗口内，避免变成密密麻麻的 PPT 截屏。
+
+</section>
+<section data-step="2. HTML + KaTeX 离线编译">
+
+- 引擎 `scripts/render_cards.py` 将 Spec JSON 注入 1080×1440（3:4）统一学术模板（学术白底 + 专题配色）；
+- 使用本地 KaTeX 渲染所有 `math` 块，长公式优先用 `\begin{aligned}...\end{aligned}` 多行对齐，避免单行 `\qquad` 横向撑破安全边距。
+
+</section>
+<section data-step="3. Playwright 无头截图与 DOM 质检">
+
+- 启动 Playwright Headless Chromium，按精确视口 `1080×1440` 渲染并输出 `validation.json`；
+- 自动执行 5 项硬门禁：① 有效词数在 `[70, 130]`；② `katex_errors == 0`；③ 所有元素边界未超出安全区（`overflows == []`）；④ 块间无重叠（`overlaps == []`）；⑤ 单图体积 `< 500 KB`。
+
+</section>
+<section data-step="4. --test 隔离排障与正式归档">
+
+- 调试阶段始终携带 `--test` 参数，将临时产物隔离在 `output/cards-work/YYYY-MM-DD/test/`（不污染 `assets/cards/`）；
+- 待质检返回 `{"ok": true}` 后去掉 `--test` 正式输出至 `assets/cards/YYYY-MM/`，并回写进笔记第 3 节完成图文闭环。
+
+</section>
+</div>
+
+##### 交互式参数沙盒：3:4 知识卡片版面密度与防溢出预算模拟
+
+拖动下方滑块模拟 `1080 × 1440` 竖版卡片的有效词数、公式行数、正文字号与安全边距，直观理解为什么引擎要卡死 `70–130` 词门禁与 `aligned` 换行：
+
+```il-sim
+{
+  "title": "3:4 知识卡片 (1080×1440) 版面密度与溢出预算沙盒",
+  "subtitle": "调节有效词数、公式行数、字号与边距，实时估算垂直内容占用高度、留白率与词数门禁余量",
+  "params": [
+    { "id": "words", "label": "正文有效词数", "min": 40, "max": 200, "step": 5, "value": 119 },
+    { "id": "math_lines", "label": "KaTeX 公式行数", "min": 0, "max": 4, "step": 1, "value": 2 },
+    { "id": "font_px", "label": "正文字号 (px)", "min": 24, "max": 38, "step": 2, "value": 30 },
+    { "id": "margin_px", "label": "安全边距 (px)", "min": 48, "max": 96, "step": 8, "value": 72 }
+  ],
+  "metrics": [
+    { "label": "可用内容宽度", "expr": "1080 - 2 * margin_px", "unit": "px", "precision": 0 },
+    { "label": "预估垂直占用高度", "expr": "260 + (words * font_px * 1.55 / max((1080 - 2 * margin_px) / font_px, 10)) * font_px * 1.65 + math_lines * 96 + 150", "unit": "px", "precision": 0, "highlight": true },
+    { "label": "剩余呼吸留白率", "expr": "clamp((1440 - 2 * margin_px - (260 + (words * font_px * 1.55 / max((1080 - 2 * margin_px) / font_px, 10)) * font_px * 1.65 + math_lines * 96 + 150)) / (1440 - 2 * margin_px), -0.5, 1) * 100", "unit": "%", "precision": 1 },
+    { "label": "130 词上限余量", "expr": "130 - words", "unit": "词", "precision": 0 }
+  ],
+  "chart": {
+    "type": "line",
+    "xLabel": "正文有效词数",
+    "yLabel": "卡片垂直高度 (px)",
+    "xMin": 40,
+    "xMax": 200,
+    "steps": 16,
+    "yMin": 400,
+    "yMax": 1600,
+    "series": [
+      { "label": "预估内容总高度 (px)", "expr": "260 + (x * font_px * 1.55 / max((1080 - 2 * margin_px) / font_px, 10)) * font_px * 1.65 + math_lines * 96 + 150", "color": "#6366f1" },
+      { "label": "1440px 安全天花板", "expr": "1440 - 2 * margin_px", "color": "#ef4444" }
+    ]
+  },
+  "insights": [
+    { "when": "words > 130", "text": "触发词数超限门禁（>130 词）：如实测第 1 轮 177 词所示，必须删去修饰语压缩密度，否则视觉压迫感极强且易底边溢出。" },
+    { "when": "words < 70", "text": "低于 70 词密度下限：卡片信息量过稀、留白空洞，应补充 1 条具体数值或反例判据。" },
+    { "when": "words >= 70", "text": "黄金排版区间（70–130 词）：如第 3 轮 119 词 + 2 行 aligned 公式，既有呼吸留白又能一屏读完核心结论。" }
+  ]
+}
+```
+
+- **Week 2 衔接预告**：下周进入**传统模型驱动方法与数学先验**——[Day 8 精读 CNMF](./2026-12-05-cnmf-spectral-unmixing.md)（端元×丰度低秩非负解混），随后攻克 HySure（子空间 + 向量总变分凸优化）与 CSTF / LTMR（三阶张量分解），为 Week 3 深度展开铺平数学地基。
 
 ---
 
-### 2.2 代码实践 / 实验现象
+### 1.2 代码实践 / 实验现象
 
 **实验目的**：完成 Week 1 Day 7 的工程闭环——在本地实测跑通仓库通用 3:4 知识卡片渲染引擎 `scripts/render_cards.py`（Markdown 规格 JSON → HTML/KaTeX → Playwright Headless Chromium 截图 → 自动版面与公式质检），严格使用 `--test` 模式将所有测试产物隔离在 `output/cards-work/2026-12-04/`，不污染 `assets/cards/`。
 
@@ -144,20 +239,71 @@ python scripts/render_cards.py --spec output/cards-work/2026-12-04/test-spec.jso
 - **实验边界**：本次仅在 `--test` 模式下验证了单张复盘卡片的端到端渲染、KaTeX 公式防溢出与字数密度门禁，所有临时产物均隔离在 `output/cards-work/2026-12-04/test/`（被 `.gitignore` 忽略），未向 `assets/cards/` 写入正式卡片。
 - 实验指标 / 对比图路径：测试产物保存在本地隔离目录 `output/cards-work/2026-12-04/test/`（不随 Git 提交）。
 
+---
+
+#### 5. 交互式即时自测与费曼检验
+
+```il-quiz
+{
+  "title": "Week 1 综合闭环即时自测（点击作答）",
+  "items": [
+    {
+      "q": "以下哪项操作会静默破坏物理观测方程 X = RZ 的线性一致性，但程序运行完全不会报错？",
+      "options": [
+        "全立方体除以单一全局最大值 denom 缩放到 [0, 1]",
+        "对高光谱每个波段各自独立做 Min-Max 归一化后再沿用原始 SRF 矩阵 R",
+        "将空间维度按倍率 r 裁齐到整数倍"
+      ],
+      "answer": 1,
+      "explain": "逐波段独立归一化会引入各波段不同的缩放对角阵与偏置项，使 X' ≠ R Z'；全局统一缩放才能严格保持线性关系。"
+    },
+    {
+      "q": "为什么在 3:4 竖版卡片（1080×1440）第 2 轮测试中，双退化方程会触发 math or layout validation failed？",
+      "options": [
+        "因为 KaTeX 不支持 \\mathbf{B} 命令",
+        "因为单行 \\qquad 并排双公式横向过宽，右侧坐标达到 1057.9px 溢出了安全边距，改为双行 aligned 后即通过",
+        "因为卡片背景色不是纯白色"
+      ],
+      "answer": 1,
+      "explain": "3:4 竖版卡片水平有效宽度有限，长公式必须用 \\begin{aligned} 拆成多行对齐以防止右侧溢出。"
+    },
+    {
+      "q": "关于复习池条目 A-01（Workflow vs Agent），以下哪种场景最应该坚持使用确定性 Workflow？",
+      "options": [
+        "开放式多论文文献调研与未知报错的自主排查修复",
+        "每日固定执行 render_cards.py 渲染 3:4 卡片并运行 5 项固定质检门禁",
+        "根据实验失败日志自由决定下一步消融假设"
+      ],
+      "answer": 1,
+      "explain": "步骤固定、输入输出明确、要求高确定性与可复现性的渲染/评测管线是确定性 Workflow 的典型主场，强行上 Agent 只会增加延迟与不确定性。"
+    }
+  ]
+}
+```
+
 **Week 1 综合闭卷自测题（检验是否真正吃透第 1 周）**
 
 1. **物理到算子闭环**：从双路观测方程 $Y = Z\mathbf{B}S + N_h$ 与 $X = RZ + N_m$ 出发，串讲“为什么需要 MAP 先验 $\Phi(Z)$”、“为什么同尺寸 2D-FFT 不能直接替代反射边界卷积”以及“为什么 MSI 未覆盖波段存在不可见零空间扰动 $\Delta Z$”。
 2. **评测到数据闭环**：如果给你一张真实卫星拍到的 `PRISMA` 高光谱图（有坏波段、无 HR-HSI 真值）和一张 `Sentinel-2` 多光谱图，你会按什么完整顺序完成：① 预处理清洗与归一化；② 降尺度训练/评测；③ 全分辨率无参考与四合一视觉验收？
 3. **出图流水线护栏**：`scripts/render_cards.py` 的 `--test` 模式和自动质检机制分别在防什么坑？为什么长公式在 3:4 竖版卡片里优先使用多行 `aligned` 环境？
 
-## 3. 费曼复盘
+<details class="il-fold">
+<summary>点击核对：3 道 Week 1 综合自测题核心参考要点</summary>
+
+1. **第 1 题要点**：双路观测方程仅提供约 11% 的自由度，属严重欠定逆问题，必须靠 MAP 先验 $\Phi(Z)$ 收缩解空间；同尺寸 2D-FFT 严格对应循环边界（BCCB）卷积，与反射边界在边缘不等价；$R \in \mathbb{R}^{b\times B}$ 秩至多为 $b \ll B$，对未覆盖波段存在满足 $R\Delta Z=0$ 的零空间扰动。
+2. **第 2 题要点**：① 剔除水汽吸收坏波段、按 `(H, W, B)` `float32` 统一契约做**全局统一缩放**并裁齐为 $r$ 的整数倍；② 按 Wald 协议用已知/估计 PSF 与 SRF 同步降尺度构造伪真值（原 LR-HSI）训练并报五大有参考指标；③ 切回全分辨率输出，同报 $D_\lambda, D_s, \text{QNR/HQNR}$ 并用 `hsi_vis.py` 绘制共享拉伸伪彩色 + Zoom-in + 残差/光谱曲线验收。
+3. **第 3 题要点**：`--test` 将调试产物隔离在 `output/cards-work/` 防止半成品污染 `assets/cards/`；自动质检拦截词数过密/过稀、KaTeX 语法错、元素溢出和重叠。3:4 竖版宽度仅 `1080px`，单行长公式极易右侧越界（如实测 `right=1057.9px`），改为 `aligned` 多行对齐可彻底避免水平溢出。
+
+</details>
+
+## 2. 费曼复盘
 - **今日最大收获 1**：
 - **今日最大收获 2**：
 - **今日最大收获 3**：
 - **今日踩坑 / 避坑点**：
 - **一句话总结（可做封面副标题）**：
 
-## 4. 今日知识卡片预览
+## 3. 今日知识卡片预览
 
 共 6 张，均为 1080 × 1440 像素（3:4），以学术白、琥珀与靛蓝为统一视觉主题。
 
@@ -187,6 +333,6 @@ python scripts/render_cards.py --spec output/cards-work/2026-12-04/test-spec.jso
 
 > 卡片口径说明：难点池编号 H-01 与 A-01 沿用复习池原编号；六组对偶中「conv2d 实为互相关」指 PyTorch 的 conv2d 在数学上执行的是互相关运算。流水线三轮返工的报错原文为 177 词超限、right=1057.9px 溢出与第三轮 ok true（119 词、约 129KB）。
 
-## 5. 今日总结与思考
+## 4. 今日总结与思考
 - **底层脉络收束**：
 - **延伸思考与联想**：

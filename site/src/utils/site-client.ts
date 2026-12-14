@@ -1,5 +1,6 @@
 import { initMermaidModal, renderMermaidDiagrams } from './mermaid-client';
 import { initSearch } from './search-client';
+import { enhanceInteractiveWidgets } from './interactive-client';
 
 function initSiteShell() {
   const searchIndexUrl = document.documentElement.dataset.searchIndex || '/learn_plan/search-index.json';
@@ -108,9 +109,12 @@ function initSiteShell() {
 
     const mermaidPres: HTMLPreElement[] = [];
     document.querySelectorAll<HTMLPreElement>('.prose-academic pre').forEach((pre) => {
-      const lang = pre.getAttribute('data-language') || '';
-      if (lang.toLowerCase() === 'mermaid') {
+      const lang = (pre.getAttribute('data-language') || '').toLowerCase();
+      if (lang === 'mermaid') {
         mermaidPres.push(pre);
+        return;
+      }
+      if (lang === 'il-sim' || lang === 'il-quiz') {
         return;
       }
       if (pre.querySelector('.copy-code-btn')) return;
@@ -162,6 +166,8 @@ function initSiteShell() {
       });
       renderMermaidDiagrams();
     }
+
+    enhanceInteractiveWidgets(document);
 
     galleryImgs = Array.from(document.querySelectorAll<HTMLImageElement>('.prose-academic img'));
     galleryImgs.forEach((img, idx) => {

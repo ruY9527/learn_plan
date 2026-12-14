@@ -12,72 +12,73 @@ status: draft
 
 # 2026-12-09｜今日学习记录
 
-## 1. 晨间复习（15 分钟）
-- [ ] **前 6 分钟：复看昨日笔记核心要点**（[2026-12-08 三阶张量 Tucker 分解与 CSTF](./2026-12-08-cstf-tucker-tensor.md#21-论文--理论要点)，昨日尚为草稿未出图）。闭卷口头回答：① 模-3 展开 $\mathcal{Z}_{(3)}$ 与 Week 1 矩阵 $Z$ 是什么关系？② 为什么说 CSTF 强依赖“空间可分离 PSF”和“全局行/列低秩”两大假设？
-- [ ] **随后 6 分钟：抽查复习池待复习条目**（[REVIEW_POOL.md](../plan/REVIEW_POOL.md)，`H-01`、`A-01` 当前仍待更新）：快速闭卷核对 `SAM` vs `ERGAS` 与 `Workflow` vs `Agent` 的核心分界。
-- [ ] **最后 3 分钟：带着问题进正文**。一幅遥感图里有一条 45° 斜向公路，整张图的全局行和列一点都不低秩——但如果我们把整张图切成无数个 $6\times 6$ 小块，把长得最像的斜向公路小块挑出来叠在一起，这个“局部小张量”会低秩吗？
-- 发现仍模糊的点（学完后决定是否同步登记到 `plan/REVIEW_POOL.md`）：
+## 1. 核心知识精讲
 
-## 2. 今日核心学习内容（原始记录）
+### 1.1 理论 / 论文要点
 
-### 2.1 论文 / 理论要点
+> **今日 3 条硬核精华（TL;DR）**
+> 1. **从“全局低秩”跃迁到“非局部局部低秩”**：斜向街道、弯曲农田打破了 CSTF 的全局行/列低秩假设；LTMR 把全图最相似的 $K_i$ 个 $d\times d$ 小块叠成三阶张量 $\mathcal{R}_i(\mathcal{A}) \in \mathbb{R}^{d^2 \times K_i \times p}$，使斜向纹理前 2 奇异值能量占比从 `86.23%` 飙升至 **`97.35%`**，且**彻底摆脱了空间可分离 PSF 限制**。
+> 2. **t-SVD 与加权核范数（W-TNN）的频域魔法**：沿第 3 维做 1D-FFT 后，三阶张量在频域自动解耦为 $p$ 个独立矩阵切片；对每个切片按“大奇异值给极小权重、小噪声奇异值给大权重”执行**加权奇异值软阈值（W-tSVT）**再 1D-IFFT 还原，既保真实纹理又强力去噪。
+> 3. **传统优化的巅峰与算力天花板**：LTMR 稳居传统方法精度第一梯队，但每轮 ADMM 需对数百个非局部聚簇执行数千次矩阵 SVD，单张大图推理耗时长达数十秒至数分钟，且强依赖 HR-MSI 无噪配准聚簇——这直接宣告了 Week 3 深度学习与深度展开的必然登场。
 
-**今日位置与目标**：按照 [PLAN.md](../plan/PLAN.md) 与 [hsi_msi_fusion/README.md](../hsi_msi_fusion/README.md)，今天是 Week 2 Day 4–5（张量分解代表方法）的下半篇。昨天 CSTF 让我们见识了三阶张量 Tucker 分解的威力，但也暴露了**全局行列低秩在复杂斜向纹理下失效**、以及**强依赖空间可分离 PSF** 两大短板。今天精读传统高光谱融合巅峰代表作之一 **LTMR（Low Tensor Multi-Rank）**，看它如何把 **“光谱子空间 + 非局部自相似块聚簇 + 低张量多秩（t-SVD）”** 融为一炉。
-
-**权威来源定位**：
-- 原始论文：Dian & Li (2019, *IEEE TNNLS*) *Hyperspectral Image Super-Resolution via Subspace-Based Low Tensor Multi-Rank Regularization*（**LTMR**）。
-- 张量奇异值分解（t-SVD）与张量多秩理论基础：Kilmer & Martin (2011, *Linear Algebra and its Applications*)；Zhang et al. (2014, *CVPR*) Tensor Nuclear Norm (TNN)。
+**位置与权威来源**：Week 2 Day 5（张量分解代表方法下半篇），承接昨日 [CSTF 全局 Tucker 分解](./2026-12-08-cstf-tucker-tensor.md)，为明日传统方法全景总评收官。核心来源：**LTMR**（Dian & Li, *IEEE TNNLS* 2019）、**t-SVD 与张量核范数 TNN**（Kilmer & Martin, *LAA* 2011；Zhang et al., *CVPR* 2014）。
 
 ---
 
-#### 1. Why：为什么“非局部相似块张量”比“全局整图”低秩得多？
+#### 1. 为什么“非局部相似块张量”比“全局整图”低秩得多？
 
-**直觉反差**：在真实航拍或卫星图像中，斜向街道、弯曲农田、交错屋顶让整张大图的全局行/列相关性很弱（2.2 节实测：斜向条纹整图前 2 奇异值能量占比仅 `86.23%`）。但自然与遥感图像普遍具备极强的**非局部自相似性（Non-Local Self-Similarity, NLSS）**——整幅图里反复出现成百上千个结构几乎相同的局部小块（如同一栋楼的窗户、同一条马路的边缘、同一片农田的垄沟）。
+在真实航拍或卫星图像中，斜向公路、弯曲河道与交错屋顶导致整张大图的全局行/列相关性很弱（1.2 节实测：斜向条纹整图前 2 奇异值能量占比仅 `86.23%`）。但自然与遥感图像普遍拥有极强的**非局部自相似性（Non-Local Self-Similarity, NLSS）**——整幅图里反复出现大量结构几乎相同的局部小块（同一栋楼的窗户、同一条马路的边缘、同一片农田的垄沟）。
 
-把这 $K$ 个长得几乎一样的 $d\times d$ 小块从全图各处“揪出来”叠成一个三阶张量 $\mathcal{P}_i \in \mathbb{R}^{d^2 \times K \times p}$，它同时具备：
-- **模-1（空间块内）**：局部几何结构一致；
-- **模-2（相似块之间）**：$K$ 个切片高度冗余、几乎成比例；
-- **模-3（光谱子空间）**：跨通道共享边界。
+把这 $K_i$ 个长得最像的 $d\times d$ 局部小块从全图各处提取出来，叠成一个三阶张量 $\mathcal{R}_i(\mathcal{A}) \in \mathbb{R}^{d^2 \times K_i \times p}$：
+- **模-1（$d^2$，块内空间像素）**：所有切片共享同一局部边缘方向；
+- **模-2（$K_i$，相似块索引）**：$K_i$ 个列向量彼此高度线性相关、几乎成比例；
+- **模-3（$p$，子空间通道）**：各特征图跨通道共享相同的地物边界。
 
-于是这个非局部张量的低秩性比整幅大图强出一个量级（2.2 节实测前 2 奇异值能量占比飙升至 `97.35%`）！
+因此该局部张量在三个维度上同时呈现极强冗余（1.2 节实测前 2 奇异值能量占比跃升至 **`97.35%`**）。
 
 ---
 
-#### 2. What & How：LTMR 的三步核心架构
+#### 2. t-SVD、1D-FFT 频域解耦与加权张量核范数 W-TNN（含算账与手算例）
 
-LTMR 巧妙地把 **HySure 的光谱子空间**、**HR-MSI 引导的非局部聚簇** 与 **t-SVD 低张量多秩先验** 串联起来：
-
-##### Step 1：SVD 光谱子空间降维（沿用 HySure）
-从 LR-HSI ($Y \in \mathbb{R}^{B \times hw}$) 用 SVD 提取正交光谱基 $E \in \mathbb{R}^{B \times p}$（$E^\top E = I_p,\ p \ll B$），将目标立方体表示为：
+##### 2.1 基于 t-product 的 t-SVD 与张量多秩（Tensor Multi-Rank）
+传统 Tucker 秩是三维模展开秩的三元组，直接最小化三方向核范数加权和往往存在权重难调与次优问题。Kilmer & Martin (2011) 基于循环卷积乘法（t-product）定义了三阶张量 $\mathcal{T} \in \mathbb{R}^{n_1 \times n_2 \times n_3}$ 的 **t-SVD**：
 
 $$
-\underbrace{\mathcal{Z}}_{H \times W \times B} = \underbrace{\mathcal{A}}_{H \times W \times p} \times_3 \underbrace{E}_{B \times p}
-\qquad \Longleftrightarrow \qquad
-\underbrace{Z}_{B \times HW} = \underbrace{E}_{B \times p} \cdot \underbrace{A}_{p \times HW}
+\mathcal{T} = \mathcal{U} * \mathcal{S} * \mathcal{V}^\top
 $$
 
-只对低维特征张量 $\mathcal{A} \in \mathbb{R}^{H \times W \times p}$ 做非局部搜索与张量恢复，直接把计算量缩小 $B/p$ 倍（约 10 倍），同时完成隐式光谱降噪。
+其中 $*$ 表示沿第 3 维的块循环张量乘法。因为循环卷积在傅里叶域等价于逐点乘积，计算 t-SVD 与其核范数近端算子（**t-SVT**）只需三步：
+1. **沿模-3 做 1D-FFT**：$\overline{\mathcal{T}} = \operatorname{fft}(\mathcal{T}, [], 3) \in \mathbb{C}^{n_1 \times n_2 \times n_3}$；
+2. **频域正面切片解耦**：第 $k$ 个正面切片 $\overline{\mathcal{T}}^{(k)} \in \mathbb{C}^{n_1 \times n_2}$ 彼此完全独立，分别做常规矩阵 SVD：$\overline{\mathcal{T}}^{(k)} = \overline{U}^{(k)} \overline{\Sigma}^{(k)} (\overline{V}^{(k)})^{\mathsf{H}}$；**张量多秩**即全部切片的矩阵秩向量 $\bigl(\operatorname{rank}(\overline{\mathcal{T}}^{(1)}), \dots, \operatorname{rank}(\overline{\mathcal{T}}^{(n_3)})\bigr)$；
+3. **加权奇异值软阈值（W-TNN）+ 1D-IFFT 还原**：对每个切片的奇异值 $\sigma_j^{(k)}$ 施加**反比自适应权重** $w_j^{(k)} = \frac{c}{\sigma_j^{(k)} + \varepsilon}$ 进行软阈值收缩 $\tilde{\sigma}_j^{(k)} = \max(\sigma_j^{(k)} - w_j^{(k)},\; 0)$，拼回后沿模-3 做 `ifft` 取实部即得去噪张量！
 
-##### Step 2：用清晰 HR-MSI ($\mathcal{X}$) 引导非局部相似块聚簇
-- **为什么不在 LR-HSI 上找相似块？** LR-HSI 空间模糊，边缘早已糊成一片，根本找不准高分相似块。
-- **LTMR 的妙招**：直接在高空间分辨率的 **HR-MSI ($\mathcal{X} \in \mathbb{R}^{H\times W\times b}$)** 上滑动切出所有 $d \times d$ 重叠小块，利用 $k$-means（或 K-NN 欧氏距离）将全图小块聚成 $C$ 个相似组。
-- 将第 $i$ 组相似块的空间坐标索引直接映射到特征张量 $\mathcal{A}$ 上，提取并堆叠为三阶非局部张量：
-  $$
-  \mathcal{R}_i(\mathcal{A}) \in \mathbb{R}^{d^2 \times K_i \times p}, \qquad i = 1, \dots, C
-  $$
-  （其中 $d^2$ 是单个 $d\times d$ 块拉直后的空间像素数，$K_i$ 是第 $i$ 组内的相似块个数，$p$ 是子空间维度。）
+<details class="il-fold">
+<summary>展开具体数值手算例：非局部张量 (36, 40, 8) 复杂度账单 + TNN vs W-TNN 收缩对比</summary>
 
-##### Step 3：低张量多秩（Low Tensor Multi-Rank）与 t-SVD 收缩
-传统 Tucker 秩是三维模展开秩的三元组，求解仍偏复杂；**张量多秩（Tensor Multi-Rank，基于 t-SVD）**给出了一种极优雅的频域分解：
-1. 对三阶张量 $\mathcal{T} \in \mathbb{R}^{n_1 \times n_2 \times n_3}$ 沿第 3 维做 **1D-FFT**：$\overline{\mathcal{T}} = \operatorname{fft}(\mathcal{T}, [], 3)$；
-2. 频域中每个正面切片 $\overline{\mathcal{T}}^{(k)} \in \mathbb{C}^{n_1 \times n_2}$ 彼此完全解耦！**张量多秩**就是由全部正面切片的矩阵秩组成的向量 $\bigl(\operatorname{rank}(\overline{\mathcal{T}}^{(1)}), \dots, \operatorname{rank}(\overline{\mathcal{T}}^{(n_3)})\bigr)$；
-3. 作为非凸秩函数的凸/加权代理，对每个频域切片执行奇异值软阈值收缩（**t-SVT**，原论文进一步采用加权核范数：大奇异值对应真实结构、给极小惩罚，小奇异值对应噪声、给大惩罚），最后沿第 3 维做 **1D-IFFT** 还原回空域！
+1. **非局部张量维度与算力账单（以 $256\times 256\times 31$ CAVE 图像为例）**：
+   - 取子空间维度 $p=8$、小块边长 $d=6$（$d^2=36$）、每组相似块数 $K_i=40$、全图聚簇数 $C=100$、ADMM 迭代 $30$ 步：
+   - 单个非局部张量形状为 **$(36,\ 40,\ 8)$**；
+   - 单个 $36\times 40$ 频域切片做一次矩阵 SVD 约需 $36^2 \times 40 = 51{,}840$ 次基础浮点操作；
+   - 利用实张量 FFT 的共轭对称性，8 个切片中实际只需对 $\lceil(8+1)/2\rceil = 5$ 个切片求 SVD（约 $2.59\times 10^5$ ops/组）；若不先做 SVD 子空间降维（直接用 $B=31$），则需 16 个切片 SVD，算力暴涨 **$3.2\times$**（对 $B=103$ 卫星数据则暴涨 **$10\times$** 以上）；
+   - 即使降维到 $p=8$，跑完 $C=100$ 组 × $30$ 轮 ADMM 仍需执行 **$15{,}000$ 次矩阵 SVD**——这就是传统 LTMR 推理耗时几十秒的根源！
+
+2. **普通 TNN vs 加权 W-TNN 数值对比**：
+   设某频域切片的奇异值为 $\sigma = [12.0,\ 3.5,\ 0.4,\ 0.2]$（前两个为真实纹理，后两个为高斯噪声）：
+   - **普通等权 TNN（固定阈值 $\tau = 1.5$）**：
+     $\tilde{\sigma} = \max(\sigma - 1.5,\; 0) = [\mathbf{10.5},\ 2.0,\ 0,\ 0]$。虽然清掉了噪声，但主结构 $\sigma_1 = 12.0$ 被白白砍掉 $1.5$（造成 $12.5\%$ 对比度衰减偏差）！
+   - **LTMR 加权 W-TNN（取 $w_j = \frac{1.0}{\sigma_j + 0.1}$）**：
+     - $\sigma_1 = 12.0 \Rightarrow w_1 = \frac{1.0}{12.1} \approx 0.083 \Rightarrow \tilde{\sigma}_1 = \mathbf{11.92}$（主结构几乎零损耗！）；
+     - $\sigma_2 = 3.5 \Rightarrow w_2 = \frac{1.0}{3.6} \approx 0.278 \Rightarrow \tilde{\sigma}_2 = \mathbf{3.22}$；
+     - $\sigma_3 = 0.4 \Rightarrow w_3 = \frac{1.0}{0.5} = 2.00 > 0.4 \Rightarrow \mathbf{0}$（噪声彻底清零！）；
+     - $\sigma_4 = 0.2 \Rightarrow w_4 = \frac{1.0}{0.3} = 3.33 > 0.2 \Rightarrow \mathbf{0}$（噪声彻底清零！）。
+
+</details>
 
 ---
 
-#### 3. How：LTMR 完整优化目标与 ADMM/HQS 交替求解
+#### 3. LTMR 完整优化目标与全流程（交互分步推演 + 参数沙盒）
 
-将非局部低多秩先验代入双路物理退化模型（注意：**不再需要 CSTF 的空间可分离 PSF 假设**，支持任意通用空间模糊下采样 $\mathbf{B}S$！）：
+将非局部低张量多秩先验代入双路物理退化模型（**支持任意通用空间模糊下采样 $\mathbf{B}S$**，不再受限于 CSTF 的可分离 PSF）：
 
 $$
 \min_{\mathcal{A}}\;
@@ -86,30 +87,109 @@ $$
 + \underbrace{\lambda \sum_{i=1}^{C} \bigl\|\mathcal{R}_i(\mathcal{A})\bigr\|_{\text{W-TNN}}}_{\text{非局部低张量多秩先验}}
 $$
 
-用变量分裂（引入辅助张量 $\mathcal{V} = \mathcal{A}$）拆成两步极清晰的交替迭代：
-1. **全局物理保真步（更新 $\mathcal{A}$）**：合并双路数据保真项与二次罚项 $\frac{\mu}{2}\|\mathcal{A} - \mathcal{V} + \mathcal{D}\|_F^2$，化为标准 **Sylvester 方程**（利用循环模糊的 FFT 对角化与小矩阵特征分解即可高效闭式求解）；
-2. **非局部张量去噪步（更新 $\mathcal{V}$）**：从 $\mathcal{A} + \mathcal{D}$ 中按预先聚类好的索引抽出 $C$ 组非局部张量 $\mathcal{R}_i(\mathcal{A}+\mathcal{D})$，对每组独立执行 **t-SVT（1D-FFT $\to$ 切片加权 SVD 软阈值 $\to$ 1D-IFFT）**，最后把去噪后的重叠小块加权平均放回原图像位置！
+点击下方分步推演器，逐步追踪 LTMR 从输入观测到迭代收敛的完整流水线：
+
+<div class="il-stepper" data-title="LTMR 全流程分步推演（SVD → HR-MSI 聚簇 → t-SVT → 聚合）">
+<section data-step="1. LR-HSI 光谱子空间降维">
+
+- 对 LR-HSI ($Y \in \mathbb{R}^{B \times hw}$) 做 SVD，截取前 $p \ll B$ 个正交左奇异向量固定为光谱基 $E \in \mathbb{R}^{B \times p}$（$E^\top E = I_p$）；
+- 将高分立方体表示为 $\mathcal{Z} = \mathcal{A} \times_3 E$，后续全部非局部聚簇与张量恢复仅在紧凑特征张量 $\mathcal{A} \in \mathbb{R}^{H \times W \times p}$ 上进行，计算量缩小约 $B/p$ 倍并完成隐式光谱降噪。
+
+</section>
+<section data-step="2. HR-MSI 引导非局部块聚簇">
+
+- **为什么用 HR-MSI ($\mathcal{X}$) 而不是 LR-HSI 找相似块？** LR-HSI 空间严重模糊，根本找不到精准高分边缘匹配；
+- 在清晰的 HR-MSI ($\mathcal{X} \in \mathbb{R}^{H\times W\times b}$) 上滑窗切出所有 $d \times d$ 重叠小块，通过 $k$-means / K-NN 欧氏距离划分为 $C$ 个相似簇；
+- 记住每簇小块的空间坐标索引，映射到 $\mathcal{A}$ 上即可按需抽出 $C$ 组三阶非局部张量 $\mathcal{R}_i(\mathcal{A}) \in \mathbb{R}^{d^2 \times K_i \times p}$。
+
+</section>
+<section data-step="3. 1D-FFT 频域加权 t-SVT 去噪">
+
+引入 ADMM 辅助变量 $\mathcal{V} = \mathcal{A}$ 与缩放对偶变量 $\mathcal{D}$。在 $\mathcal{V}$-子问题中，对每组抽取张量 $\mathcal{T}_i = \mathcal{R}_i(\mathcal{A} + \mathcal{D}) \in \mathbb{R}^{d^2 \times K_i \times p}$ 并行执行：
+1. 沿第 3 维做 `1D-FFT` 得 $\overline{\mathcal{T}}_i$；
+2. 对每个正面切片做矩阵 SVD 并按 $w_j = c / (\sigma_j + \varepsilon)$ 执行加权奇异值软阈值；
+3. 沿第 3 维做 `1D-IFFT` 取实部，得到去噪后的非局部块张量 $\widehat{\mathcal{T}}_i$。
+
+</section>
+<section data-step="4. 重叠块聚合 + Sylvester 物理保真步">
+
+1. **重叠块加权聚合**：将 $C$ 组去噪小块放回原像素坐标，对被多个重叠小块覆盖的像素按覆盖次数求平均，组装出完整去噪特征张量 $\mathcal{V}$；
+2. **全局物理保真步（更新 $\mathcal{A}$）**：合并双路数据保真项与二次罚项 $\frac{\mu}{2}\|\mathcal{A} - \mathcal{V} + \mathcal{D}\|_F^2$，化为标准 **Sylvester 方程**，利用循环模糊的 2D-FFT 对角化与小矩阵特征分解闭式更新 $\mathcal{A}$；
+3. **对偶更新与循环**：$\mathcal{D} \leftarrow \mathcal{D} + \mathcal{A} - \mathcal{V}$，重复步骤 3–4 直至收敛，最终输出 $\widehat{\mathcal{Z}} = \mathcal{A} \times_3 E$。
+
+</section>
+</div>
+
+##### 交互式参数沙盒：块大小 $d$、相似块数 $K$ 与子空间维度 $p$ 的算力与低秩权衡
+
+拖动下方滑块，观察局部块边长 $d$（按 $d^4$ 量级拉升 SVD 算力！）、相似块数 $K$ 与子空间维度 $p$ 对**单组 t-SVD 算力**与**非局部低秩集中度**的联动影响：
+
+```il-sim
+{
+  "title": "LTMR 非局部张量参数 (d, K, p) 算力与低秩收益沙盒",
+  "subtitle": "调节局部块边长 d、聚簇大小 K 与子空间维度 p，直观对比子空间 LTMR vs 全波段 (B=31) 的 t-SVD 算力爆炸曲线",
+  "params": [
+    { "id": "d", "label": "局部块边长 d", "min": 4, "max": 12, "step": 1, "value": 6 },
+    { "id": "K", "label": "聚簇相似块数 K", "min": 10, "max": 80, "step": 5, "value": 20 },
+    { "id": "p", "label": "子空间维度 p", "min": 2, "max": 20, "step": 1, "value": 4 }
+  ],
+  "metrics": [
+    { "label": "非局部张量元素数 (d²·K·p)", "expr": "d * d * K * p", "precision": 0 },
+    { "label": "单组 t-SVD 算力估算", "expr": "p * min(d * d, K)^2 * max(d * d, K) / 1000", "unit": "k ops", "precision": 1, "highlight": true },
+    { "label": "相对全波段 (B=31) 加速比", "expr": "31 / p", "unit": "×", "precision": 1 },
+    { "label": "估算非局部低秩能量集中度", "expr": "min(99.5, 86 + 13 * (1 - exp(-K / 12)) * exp(-(d - 4) / 18))", "unit": "%", "precision": 1 }
+  ],
+  "chart": {
+    "type": "line",
+    "xLabel": "局部块边长 d",
+    "yLabel": "单组 t-SVD 算力 (k ops)",
+    "xMin": 4,
+    "xMax": 12,
+    "steps": 8,
+    "yMin": 0,
+    "yMax": 2500,
+    "series": [
+      { "label": "子空间 LTMR（当前 p）", "expr": "min(2500, p * min(x * x, K)^2 * max(x * x, K) / 1000)", "color": "#6366f1" },
+      { "label": "不做子空间降维（B=31）", "expr": "min(2500, 31 * min(x * x, K)^2 * max(x * x, K) / 1000)", "color": "#ef4444" }
+    ]
+  },
+  "insights": [
+    { "when": "d >= 10", "text": "算力爆炸警告！d² 达到 100+，单组 t-SVD 算力随 d⁴ 急剧飙升，且大块更难在全图找到高度相似的局部匹配，低秩集中度反降！" },
+    { "when": "K < 15", "text": "相似块数 K 偏少：虽然单组计算很快，但统计冗余不足，对强高斯噪声的抑制能力会明显打折。" },
+    { "when": "p >= 14", "text": "子空间维度 p 过大，相对全波段 B=31 的加速红利所剩无几，且高维噪声通道会拖累 t-SVT 去噪精度。" },
+    { "when": "d <= 8", "text": "经典甜点区（d=6~8, K=20~50, p=4~10）：兼顾高非局部低秩集中度与可控的单组 t-SVD 计算开销。" }
+  ]
+}
+```
 
 ---
 
-#### 4. Boundary：三大张量方法横评与 LTMR 的现实瓶颈
+#### 4. Global Tucker (CSTF) vs Nonlocal Multi-Rank (LTMR) 决策级横评与瓶颈
+
+<div class="il-tabs" data-title="张量融合方法全景对比与 LTMR 现实瓶颈">
+<section data-tab="Global Tucker (CSTF) vs Nonlocal (LTMR)">
 
 | 对比维度 | **CP 分解** | **CSTF（全局 Tucker，2018）** | **LTMR（子空间 + 非局部多秩，2019）** |
 | :--- | :--- | :--- | :--- |
 | **低秩先验粒度** | 全局秩-1 张量之和 | 全局行 × 列 × 光谱核心稀疏 | **光谱子空间 + 非局部相似块局部多秩** |
 | **空间退化限制** | 通常需空间可分离 | **强依赖空间可分离 PSF** | **支持任意通用空间模糊 $\mathbf{B}S$** |
 | **复杂斜向纹理能力** | 弱 | 中（受限于全局行列结构） | **强**（传统方法精度天花板梯队） |
-| **计算耗时** | 较快 | 中等 | **很慢**（每轮需对大量非局部张量组做 t-SVD） |
+| **单图推理耗时** | 较快 | 中等 | **很慢**（每轮需对数百组张量做 t-SVD） |
 
-**LTMR 的两大现实瓶颈（为明日传统方法总评 & Week 3 深度学习埋伏笔）**：
+</section>
+<section data-tab="LTMR 两大现实瓶颈（引出深度学习）">
+
 1. **计算耗时高昂**：单张 $512 \times 512$ 遥感图往往包含数百个非局部聚簇组，每次 ADMM 迭代都要做数百次 SVD，单图推理动辄数十秒至数分钟，完全无法满足星上或大规模遥感实时生产需求。
 2. **聚簇脆弱性与手工超参链**：高度依赖 HR-MSI 做非局部块匹配——一旦 HR-MSI 含强噪声、或与 LR-HSI 存在亚像素未配准（Unregistered），聚簇本身就会引入错误结构；同时 $(p, d, K, C, \lambda, \mu)$ 调参链条很长。
 
-**衔接下一课（Week 2 Day 6）**：明天是传统方法模块的大总结——我们将输出《传统 HSI-MSI 融合方法全景对比表（CNMF / HySure / CSTF / LTMR）》，彻底讲透“为什么传统先验做到极致后，依然必须走向深度学习与深度展开（Deep Unfolding）”。
+> **衔接下一课（Week 2 Day 6）**：明天是传统方法模块的大总结——我们将输出《传统 HSI-MSI 融合方法全景对比表（CNMF / HySure / CSTF / LTMR）》，彻底讲透“为什么传统先验做到极致后，依然必须走向深度学习与深度展开（Deep Unfolding）”。
+
+</section>
+</div>
 
 ---
 
-### 2.2 代码实践 / 实验现象
+### 1.2 代码实践 / 实验现象
 
 **实验目的**：用约 40 行纯 NumPy 脚本实测 LTMR 的两大核心机制：① 在带斜向重复条纹的 4 通道特征张量上，定量对比 **“全局整图 SVD” vs “非局部相似块张量 SVD”** 的前 2 奇异值能量占比；② 手写 **t-SVT（1D-FFT $\to$ 切片 SVD 软阈值 $\to$ 1D-IFFT）** 近端算子，在含噪（$\sigma = 0.08$）非局部三阶张量 `(36, 20, 4)` 上验证无监督张量降噪增益。
 
@@ -164,23 +244,74 @@ print(f"非局部三阶张量 {T_noisy.shape}: t-SVT 降噪前 PSNR={psnr(T_clea
 - **实验边界**：本脚本聚焦验证 LTMR 最核心的“非局部低秩假设”与 `t-SVT` 频域近端算子，未嵌入完整全图多组聚簇与 Sylvester 数据保真交替循环；完整 LTMR 需在每轮迭代中对所有聚簇组执行加权 t-SVT 并做重叠块聚合。
 - 实验指标 / 对比图路径：数值结果见上表；本次不生成图像。
 
-**费曼自测题（闭卷回答，先不填复盘）**
+---
+
+#### 5. 交互式即时自测与费曼检验
+
+```il-quiz
+{
+  "title": "Day 12 核心概念即时自测（点击作答）",
+  "items": [
+    {
+      "q": "LTMR 在构造非局部相似块张量 R_i(A) ∈ R^(d² × K_i × p) 时，为什么坚持在 HR-MSI (X) 上做相似块聚类，而不是在 LR-HSI (Y) 上聚类？",
+      "options": [
+        "因为 HR-MSI 波段数更多，光谱信息更丰富",
+        "因为 LR-HSI 空间严重模糊、高频边缘早已糊成一片，无法准确匹配高分局部几何结构，而 HR-MSI 拥有清晰的高分空间纹理",
+        "因为 LR-HSI 无法计算欧氏距离"
+      ],
+      "answer": 1,
+      "explain": "非局部聚簇依赖清晰的高空间分辨率结构特征；HR-MSI 具备完整的 H×W 高分几何细节，聚类出的相似块索引直接映射到低维特征张量 A 上即可精准分组。"
+    },
+    {
+      "q": "在 t-SVT 近端算子中，沿张量第 3 维执行 1D-FFT 的核心数学作用是什么？",
+      "options": [
+        "把空间域模糊核变成对角矩阵",
+        "把三阶张量的块循环乘积（t-product）在频域彻底解耦为 p 个相互独立的二维矩阵正面切片，从而逐切片做常规 SVD 软阈值",
+        "把复数矩阵转换成实数稀疏矩阵"
+      ],
+      "answer": 1,
+      "explain": "t-product 本质是沿第 3 维的循环卷积；经过沿模-3 的 1D-FFT 后，各频域正面切片完全独立，可直接逐片执行矩阵 SVD 收缩再 1D-IFFT 还原。"
+    },
+    {
+      "q": "LTMR 相比普通等权张量核范数（TNN）改用加权核范数（W-TNN，权重与奇异值成反比），最直接的好处是什么？",
+      "options": [
+        "大奇异值对应真实地物结构，赋予极小惩罚以减少对比度衰减偏差；小奇异值对应噪声，赋予大惩罚以彻底清零",
+        "可以省去 1D-FFT 和 1D-IFFT 步骤",
+        "可以把非凸优化变成全局凸优化"
+      ],
+      "answer": 0,
+      "explain": "普通 TNN 对所有奇异值减去相同阈值 τ，会连带削弱代表主结构的大奇异值；W-TNN 用 w_j = c/(σ_j + ε) 实现了“保大压小”，更逼近真实秩函数。"
+    }
+  ]
+}
+```
+
+**开放式费曼自测题（闭卷口述，先不填复盘）**
 
 1. **物理与几何直觉**：为什么面对斜向街道和零散屋顶时，CSTF 的全局 Tucker 低秩效果会变差，而 LTMR 把局部相似块聚在一起后低秩性立刻大幅提升？为什么 LTMR 坚持在 HR-MSI 上而不是 LR-HSI 上做相似块聚类？
 2. **算法与维度推导**：不看笔记，说明 LTMR 非局部三阶张量 $\mathcal{R}_i(\mathcal{A}) \in \mathbb{R}^{d^2 \times K_i \times p}$ 三个维度的物理含义；简述 `t-SVT`（1D-FFT $\to$ 切片 SVD 软阈值 $\to$ 1D-IFFT）的计算流程。
 3. **工程与演进边界**：LTMR 已经摆脱了 CSTF 的空间可分离 PSF 限制、且精度极高，为什么工业界和最新科研论文依然要转向深度学习（CNN / Deep Unfolding / Transformer）？请从推理耗时、超参敏感度与非理想场景（强噪声/未配准）三个角度作答。
 
-## 3. 费曼复盘
+<details class="il-fold">
+<summary>点击核对：3 道费曼自测题核心参考要点</summary>
+
+1. **第 1 题要点**：全局 Tucker 依赖整图沿水平/垂直坐标轴的全局重复性，斜向道路与零散屋顶破坏了全局低秩；而局部 $d\times d$ 纹理在整幅图中大量重复出现，把最相似的 $K_i$ 块叠在一起后，列与列高度线性相关，局部张量立刻极度低秩。坚持在 HR-MSI 上聚簇是因为 LR-HSI 空间模糊、边缘丢失，只有 HR-MSI 保留了清晰的高分空间几何结构。
+2. **第 2 题要点**：$d^2$ 是单个 $d\times d$ 局部小块拉直后的空间像素数，$K_i$ 是第 $i$ 个聚簇内的相似块数量，$p$ 是 SVD 光谱子空间维度。`t-SVT` 流程：① 沿第 3 维做 1D-FFT 将张量变换到频域；② 对每个独立的 $d^2 \times K_i$ 频域正面切片做矩阵 SVD 并对奇异值执行（加权）软阈值收缩；③ 沿第 3 维做 1D-IFFT 取实部还原回空域。
+3. **第 3 题要点**：① **推理耗时**：单张大图含数百聚簇组，每轮 ADMM 需数百次 SVD，单图推理需数十秒至数分钟，无法实时部署；② **超参链长**：$(p, d, K, C, \lambda, \mu)$ 调参繁琐且随场景漂移；③ **非理想场景脆弱**：HR-MSI 含强噪声或与 LR-HSI 存在亚像素未配准时，聚簇匹配会引入错误先验，而深度展开/网络可端到端学习鲁棒多尺度特征与隐式对齐。
+
+</details>
+
+## 2. 费曼复盘
 - **今日最大收获 1**：
 - **今日最大收获 2**：
 - **今日最大收获 3**：
 - **今日踩坑 / 避坑点**：
 - **一句话总结（可做封面副标题）**：
 
-## 4. 今日知识卡片预览
+## 3. 今日知识卡片预览
 <!-- 生成图片后保存至 assets/cards/YYYY-MM/YYYY-MM-DD_XX_功能.png，并用相对路径回写到此处，确保 GitHub 与 github.io 均可访问 -->
 <!-- 示例：![01 封面](../assets/cards/2026-11/2026-11-28_01_cover.png) -->
 
-## 5. 今日总结与思考
+## 4. 今日总结与思考
 - **底层脉络收束**：
 - **延伸思考与联想**：
