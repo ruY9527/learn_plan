@@ -66,7 +66,7 @@
     - $Z = CX + AM$ 线性-残差低秩分解、PGD 展开物理梯度步与神经近端步、PyTorch 算子映射与伴随算子内积强断言 $\langle\mathcal{A}(u),v\rangle=\langle u,\mathcal{A}^\top(v)\rangle$
   - [x] **Day 17（`2026-12-14`）｜深度展开进阶：HQS 闭式数据步与 `MoG-DCN` 架构拆解**
     - HQS 光谱 $B\times B$ 闭式求逆（零空间零污染）与 2D-FFT 空间闭式对照、MoG-DCN 模型引导投影 + 多尺度 U-Net + SE 通道注意力、跨阶段隐藏记忆流 $H^{(k)}$ 消融
-  - [ ] **Day 18｜实战压轴：多场景完整训练与评测流水线（SSR-Net vs Deep Unfolding）**
+  - [x] **Day 18（`2026-12-15`）｜实战压轴：多场景完整训练与评测流水线（SSR-Net vs Deep Unfolding）**
     - 在 `hsi_msi_fusion/code/` 搭建多场景训练集 + 独立测试集（PyTorch `Dataset / DataLoader`、学习率调度、混合精度 AMP、Checkpoint 保存）
     - 产出第一组完整跨场景指标表（`PSNR / SSIM / SAM / ERGAS`）与 `hsi_vis.py` 伪彩色 + 残差热力图 + 光谱曲线对比图
     - *自媒体选题*：《手把手复现并对比第一个 HSI-MSI 融合模型：SSR-Net vs 深度展开实测》
