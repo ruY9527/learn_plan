@@ -71,7 +71,7 @@
     - 产出第一组完整跨场景指标表（`PSNR / SSIM / SAM / ERGAS`）与 `hsi_vis.py` 伪彩色 + 残差热力图 + 光谱曲线对比图
     - *自媒体选题*：《手把手复现并对比第一个 HSI-MSI 融合模型：SSR-Net vs 深度展开实测》
 - **周五 ~ 周六（AI Agent：底层协议与原生工具循环）**
-  - [ ] **Day 19｜LLM 无状态 API 机制、System Prompt 分层与 Structured Output**
+  - [x] **Day 19（`2026-12-16`）｜LLM 无状态 API 机制、System Prompt 分层与 Structured Output**
     - 吃透 Messages 上下文数组、Temperature/Top-P/Stop/Logprobs 参数边界、JSON Schema / Pydantic 严格结构化输出与解析失败自动修复机制
     - 实战：用 Pydantic 定义标准论文元数据抽取 Schema，对比自由文本 vs Structured Output 解析稳定性
   - [ ] **Day 20｜纯 Python 手写最小 Tool-Calling 循环（拒绝黑盒框架）**
