@@ -74,7 +74,7 @@
   - [x] **Day 19（`2026-12-16`）｜LLM 无状态 API 机制、System Prompt 分层与 Structured Output**
     - 吃透 Messages 上下文数组、Temperature/Top-P/Stop/Logprobs 参数边界、JSON Schema / Pydantic 严格结构化输出与解析失败自动修复机制
     - 实战：用 Pydantic 定义标准论文元数据抽取 Schema，对比自由文本 vs Structured Output 解析稳定性
-  - [ ] **Day 20｜纯 Python 手写最小 Tool-Calling 循环（拒绝黑盒框架）**
+  - [x] **Day 20（`2026-12-17`）｜纯 Python 手写最小 Tool-Calling 循环（拒绝黑盒框架）**
     - 掌握 Function Schema 描述规范、Tool Call ID 匹配、多工具并行调用、最大轮次限制（`max_turns`）与异常结果回填模型自愈
     - 实战：≤60 行纯 Python 手写 Tool-Calling 循环，挂载「读取本地 `daily/` 笔记 + 计算 PSNR/SAM 指标」两个真实工具
     - *自媒体选题*：《不用任何框架，60 行 Python 彻底搞懂 AI Agent 的 Tool Calling 底层循环》
