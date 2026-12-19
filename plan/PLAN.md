@@ -78,13 +78,13 @@
     - 掌握 Function Schema 描述规范、Tool Call ID 匹配、多工具并行调用、最大轮次限制（`max_turns`）与异常结果回填模型自愈
     - 实战：≤60 行纯 Python 手写 Tool-Calling 循环，挂载「读取本地 `daily/` 笔记 + 计算 PSNR/SAM 指标」两个真实工具
     - *自媒体选题*：《不用任何框架，60 行 Python 彻底搞懂 AI Agent 的 Tool Calling 底层循环》
-- **周日（Day 21）**：Week 3 双线复盘 + 更新难点池 + 成长周报
+- [x] **周日（Day 21，`2026-12-18`）**：Week 3 双线复盘 + 更新难点池 + 成长周报
 
 ---
 
 #### Week 4：Transformer 空间-光谱交互与频域双域融合 + Agent 核心认知范式
 - **周一 ~ 周四（HSI-MSI：长程依赖建模与频域增强）**
-  - [ ] **Day 22｜高光谱 Transformer 核心机制：空间自注意力 vs 光谱自注意力复杂度算账**
+  - [x] **Day 22（`2026-12-19`）｜高光谱 Transformer 核心机制：空间自注意力 vs 光谱自注意力复杂度算账**
     - 拆解 `Fusformer` 与 `MST++`（光谱多头自注意力 S-MSA）：对比空间注意力 $O((HW)^2 C)$ 显存爆炸 vs 光谱注意力 $O(B^2 HW)$ 线性空间复杂度
     - 推导 Q/K/V 维度投影、位置编码（相对位置偏置 / 深度卷积隐式位置编码）与 Patch Embedding 边界伪影
   - [ ] **Day 23｜跨模态交叉注意力融合：`HSR-Net` 与 `Interactformer`**
