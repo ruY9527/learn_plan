@@ -87,7 +87,7 @@
   - [x] **Day 22（`2026-12-19`）｜高光谱 Transformer 核心机制：空间自注意力 vs 光谱自注意力复杂度算账**
     - 拆解 `Fusformer` 与 `MST++`（光谱多头自注意力 S-MSA）：对比空间注意力 $O((HW)^2 C)$ 显存爆炸 vs 光谱注意力 $O(B^2 HW)$ 线性空间复杂度
     - 推导 Q/K/V 维度投影、位置编码（相对位置偏置 / 深度卷积隐式位置编码）与 Patch Embedding 边界伪影
-  - [ ] **Day 23｜跨模态交叉注意力融合：`HSR-Net` 与 `Interactformer`**
+  - [x] **Day 23（`2026-12-20`）｜跨模态交叉注意力融合：`HSR-Net` 与 `Interactformer`**
     - 拆解 HR-MSI 作为 Query 引导 LR-HSI Key/Value 提取高频空间-光谱对应关系的交叉注意力（Cross-Attention）机制
     - 对比 Window Attention（Swin 风格局部窗口 + 移位交互）与 CNN-Transformer 混合分支在局部边缘与全局长程纹理上的互补性
   - [ ] **Day 24｜频域与小波双域视角（FFT / DWT Dual-Domain Fusion）**
