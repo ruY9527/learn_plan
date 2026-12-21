@@ -90,7 +90,7 @@
   - [x] **Day 23（`2026-12-20`）｜跨模态交叉注意力融合：`HSR-Net` 与 `Interactformer`**
     - 拆解 HR-MSI 作为 Query 引导 LR-HSI Key/Value 提取高频空间-光谱对应关系的交叉注意力（Cross-Attention）机制
     - 对比 Window Attention（Swin 风格局部窗口 + 移位交互）与 CNN-Transformer 混合分支在局部边缘与全局长程纹理上的互补性
-  - [ ] **Day 24｜频域与小波双域视角（FFT / DWT Dual-Domain Fusion）**
+  - [x] **Day 24（`2026-12-21`）｜频域与小波双域视角（FFT / DWT Dual-Domain Fusion）**
     - 从 Day 2 2D-FFT 延展到深度频域网络：振幅谱（空间纹理强度）与相位谱（结构位置）分离交互；2D 离散小波变换（LL/LH/HL/HH）高低频解耦注入
     - 结合深度展开：将 Transformer / 频域块嵌入 HQS 近端去噪器（如 `U2Net` / `DFormer` 思路）
   - [ ] **Day 25｜架构横评与显存/FLOPs 实测：CNN vs Deep Unfolding vs Transformer**
