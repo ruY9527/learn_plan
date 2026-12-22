@@ -93,7 +93,7 @@
   - [x] **Day 24（`2026-12-21`）｜频域与小波双域视角（FFT / DWT Dual-Domain Fusion）**
     - 从 Day 2 2D-FFT 延展到深度频域网络：振幅谱（空间纹理强度）与相位谱（结构位置）分离交互；2D 离散小波变换（LL/LH/HL/HH）高低频解耦注入
     - 结合深度展开：将 Transformer / 频域块嵌入 HQS 近端去噪器（如 `U2Net` / `DFormer` 思路）
-  - [ ] **Day 25｜架构横评与显存/FLOPs 实测：CNN vs Deep Unfolding vs Transformer**
+  - [x] **Day 25（`2026-12-22`）｜架构横评与显存/FLOPs 实测：CNN vs Deep Unfolding vs Transformer**
     - 用 PyTorch 实测不同分辨率（$64^2 \to 256^2$）与波段数（$31 \to 128$）下三类骨架的峰值显存、推理延迟与跨退化核泛化力
     - *自媒体选题*：《Transformer 进军高光谱融合：空间注意力 vs 光谱注意力显存相差 100 倍？》
 - **周五 ~ 周六（AI Agent：三大认知范式与代码动作）**
