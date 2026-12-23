@@ -24,6 +24,19 @@ hasCards: true
 
 **位置与权威来源**：Week 1 Day 5（基准数据集与统一数据底座），承接 [Day 4 预处理与无参考协议](./2026-12-01-wald-qnr-preprocessing.md)，为明日 [Day 6 科研可视化工具箱](./2026-12-03-hsi-visualization-toolkit.md) 确立统一立方体契约。权威来源：Yasuma et al. (*IEEE TIP* 2010, **CAVE**)、Chakrabarti & Zickler (*CVPR* 2011, **Harvard**)、Yokoya & Iwasaki (2016, **Chikusei**)、IEEE GRSS DFC (**Houston 2013/2018**)、Yokoya et al. (*IEEE GRSM* 2017) 与 Dian et al. (*Information Fusion* 2021)。
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [CAVE Multispectral Database 官方页](https://www.cs.columbia.edu/CAVE/databases/multispectral/) | Columbia Univ. | 室内 32 场景（31 波段）官方下载与拍摄光照说明 |
+| 必读 | [Chikusei 数据集与工具箱官方页](https://naotoyokoya.com/Download.html) | Naoto Yokoya | 航拍大尺度场景（128 波段）官方 ENVI/MATLAB 下载与规范 |
+| 选读 | [Pavia 遥感高光谱场景官方页](https://www.ehu.eus/ccwintco/index.php/Hyperspectral_Remote_Sensing_Scenes) | UPV/EHU | PaviaU / PaviaC 传感器参数、坏波段说明与官方数据 |
+| 选读 | [IEEE GRSS DASE 评测平台（Houston）](http://dase.grss-ieee.org/) | IEEE GRSS | Houston 2013/2018 竞赛官方数据下载与评测入口 |
+| 选读 | [Data-CSHSI 统一目录基准仓库](https://github.com/YuxiangZhang-BIT/Data-CSHSI) | BIT / GitHub | 可直接参考的跨场景高光谱数据集整理与加载结构 |
+
+</details>
+
 ---
 
 #### 1. 为什么 HSI-MSI 论文必须跨“室内 + 机载遥感”双梯度评测？

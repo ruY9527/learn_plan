@@ -28,6 +28,19 @@ status: draft
 | :--- | :--- | :--- | :--- |
 | [Day 15 CNN 双流](./2026-12-12-restfnet-ssrnet-cnn.md)；[Day 17 HQS 展开](./2026-12-14-deep-unfolding-hqs-mogdcn.md)；[Day 22–24 Transformer 与双域](./2026-12-21-fft-dwt-dual-domain-fusion.md) | 三大融合骨架（CNN / Deep Unfolding / Transformer）在多分辨率与多波段下的 GPU 显存、推理延迟、参数量与跨核泛化力实测横评 | Day 26–27 AI Agent 三大认知范式与 Reflection；Week 5 顶会开源仓库复现与受控消融实验 | Dian et al. (*Inf. Fusion* 2021) *Recent Advances and New Guidelines on HSI-MSI Fusion*；Cai et al. (*CVPRW* 2022) *MST++*；Dong et al. (*IEEE TNNLS* 2021) *MoG-DCN*；PyTorch CUDA Memory Profiler 文档 |
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [Hyperspectral-Image-Super-Resolution-Benchmark](https://github.com/junjun-jiang/Hyperspectral-Image-Super-Resolution-Benchmark) | Junjun Jiang / GitHub | 横向对照 CNN、深度展开与 Transformer 的公开基准汇总 |
+| 必读 | [SSR-NET 官方仓库（CNN 基线）](https://github.com/hw2hwei/SSRNET) | Zhang et al. / GitHub | 核对轻量纯 CNN 架构的参数量与推理效率 |
+| 选读 | [MHF-Net 官方仓库（展开基线）](https://github.com/XieQi2015/MHF-net) | Xie et al. / GitHub | 核对模型驱动展开网络的跨核泛化与可解释性 |
+| 选读 | [MST++ 官方仓库（Transformer 基线）](https://github.com/caiyuanhao1998/MST-plus-plus) | Cai et al. / GitHub | 核对光谱 Transformer 的 FLOPs、显存与精度权衡 |
+| 选读 | [Restormer 官方仓库](https://github.com/swz30/Restormer) | Zamir et al. / GitHub | 对比通用通道注意力在高分辨率大图上的显存表现 |
+
+</details>
+
 ---
 
 #### 1. 问题动机与通俗直觉（Why & Intuition）

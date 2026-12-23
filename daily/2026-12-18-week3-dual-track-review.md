@@ -28,6 +28,19 @@ status: draft
 | :--- | :--- | :--- | :--- |
 | [Day 14 阶段一总复盘](./2026-12-11-phase1-review-summary.md)；Week 3 全 6 篇笔记（Day 15–20） | Week 3 双线知识串联图谱、核心公式/协议速查、10 条双线避坑铁律、难点池梳理与进度盘点 | Day 22 高光谱 Transformer（空间 vs 光谱自注意力）；Day 26–27 ReAct / CodeAct 与 Reflection 实战 | [PLAN.md](../plan/PLAN.md)；[REVIEW_POOL.md](../plan/REVIEW_POOL.md)；[hsi_msi_fusion/README.md](../hsi_msi_fusion/README.md)；[ai_agent/README.md](../ai_agent/README.md) |
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) | Anthropic Research | 复盘 AI Agent 底层底座时的权威工程判据清单 |
+| 必读 | [MHF-Net 官方源码](https://github.com/XieQi2015/MHF-net) | Xie et al. / GitHub | 复盘 Week 3 深度展开主线的经典实现 |
+| 选读 | [MoG-DCN 官方 PyTorch 实现](https://github.com/chengerr/Model-Guided-Deep-Hyperspectral-Image-Super-resolution) | Dong et al. / GitHub | 回顾 PGD → HQS → 可学习退化算子的演进 |
+| 选读 | [OpenAI Function Calling 官方指南](https://platform.openai.com/docs/guides/function-calling) | OpenAI Docs | 速查手写工具调用循环的协议字段 |
+| 选读 | [LLM Powered Autonomous Agents](https://lilianweng.github.io/posts/2023-06-23-agent/) | Lilian Weng / Blog | 衔接 Week 4 ReAct / Plan-and-Execute / CodeAct 进阶 |
+
+</details>
+
 ---
 
 #### 1. Week 3 双线全景知识串联图谱与痛点回顾

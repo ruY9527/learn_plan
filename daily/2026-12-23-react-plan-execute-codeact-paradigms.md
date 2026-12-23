@@ -28,6 +28,19 @@ status: draft
 | :--- | :--- | :--- | :--- |
 | [Day 20 纯 Python 最小 Tool-Calling 循环](./2026-12-17-minimal-tool-calling-loop.md)；[Agent 基础 03：推理、规划与反思](../topics/agent_foundations/03-reasoning-planning-and-reflection.md) | `ReAct` 轨迹与长程漂移、`Plan-and-Execute` 静态/动态重规划树、`CodeAct` 图灵完备动作空间与 AST/容器沙箱安全 | Day 27 Reflection（反思重试）与 Evaluator-Optimizer 闭环实战；Week 5 上下文工程与科研 RAG | Yao et al. (*ICLR* 2023) *ReAct: Synergizing Reasoning and Acting in Language Models*；Wang et al. (*ICML* 2024) *Executable Code Actions Elicit Better LLM Agents (CodeAct)*；Anthropic *Building Effective Agents* (2024) |
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) | Anthropic Research | 权威界定 Workflow 与 Agent 的选型边界及极简设计原则 |
+| 必读 | [CodeAct 论文（arXiv:2402.01030 · ICML 2024）](https://arxiv.org/abs/2402.01030) | Wang et al. / ICML 2024 | 深入代码动作空间如何统一循环、分支与工具组合 |
+| 选读 | [ReAct 论文（arXiv:2210.03629 · ICLR 2023）](https://arxiv.org/abs/2210.03629) | Yao et al. / ICLR 2023 | 重温 Thought-Action-Observation 交替推理范式原文 |
+| 选读 | [LangGraph Plan-and-Execute 官方教程](https://langchain-ai.github.io/langgraph/tutorials/plan-and-execute/plan-and-execute/) | LangChain Docs | 看生产级状态图中 Planner/Executor/Replanner 如何解耦 |
+| 选读 | [LLM Powered Autonomous Agents](https://lilianweng.github.io/posts/2023-06-23-agent/) | Lilian Weng / Blog | 从规划、记忆与工具视角串联三大认知范式 |
+
+</details>
+
 ---
 
 #### 1. 问题动机与通俗直觉（Why & Intuition）

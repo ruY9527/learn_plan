@@ -23,6 +23,19 @@ status: draft
 
 **位置与权威来源**：Week 2 Day 4（张量分解代表方法上半篇），从二维矩阵分解（[HySure](./2026-12-06-hysure-subspace-vtv.md) / [ADMM](./2026-12-07-admm-hqs-optimization.md)）跨入三阶张量建模。核心来源：**CSTF**（Li et al., *IEEE TGRS* 2018）、**张量代数权威综述**（Kolda & Bader, *SIAM Review* 2009）。
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [CSTF 官方源码仓库](https://github.com/renweidian/CSTF) | Dian et al. / GitHub | IEEE TIP 耦合稀疏张量分解原作者 MATLAB 实现 |
+| 必读 | [LTMR 官方源码仓库](https://github.com/renweidian/LTMR) | Dian & Li / GitHub | 对比全局 Tucker 分解与后续非局部低多秩张量正则 |
+| 选读 | [Hyperspectral-Imaging 张量方法列表](https://github.com/xianchaoxiu/Hyperspectral-Imaging) | GitHub 社区 | 梳理高光谱张量分解、低秩恢复与融合代表作 |
+| 选读 | [Hyperspectral-Image-Super-Resolution-Benchmark](https://github.com/junjun-jiang/Hyperspectral-Image-Super-Resolution-Benchmark) | Junjun Jiang / GitHub | 查询 CSTF 在 CAVE/Harvard 上的公开对比基线 |
+| 选读 | [Boyd et al. ADMM 专著（PDF）](https://stanford.edu/~boyd/papers/pdf/admm_distr_stats.pdf) | Stanford | 补齐字典更新与稀疏核张量交替求解的优化视角 |
+
+</details>
+
 ---
 
 #### 1. 三阶张量三把钥匙：模展开、模乘与 Tucker / CP 分解（含 $2\times 2\times 3$ 手算例）

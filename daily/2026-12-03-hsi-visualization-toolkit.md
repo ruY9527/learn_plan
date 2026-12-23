@@ -24,6 +24,19 @@ hasCards: true
 
 **位置与权威来源**：Week 1 Day 6（基础底座收官实操），承接 [Day 5 统一数据契约](./2026-12-02-hsi-benchmark-datasets.md)，并将可复用绘图工具沉淀至 [hsi_vis.py](../hsi_msi_fusion/code/hsi_vis.py)。权威规范：Yokoya et al. (*IEEE GRSM* 2017)、Dian et al. (*Information Fusion* 2021) 论文排版范式，以及 Matplotlib 官方感知均匀色图指南（*Choosing Colormaps in Matplotlib*）。
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [Spectral Python (SPy) 官方指南](https://www.spectralpython.net/user_guide.html) | SPy Docs | 高光谱立方体读取、伪彩色波段映射与 2% 线性拉伸标准做法 |
+| 必读 | [Spectral Python GitHub 源码仓库](https://github.com/spectralpython/spectral) | GitHub | 查看 imshow / view_cube 等交互可视化的底层实现 |
+| 选读 | [scikit-image SSIM 视觉对比示例](https://scikit-image.org/docs/stable/auto_examples/transform/plot_ssim.html) | scikit-image Docs | 参考结构相似性与误差热力图的科研配色与排版 |
+| 选读 | [MST++ 可视化与评测脚本](https://github.com/caiyuanhao1998/MST-plus-plus) | Cai et al. / GitHub | 学习顶会代码如何批量输出 RGB 伪彩色与局部放大对比图 |
+| 选读 | [Hyperspectral-Imaging 资源索引](https://github.com/xianchaoxiu/Hyperspectral-Imaging) | GitHub 社区 | 查阅多篇高光谱顶会论文的对比图与光谱曲线呈现范式 |
+
+</details>
+
 ---
 
 #### 1. 顶会论文“四合一”可视化范式深度拆解

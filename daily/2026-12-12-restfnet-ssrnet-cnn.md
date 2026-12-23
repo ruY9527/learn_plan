@@ -23,6 +23,19 @@ status: draft
 
 **位置与权威来源**：Week 3 Day 1（阶段二 `4+2+1` 双线节奏启航，纯数据驱动 CNN 基石）。核心来源：**ResTFNet**（Liu, Liu & Wang, *Information Fusion* 2020）；**SSR-Net**（Zhang, Xu, Zhang & Shen, *IEEE TGRS* 2021）。
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [SSR-NET 官方 PyTorch 源码](https://github.com/hw2hwei/SSRNET) | Zhang et al. / GitHub | IEEE TGRS 2020 空间-光谱重建网络官方代码与损失实现 |
+| 必读 | [TFNet / ResTFNet PyTorch 源码](https://github.com/liouxy/tfnet_pytorch) | Liu et al. / GitHub | 双流残差融合网络架构与 L1 损失训练脚本 |
+| 选读 | [CNN-FUS 即插即用基线](https://github.com/renweidian/CNN-FUS) | Dian et al. / GitHub | 对比纯数据驱动 CNN 与模型驱动 PnP CNN 的泛化差异 |
+| 选读 | [HSI-MSI-Image-Fusion 综合仓库](https://github.com/CVC-Lab/HSI-MSI-Image-Fusion) | CVC-Lab / GitHub | 查阅多种早期 CNN 融合基线的实现与对比 |
+| 选读 | [Hyperspectral-Image-Super-Resolution-Benchmark](https://github.com/junjun-jiang/Hyperspectral-Image-Super-Resolution-Benchmark) | Junjun Jiang / GitHub | 追踪 CNN 之后从双流融合走向深度展开的演进路线 |
+
+</details>
+
 ---
 
 #### 1. ResTFNet：双流残差融合与“为什么 L1 比 L2 边缘更锐利”

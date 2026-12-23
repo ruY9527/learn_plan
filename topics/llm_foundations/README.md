@@ -108,3 +108,20 @@ flowchart LR
 ```
 
 学完后，把任何“更快、更省、无损”的说法展开成条件与测试：针对什么模型、什么精度、什么输入分布、什么设备与预算，质量如何验证。能自己复算并复现这条链，才真正掌握了底层。
+
+---
+
+## 延伸参考博客与官方文档（精选）
+
+<details class="il-fold">
+<summary>点击展开：5 篇权威参考资源（按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与本专题的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [Hugging Face LLM Course](https://huggingface.co/learn/llm-course/chapter1/1) | Hugging Face | 从分词、预训练到微调推理的系统化实践课程 |
+| 必读 | [LoRA 论文（arXiv:2106.09685）](https://arxiv.org/abs/2106.09685) | Hu et al. / 2021 | 低秩微调（PEFT）开山之作，对应第 04 章推导 |
+| 选读 | [QLoRA 论文（arXiv:2305.14314）](https://arxiv.org/abs/2305.14314) | Dettmers et al. / 2023 | NF4 量化与双重量化高效微调详解 |
+| 选读 | [FlashAttention-2 论文（arXiv:2307.08691）](https://arxiv.org/abs/2307.08691) | Dao / 2023 | IO 感知分块注意力与显存带宽优化 |
+| 选读 | [PagedAttention / vLLM 论文（arXiv:2309.06180）](https://arxiv.org/abs/2309.06180) | Kwon et al. / 2023 | KV Cache 分页管理与高吞吐推理服务架构 |
+
+</details>

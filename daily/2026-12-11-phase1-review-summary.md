@@ -23,6 +23,19 @@ status: draft
 
 **位置与目标**：Week 2 Day 7（Day 14，阶段一收官总复盘），依据 [PLAN.md](../plan/PLAN.md) 系统收束前两周核心公式、工程避坑铁律与 [REVIEW_POOL.md](../plan/REVIEW_POOL.md) 难点池，并衔接阶段二启动。
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [Hyperspectral-Image-Super-Resolution-Benchmark](https://github.com/junjun-jiang/Hyperspectral-Image-Super-Resolution-Benchmark) | Junjun Jiang / GitHub | 阶段一总复习对照表：退化、指标与传统四大流派 |
+| 必读 | [Boyd et al. ADMM 专著（PDF）](https://stanford.edu/~boyd/papers/pdf/admm_distr_stats.pdf) | Stanford | 回顾阶段一最重要的变量分裂与优化工具箱 |
+| 选读 | [HySure 官方源码](https://github.com/alfaiate/HySure) | Simões et al. / GitHub | 复习子空间与 VTV 正则的闭环实现 |
+| 选读 | [LTMR 官方源码](https://github.com/renweidian/LTMR) | Dian & Li / GitHub | 复习非局部张量低秩先验与交替更新 |
+| 选读 | [Open Remote Sensing 评测与数据门户](https://openremotesensing.net/) | OpenRemoteSensing | 串联 Wald 协议与无参考指标的权威参考 |
+
+</details>
+
 ---
 
 #### 1. 阶段一（前两周）全景知识串联图谱

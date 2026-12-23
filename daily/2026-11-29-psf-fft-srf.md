@@ -22,6 +22,19 @@ hasCards: true
 
 **位置与权威来源**：Week 1 Day 2（物理算子工程落地），承接 [Day 1 退化模型](./2026-11-28-hsi-msi-degradation.md)（沿用 $Z\in\mathbb{R}^{B\times HW}$，正文用粗体 $\mathbf{B}$ 区分模糊矩阵与波段数 $B$，代码中分别记作 `Bmat` 与 `L`）。权威来源：[HySure 原论文 (Simões et al., arXiv:1411.4005)](https://arxiv.org/html/1411.4005v1)、[NumPy pad/fft2 文档](https://numpy.org/doc/stable/reference/generated/numpy.fft.fft2.html)、[PyTorch Conv2d/interpolate 文档](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)、[Copernicus Sentinel-2C SRF 官方说明](https://sentinels.copernicus.eu/-/copernicus-sentinel-2c-spectral-response-functions)。
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [SciPy fft2 官方文档](https://docs.scipy.org/doc/scipy/reference/generated/scipy.fft.fft2.html) | SciPy Docs | 查清二维快速傅里叶变换的归一化规范与频域卷积实现细节 |
+| 必读 | [Image Deconvolution with Half-quadratic Splitting (课程笔记)](https://stanford.edu/~boyd/papers/pdf/admm_distr_stats.pdf) | Stanford Boyd | 理解循环卷积假设如何把空域求解化为频域逐点除法 |
+| 选读 | [HySure 官方源码（含 PSF/SRF 频域建模）](https://github.com/alfaiate/HySure) | Simões et al. / GitHub | 参考顶刊作者如何对齐 PSF 中心shift 与 FFT 边界延拓 |
+| 选读 | [HIF Benchmarking 退化算子实现](https://github.com/magamig/hif-benchmarking) | KU Leuven / GitHub | 对比不同传感器 SRF 矩阵与下采样核的工程写法 |
+| 选读 | [Spectral Python (SPy) 官方文档](https://www.spectralpython.net/) | SPy Docs | 查看高光谱波段波长元数据读取与通道对齐方式 |
+
+</details>
+
 ---
 
 #### 1. PSF：一个光点如何扩散，以及图像边界之外放什么

@@ -233,3 +233,20 @@
 | Mermaid 图 | 统计 `mermaid` 代码块并核验标签引号 | 01~04、07~09 共 **14 张**，标签均合规 |
 | 仓库检查 | `node scripts/check_repo.mjs` | `PASS: 54 PNG, 54 card references, tracks.json valid` |
 | 站点构建 | `npm --prefix site run build` | **83 页构建成功**，含本专题 10 个页面，无警告级报错 |
+
+---
+
+## 延伸参考博客与官方文档（精选）
+
+<details class="il-fold">
+<summary>点击展开：5 篇权威参考资源（按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与本专题的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [OpenCV Python 图像处理教程](https://docs.opencv.org/master/d6/d00/tutorial_py_root.html) | OpenCV Docs | 直方图、空间滤波、形态学与频域变换的动手验证对照 |
+| 必读 | [scikit-image 官方文档](https://scikit-image.org/docs/stable/) | scikit-image Docs | 图像增强、边缘检测、SSIM 与彩色空间转换参考 |
+| 选读 | [SciPy fft2 官方文档](https://docs.scipy.org/doc/scipy/reference/generated/scipy.fft.fft2.html) | SciPy Docs | 核对第 4 章二维 DFT、频谱搬移与频域滤波公式 |
+| 选读 | [scikit-image SSIM 对比示例](https://scikit-image.org/docs/stable/auto_examples/transform/plot_ssim.html) | scikit-image Docs | 直观对比亮度/对比度/结构三项对图像质量的贡献 |
+| 选读 | [Spectral Python (SPy) 官方指南](https://www.spectralpython.net/user_guide.html) | SPy Docs | 从 RGB 彩色图像自然过渡到多/高光谱立方体处理 |
+
+</details>

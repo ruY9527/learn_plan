@@ -109,3 +109,20 @@ Coding 路线从可逆本地修复开始，以测试和差异为验收，部署�
 Python 实验以 3.10+ 为目标，Pydantic 章节使用 v2，检索实验另需 NumPy。在线模型由环境变量提供地址、模型和密钥；不要把密钥写进教材或 Trace。本地回放验证的是宿主机制，在线行为还需实际模型、限流与服务错误测试。不同服务的消息、推理预算、缓存和 JSON Schema 支持不能混成一套通用保证。
 
 文中 MCP 握手按规划要求固定在 2025-11-25 版演示，并另说明 2026-07-28 的生命周期变化。学习协议应先固定版本，再读消息；只记某次教程的字段很容易把两代协议拼在一起。
+
+---
+
+## 延伸参考博客与官方文档（精选）
+
+<details class="il-fold">
+<summary>点击展开：5 篇权威参考资源（按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与本专题的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) | Anthropic Research | 权威区分 Workflow 与 Agent 选型边界及极简设计原则 |
+| 必读 | [LLM Powered Autonomous Agents](https://lilianweng.github.io/posts/2023-06-23-agent/) | Lilian Weng / Blog | 从规划、记忆与工具三大维度总览现代 Agent 架构 |
+| 选读 | [ReAct 论文（arXiv:2210.03629）](https://arxiv.org/abs/2210.03629) | Yao et al. / ICLR 2023 | 推理与行动交替循环的奠基工作 |
+| 选读 | [CodeAct 论文（arXiv:2402.01030）](https://arxiv.org/abs/2402.01030) | Wang et al. / ICML 2024 | 用可执行代码统一动作空间与多步组合 |
+| 选读 | [Model Context Protocol (MCP) 官方规范](https://modelcontextprotocol.io/specification) | MCP Spec | 标准化工具、资源与上下文接入协议 |
+
+</details>

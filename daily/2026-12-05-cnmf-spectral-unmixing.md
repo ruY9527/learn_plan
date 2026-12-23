@@ -24,6 +24,19 @@ hasCards: true
 
 **位置与权威来源**：Week 2 Day 1（传统模型驱动方法开篇），承接 [Week 1 复盘](./2026-12-04-week1-review-card-pipeline.md) 留下的“欠定逆问题如何设计先验 $\Phi(Z)$”悬念。核心来源：Yokoya, Yairi & Iwasaki (*IEEE TGRS* 2012, **CNMF**)、Lee & Seung (*NeurIPS* 2001, **NMF 乘法更新**)、Yokoya et al. (*IEEE GRSM* 2017)。
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [CNMF 官方说明与代码入口](https://naotoyokoya.com/Chikusei.html) | Naoto Yokoya | Yokoya et al. (IEEE TGRS 2012) 官方 MATLAB/Python 实现入口 |
+| 必读 | [CO-CNMF 凸优化耦合 NMF 仓库](https://github.com/IHCLab/CO-CNMF) | IHCLab / GitHub | 对比经典乘法更新与凸优化约束下的端元/丰度求解 |
+| 选读 | [Hyperspectral-Image-Super-Resolution-Benchmark](https://github.com/junjun-jiang/Hyperspectral-Image-Super-Resolution-Benchmark) | Junjun Jiang / GitHub | 查阅 CNMF 在多数据集上的基准表现与后续改进脉络 |
+| 选读 | [HIF Benchmarking（含经典解混基线）](https://github.com/magamig/hif-benchmarking) | KU Leuven / GitHub | 在统一退化协议下横向比较 CNMF 与其他传统方法 |
+| 选读 | [Hyperspectral-Imaging 解混与融合列表](https://github.com/xianchaoxiu/Hyperspectral-Imaging) | GitHub 社区 | 补充线性混合模型（LMM）与盲解混前沿参考 |
+
+</details>
+
 ---
 
 #### 1. 物理直觉：调色盘原理与线性光谱混合模型（LMM）

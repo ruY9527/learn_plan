@@ -23,6 +23,19 @@ status: draft
 
 **位置与权威来源**：Week 2 Day 5（张量分解代表方法下半篇），承接昨日 [CSTF 全局 Tucker 分解](./2026-12-08-cstf-tucker-tensor.md)，为明日传统方法全景总评收官。核心来源：**LTMR**（Dian & Li, *IEEE TNNLS* 2019）、**t-SVD 与张量核范数 TNN**（Kilmer & Martin, *LAA* 2011；Zhang et al., *CVPR* 2014）。
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [LTMR 官方源码仓库](https://github.com/renweidian/LTMR) | Dian & Li / GitHub | IEEE TIP 2019 子空间低多秩非局部张量恢复官方代码 |
+| 必读 | [CSTF 官方源码仓库](https://github.com/renweidian/CSTF) | Dian et al. / GitHub | 对照前一天全局稀疏张量与 LTMR 块聚簇的差异 |
+| 选读 | [CNN-FUS：用 CNN 去噪器替代传统张量先验](https://github.com/renweidian/CNN-FUS) | Dian et al. / GitHub | 同一作者团队从 LTMR 走向即插即用（PnP）深度学习的桥梁 |
+| 选读 | [HySure 子空间正则代码](https://github.com/alfaiate/HySure) | Simões et al. / GitHub | 对比 SVD 光谱子空间提取在两种方法中的复用方式 |
+| 选读 | [Hyperspectral-Image-Super-Resolution-Benchmark](https://github.com/junjun-jiang/Hyperspectral-Image-Super-Resolution-Benchmark) | Junjun Jiang / GitHub | 横向查看非局部张量方法在精度与耗时上的定位 |
+
+</details>
+
 ---
 
 #### 1. 为什么“非局部相似块张量”比“全局整图”低秩得多？

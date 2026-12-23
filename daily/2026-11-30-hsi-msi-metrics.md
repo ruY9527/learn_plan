@@ -24,6 +24,19 @@ hasCards: true
 
 **位置与权威来源**：Week 1 Day 3（有参考评价体系奠基），承接 [Day 2 空间与光谱算子](./2026-11-29-psf-fft-srf.md)，为明日 [Day 4 Wald 协议与 QNR](./2026-12-01-wald-qnr-preprocessing.md) 铺路。统一符号：参考真值 $\mathcal{Z}\in\mathbb{R}^{H\times W\times B}$（矩阵展开 $Z\in\mathbb{R}^{B\times N}, N=HW$），重建结果 $\widehat{\mathcal{Z}}$；第 $k$ 波段图 $Z_k\in\mathbb{R}^{H\times W}$，第 $p$ 像素光谱列向量 $z_p\in\mathbb{R}^{B\times 1}$，下采样倍率 $r = H/h = W/w$。权威来源：Yokoya et al. (*IEEE GRSM*, 2017)；Dian et al. (*Information Fusion*, 2021)；Kruse et al. (1993, `SAM`)；Wald (2000, `ERGAS`)；Wang et al. (2002/2004, `UIQI/SSIM`)；Garzelli & Nencini (2009, `Q2n`)。
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [HyperEvalSR 评测库（PyPI）](https://pypi.org/project/HyperEvalSR/) | PyPI 开源包 | 开箱即用的高光谱超分/融合评测指标（PSNR/SSIM/SAM/ERGAS/RMSE） |
+| 必读 | [scikit-image structural_similarity 官方文档](https://scikit-image.org/docs/stable/api/skimage.metrics.html#skimage.metrics.structural_similarity) | scikit-image Docs | 核对 data_range、win_size 与高斯加权默认口径差异 |
+| 选读 | [Hyperspectral Pansharpening Toolbox（含 Q2n）](https://github.com/matciotola/hyperspectral_pansharpening_toolbox) | GRIP-UNINA / GitHub | 对照 MATLAB 与 Python 实现中的 Q2n / SAM / ERGAS 计算细节 |
+| 选读 | [PanCollection & DLPan 评测基准](https://github.com/liangjiandeng/PanCollection) | Deng et al. / GitHub | 参考主流融合论文中统一表格指标与多传感器口径 |
+| 选读 | [HIF Benchmarking 指标计算模块](https://github.com/magamig/hif-benchmarking) | KU Leuven / GitHub | 查看跨数据集批量计算 PSNR/SSIM/SAM/ERGAS 的脚本组织 |
+
+</details>
+
 ---
 
 #### 1. 为什么高光谱融合不能只看 PSNR？（三大盲区手算拆解）

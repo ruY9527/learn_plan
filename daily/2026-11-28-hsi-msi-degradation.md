@@ -23,6 +23,19 @@ status: generated
 
 **位置与权威来源**：Week 1 Day 1（物理模型奠基）。核心来源：Yokoya et al. (*IEEE GRSM*, 2017) *Hyperspectral and Multispectral Data Fusion*；Dian et al. (*Information Fusion*, 2021) *Recent Advances and New Guidelines on Hyperspectral and Multispectral Image Fusion*。
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [Hyperspectral-Image-Super-Resolution-Benchmark](https://github.com/junjun-jiang/Hyperspectral-Image-Super-Resolution-Benchmark) | Junjun Jiang / GitHub | 系统梳理 HSI-MSI 融合经典与深度学习基线，含 Yokoya 2017 综述索引 |
+| 必读 | [HIF Benchmarking Framework](https://github.com/magamig/hif-benchmarking) | KU Leuven / GitHub | 展示如何在统一退化算子 B/S/R 下生成 4×/8×/16× 模拟数据并对比算法 |
+| 选读 | [Hyperspectral and Multispectral Data Fusion 资源页](https://naotoyokoya.com/Chikusei.html) | Naoto Yokoya / 个人主页 | 配套 IEEE GRSM 综述作者的公开数据与退化实验工具箱 |
+| 选读 | [Open Remote Sensing 遥感融合知识库](https://openremotesensing.net/) | OpenRemoteSensing | 汇总遥感超分与融合领域的公开协议、评测代码与教程 |
+| 选读 | [Hyperspectral-Imaging 精选论文与代码列表](https://github.com/xianchaoxiu/Hyperspectral-Imaging) | GitHub 社区 | 按去噪、融合、解混、张量分解分类梳理代表作 |
+
+</details>
+
 ---
 
 #### 1. 物理本质：空间-光谱分辨率权衡

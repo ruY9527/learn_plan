@@ -28,6 +28,19 @@ status: draft
 | :--- | :--- | :--- | :--- |
 | [Day 18 多场景实验流水线](./2026-12-15-multi-scene-pipeline-benchmark.md)（产生大量科研实验与论文元数据管理需求）；[Agent 基础 00](../topics/agent_foundations/00-llm-api-and-structured-outputs.md) | 无状态 Messages 协议、解码采样参数边界、六层 System Prompt 架构、Strict JSON Schema 与 Pydantic 自动修复闭环 | Day 20 纯 Python ≤60 行手写 Tool-Calling 底层循环；Week 5 科研 RAG 论文记忆库入库 Schema | OpenAI *Structured Outputs* & *Prompt Caching* 官方指南；Anthropic *Building Effective Agents* (2024)；Willard & Louf (*Outlines*, 2023) *Efficient Guided Generation for LLMs*；Pydantic v2 官方文档 |
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [OpenAI Structured Outputs 官方指南](https://platform.openai.com/docs/guides/structured-outputs) | OpenAI Docs | JSON Schema 严格模式、Pydantic 绑定与约束解码原理 |
+| 必读 | [Claude Platform Structured Outputs 官方文档](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) | Anthropic Docs | 了解 Claude API 的结构化输出与 Strict Tool Use 规范 |
+| 选读 | [Introducing Structured Outputs in the API](https://openai.com/index/introducing-structured-outputs-in-the-api/) | OpenAI Blog | 官方解读 json_object 与 json_schema 严格解码的可靠性差距 |
+| 选读 | [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) | Anthropic Research | 把单次结构化 API 调用放进 Workflow vs Agent 的全局视角 |
+| 选读 | [LLM Powered Autonomous Agents](https://lilianweng.github.io/posts/2023-06-23-agent/) | Lilian Weng / Blog | 经典综述：规划、记忆、工具使用三大组件全景梳理 |
+
+</details>
+
 ---
 
 #### 1. 问题动机与通俗直觉（Why & Intuition）

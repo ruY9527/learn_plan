@@ -23,6 +23,19 @@ status: draft
 
 **位置与权威来源**：Week 3 Day 3（深度展开进阶），承接昨日 MHF-Net，为明日多场景对比实验完成架构选型。核心来源：**MoG-DCN**（Dong et al., *IEEE TNNLS* 2021, *Model-Guided Deep Hyperspectral Image Super-Resolution*）、**USRNet / HQS 闭式展开**（Zhang et al., *CVPR* 2020）。
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [MoG-DCN 官方 PyTorch 实现](https://github.com/chengerr/Model-Guided-Deep-Hyperspectral-Image-Super-resolution) | Dong et al. / GitHub | 深入理解可学习退化算子与模型引导展开层细节 |
+| 必读 | [MoG-DCN 西电官方项目页](https://see.xidian.edu.cn/faculty/wsdong/Projects/MoG-DCN.htm) | Xidian Univ. | 查看原论文摘要、实验对比结果与可视化展示 |
+| 选读 | [MHF-Net 官方源码](https://github.com/XieQi2015/MHF-net) | Xie et al. / GitHub | 与 PGD 展开方案逐层对比梯度步和闭式步 |
+| 选读 | [SpfNet 子空间展开仓库](https://github.com/liuofficial/SpfNet) | GitHub | 参考块感知子空间展开网络在计算效率上的优化 |
+| 选读 | [Stanford Boyd ADMM 专著（PDF）](https://stanford.edu/~boyd/papers/pdf/admm_distr_stats.pdf) | Stanford | 巩固惩罚权重 μ 延续策略与条件数稳定性理论 |
+
+</details>
+
 ---
 
 #### 1. PGD 展开的三大本质瓶颈（多视角拆解 + 数值反例）

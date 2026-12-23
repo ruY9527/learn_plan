@@ -24,6 +24,19 @@ hasCards: true
 
 **位置与权威来源**：Week 2 Day 2（矩阵分解与正则化先验），承接昨日 [CNMF 线性光谱解混](./2026-12-05-cnmf-spectral-unmixing.md)，为明日 ADMM / HQS 求解器打下完整凸建模基础。核心来源：**HySure**（Simões et al., *IEEE TGRS* 2015）、**Color / Vectorial TV**（Blomgren & Chan, *IEEE TIP* 1998；Bresson & Chan, 2008）。
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [HySure 官方 MATLAB 源码](https://github.com/alfaiate/HySure) | Simões et al. / GitHub | IEEE TGRS 2015 原作者代码，含 src/demos/data 完整复现 |
+| 必读 | [Boyd et al. ADMM 经典专著（PDF）](https://stanford.edu/~boyd/papers/pdf/admm_distr_stats.pdf) | Stanford | 理解 HySure 凸优化子问题与向量总变分分裂求解理论 |
+| 选读 | [SpfNet：子空间优化展开网络](https://github.com/liuofficial/SpfNet) | GitHub | 预览“子空间表示”如何从 HySure 演进到深度展开网络 |
+| 选读 | [HIF Benchmarking Framework](https://github.com/magamig/hif-benchmarking) | KU Leuven / GitHub | 对比 HySure 与 CNMF 等经典方法的速度与指标差异 |
+| 选读 | [Hyperspectral-Image-Super-Resolution-Benchmark](https://github.com/junjun-jiang/Hyperspectral-Image-Super-Resolution-Benchmark) | Junjun Jiang / GitHub | 查看基于子空间与 TV 先验的后续改进文献脉络 |
+
+</details>
+
 ---
 
 #### 1. SVD 光谱子空间降维与隐式降噪（完整数学推导）

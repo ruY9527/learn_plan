@@ -28,6 +28,19 @@ status: draft
 | :--- | :--- | :--- | :--- |
 | [Day 5 基准与防泄漏](./2026-12-02-hsi-benchmark-datasets.md)、[Day 6 可视化](./2026-12-03-hsi-visualization-toolkit.md)、[Day 15 SSR-Net](./2026-12-12-restfnet-ssrnet-cnn.md)、[Day 17 HQS/MoG-DCN](./2026-12-14-deep-unfolding-hqs-mogdcn.md) | 搭建端到端多场景 PyTorch 训练/AMP/Checkpoint/评测/可视化流水线，实测纯 CNN vs 深度展开的跨场景与跨核表现 | Week 3 收官后切入 Week 3 周五~周六 AI Agent；下周一进入 Week 4 高光谱 Transformer（长程注意力与显存算账） | PyTorch Automatic Mixed Precision 官方文档；Micikevicius et al., *ICLR* 2018 (*Mixed Precision Training*)；Loshchilov & Hutter, *ICLR* 2017 (*SGDR: Cosine Annealing*) |
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [HIF Benchmarking Framework](https://github.com/magamig/hif-benchmarking) | KU Leuven / GitHub | 多场景训练评测流水线与统一数据切分的参考架构 |
+| 必读 | [SSR-NET 官方仓库](https://github.com/hw2hwei/SSRNET) | Zhang et al. / GitHub | 复核纯 CNN 双分支基线的训练超参设置 |
+| 选读 | [MHF-Net 官方仓库](https://github.com/XieQi2015/MHF-net) | Xie et al. / GitHub | 复核深度展开网络在真实退化与盲设定下的测试脚本 |
+| 选读 | [HyperEvalSR（PyPI）](https://pypi.org/project/HyperEvalSR/) | PyPI 开源包 | 统一多场景批处理验证指标，避免口径漂移 |
+| 选读 | [PanCollection & DLPan Toolbox](https://github.com/liangjiandeng/PanCollection) | Deng et al. / GitHub | 借鉴大规模遥感融合基准的日志与评测表组织方式 |
+
+</details>
+
 ---
 
 #### 1. 问题动机与通俗直觉（Why & Intuition）

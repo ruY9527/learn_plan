@@ -24,6 +24,19 @@ hasCards: true
 
 **位置与目标**：Week 1 Day 7（周复盘 + 出图流水线闭环），系统收束 [Day 1](./2026-11-28-hsi-msi-degradation.md) ~ [Day 6](./2026-12-03-hsi-visualization-toolkit.md) 的全部底座知识，解析复习池到期条目，并跑通本地 3:4 卡片测试渲染闭环，为 Week 2 传统模型驱动方法（CNMF / HySure / 张量分解）做好铺垫。
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [Hyperspectral-Image-Super-Resolution-Benchmark](https://github.com/junjun-jiang/Hyperspectral-Image-Super-Resolution-Benchmark) | Junjun Jiang / GitHub | 复盘本周物理建模、数据与评测口径时对照全景目录 |
+| 必读 | [HIF Benchmarking Framework](https://github.com/magamig/hif-benchmarking) | KU Leuven / GitHub | 把本周的退化、指标与数据加载串联为可复现流水线 |
+| 选读 | [HyperEvalSR（PyPI）](https://pypi.org/project/HyperEvalSR/) | PyPI 开源包 | 用于后续模型对比实验的统一指标复核 |
+| 选读 | [Spectral Python (SPy) 官方文档](https://www.spectralpython.net/) | SPy Docs | 复习波段拉伸与光谱曲线可视化规范 |
+| 选读 | [Open Remote Sensing 知识库](https://openremotesensing.net/) | OpenRemoteSensing | 衔接第二周传统优化与子空间方法前的权威索引 |
+
+</details>
+
 ---
 
 #### 1. Week 1 知识串联图谱（6 天端到端科研闭环）

@@ -28,6 +28,19 @@ status: draft
 | :--- | :--- | :--- | :--- |
 | [Day 2 PSF 与 2D-FFT 对角化](./2026-11-29-psf-fft-srf.md)；[Day 17 HQS 闭式展开](./2026-12-14-deep-unfolding-hqs-mogdcn.md)；[Day 23 跨模态窗口交叉注意力](./2026-12-20-cross-modal-window-attention-hsrnet-interactformer.md) | 2D-FFT 振幅/相位分离调制、2D Haar DWT 四子带无损分解与高频注入、频域/Transformer 嵌入 HQS 近端步 | Day 25 CNN vs Deep Unfolding vs Transformer 显存/FLOPs 实测；Day 30 频域 FFT 损失函数设计 | Chi et al. (*NeurIPS* 2020) *Fast Fourier Convolution (FFC)*；Zhou et al. (*CVPR* 2022 / *TPAMI* 2023) *Spatial-Frequency Information Integration for Pansharpening / Fourmer*；Mallat (*IEEE TPAMI* 1989) *A Theory for Multiresolution Signal Decomposition* |
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [MIMO-SST（含小波高频 WHF 损失）](https://github.com/Freelancefangjian/MIMO-SST) | IEEE TGRS / GitHub | 查看小波域高频损失如何显式约束边缘与纹理恢复 |
+| 必读 | [AWD-Net：自适应小波双分支融合](https://github.com/330162016/AWD-Net) | GitHub | 参考 DWT 分解与空间-光谱双分支协同设计 |
+| 选读 | [AEWFNet：小波域卷积融合网络](https://github.com/LRuiRui517/AEWFNet) | GitHub | 观察自适应增强与小波域卷积的轻量化组合 |
+| 选读 | [SciPy fft2 官方文档](https://docs.scipy.org/doc/scipy/reference/generated/scipy.fft.fft2.html) | SciPy Docs | 复核二维 FFT 实现、正交归一化与实数谱对称性 |
+| 选读 | [Hyperspectral-Image-Super-Resolution-Benchmark](https://github.com/junjun-jiang/Hyperspectral-Image-Super-Resolution-Benchmark) | Junjun Jiang / GitHub | 定位频域/小波双域网络在整体方法谱系中的位置 |
+
+</details>
+
 ---
 
 #### 1. 问题动机与通俗直觉（Why & Intuition）

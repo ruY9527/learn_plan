@@ -23,6 +23,19 @@ status: draft
 
 **位置与权威来源**：Week 2 Day 3（矩阵分解与优化求解收官篇），承接昨日 [HySure 凸建模](./2026-12-06-hysure-subspace-vtv.md)，为 Week 3 深度展开铺平数学道路。核心来源：**ADMM 权威综述**（Boyd et al., *Foundations and Trends in ML* 2011）、**SALSA / HySure**（Afonso et al., *IEEE TIP* 2011；Simões et al., *IEEE TGRS* 2015）、**HQS / IRCNN**（Geman & Yang, 1995；Zhang et al., *CVPR* 2017）。
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [Distributed Optimization and Statistical Learning via ADMM (PDF)](https://stanford.edu/~boyd/papers/pdf/admm_distr_stats.pdf) | Boyd et al. / Stanford | ADMM 收敛性证明、增广拉格朗日与标准算法模板圣经 |
+| 必读 | [Stanford Boyd 个人主页（Proximal Algorithms 入口）](https://stanford.edu/~boyd/) | Stephen Boyd / Stanford | 查阅邻近算子（Proximal Operator）与凸优化课程讲义 |
+| 选读 | [MHF-Net 官方深度展开代码](https://github.com/XieQi2015/MHF-net) | Xie et al. / GitHub | 提前看优化迭代步如何一一映射为可训练网络层 |
+| 选读 | [MoG-DCN 项目仓库](https://github.com/chengerr/Model-Guided-Deep-Hyperspectral-Image-Super-resolution) | Dong et al. / GitHub | 观察 HQS 闭式解与深度先验网络如何结合 |
+| 选读 | [HySure 官方 ADMM 求解源码](https://github.com/alfaiate/HySure) | Simões et al. / GitHub | 阅读真实遥感融合问题中的变量分裂工程实现 |
+
+</details>
+
 ---
 
 #### 1. Why：为什么凸目标函数依然“求不动梯度”？

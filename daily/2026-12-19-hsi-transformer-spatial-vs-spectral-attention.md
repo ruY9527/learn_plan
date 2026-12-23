@@ -28,6 +28,19 @@ status: draft
 | :--- | :--- | :--- | :--- |
 | [Day 15–18 CNN 与深度展开](./2026-12-15-multi-scene-pipeline-benchmark.md)；[神经网络基础 07：注意力与 Transformer](../topics/nn_foundations/07-sequence-rnn-attention-and-transformer.md) | `Fusformer` 空间注意力瓶颈 vs `MST++` 光谱多头自注意力（S-MSA）完整推导、复杂度算账、L2 归一化 + 可学习 $\sigma$ 与 DWConv 隐式位置编码 | Day 23 跨模态交叉注意力（`HSR-Net / Interactformer`）；Day 24 频域与小波双域融合；Day 25 CNN vs Unfolding vs Transformer 显存实测 | Cai et al. (*CVPRW* 2022) *MST++: Multi-stage Spectral-wise Transformer for Efficient Spectral Reconstruction*；Hu et al. (*IEEE TGRS* 2022) *Fusformer: A Transformer-Based Fusion Network for Hyperspectral Image Super-Resolution*；Vaswani et al. (*NeurIPS* 2017) *Attention Is All You Need* |
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [MST++ 官方源码与工具箱](https://github.com/caiyuanhao1998/MST-plus-plus) | Cai et al. / CVPRW 2022 | 光谱自注意力（S-MSA）开山之作，NTIRE 2022 冠军代码 |
+| 必读 | [MST++ 论文（arXiv:2204.07908）](https://arxiv.org/abs/2204.07908) | arXiv 2022 | 详读光谱通道自注意力为何能把复杂度从空间平方级降下来 |
+| 选读 | [Restormer 官方 PyTorch 源码](https://github.com/swz30/Restormer) | Zamir et al. / CVPR 2022 | 学习转置通道注意力（MDTA）与门控前馈网络工程写法 |
+| 选读 | [Restormer 论文（arXiv:2111.09881）](https://arxiv.org/abs/2111.09881) | arXiv 2021 | 对照通用图像恢复与高光谱融合中的通道注意力设计 |
+| 选读 | [MST 高光谱重建总仓库](https://github.com/caiyuanhao1998/MST) | Cai et al. / GitHub | 横向对比 MST、CST 与 DAUHST 等系列 Transformer 变体 |
+
+</details>
+
 ---
 
 #### 1. 问题动机与通俗直觉（Why & Intuition）

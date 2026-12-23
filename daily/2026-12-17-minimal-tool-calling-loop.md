@@ -28,6 +28,19 @@ status: draft
 | :--- | :--- | :--- | :--- |
 | [Day 19 无状态 API 与 Structured Output](./2026-12-16-llm-api-structured-output.md)；[Agent 基础 01](../topics/agent_foundations/01-agent-anatomy-and-minimal-loop.md) & [02](../topics/agent_foundations/02-tool-use-and-function-calling.md) | Function Schema 契约、`tool_call_id` 协议不变量、并行调用 Token/延迟账本、异常回填自愈、≤60 行纯 Python 核心循环 | Day 21 Week 3 双线复盘；Week 4 ReAct / Plan-and-Execute / CodeAct 与 Reflection 范式；Week 6 MCP 标准化工具协议 | OpenAI *Function Calling Guide*；Anthropic *Tool Use Implementation & Building Effective Agents* (2024)；Schick et al. (*NeurIPS* 2023) *Toolformer* |
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [OpenAI Function Calling 官方指南](https://platform.openai.com/docs/guides/function-calling) | OpenAI Docs | 完整 Tool Calling 请求/回传 schema 与多轮并行调用规范 |
+| 必读 | [Claude Tool Use 官方总览](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) | Anthropic Docs | 了解 tool_use / tool_result 消息块与错误处理最佳实践 |
+| 选读 | [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) | Anthropic Research | 为什么官方推荐先手写极简循环再决定是否引入框架 |
+| 选读 | [LLM Powered Autonomous Agents](https://lilianweng.github.io/posts/2023-06-23-agent/) | Lilian Weng / Blog | 深入工具调用、反思与记忆管理的设计模式 |
+| 选读 | [Structured Outputs 官方文档](https://platform.openai.com/docs/guides/structured-outputs) | OpenAI Docs | 对比结构化参数校验与 strict 模式的工程边界 |
+
+</details>
+
 ---
 
 #### 1. 问题动机与通俗直觉（Why & Intuition）

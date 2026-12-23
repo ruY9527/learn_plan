@@ -121,3 +121,20 @@ flowchart TD
 原理专题01对应本专题03和05：同样是模型意图、宿主执行、观察回传，只是现在变成Message对象与图节点。原理专题04对应本专题06：工作记忆与持久状态仍不同。原理专题05对应本专题04和07：有检索器不等于证据充分。原理专题08对应本专题08：工具框架不会替你设计黄金集或动作授权。
 
 默认代码以固定本地响应或确定性数据验证真实框架行为，避免把API密钥和付费模型当作学习前提。在线模型、远程MCP与LangSmith云端写入采用明确开关，参数从环境读取。教材不会把本地fixture的输出冒充真实模型能力或线上性能。所有推荐导入路径以实际安装验证为准，完整版本与验证边界写入最终报告。
+
+---
+
+## 延伸参考博客与官方文档（精选）
+
+<details class="il-fold">
+<summary>点击展开：5 篇权威参考资源（按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与本专题的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [LangChain 官方文档](https://python.langchain.com/docs/) | LangChain Docs | Models、Messages、LCEL Runnable 与工具绑定一手参考 |
+| 必读 | [LangGraph 官方文档](https://langchain-ai.github.io/langgraph/) | LangChain Docs | 状态图、Checkpointing、HITL 与多智能体编排权威手册 |
+| 选读 | [LangGraph Plan-and-Execute 教程](https://langchain-ai.github.io/langgraph/tutorials/plan-and-execute/plan-and-execute/) | LangChain Docs | Planner / Executor / Replanner 解耦实战范例 |
+| 选读 | [LangSmith 官方文档](https://docs.smith.langchain.com/) | LangChain Docs | Tracing 观测、数据集回放与自动化 Evals |
+| 选读 | [Model Context Protocol (MCP) 官方规范](https://modelcontextprotocol.io/specification) | MCP Spec | 理解 LangChain MCP 适配层背后的协议契约 |
+
+</details>

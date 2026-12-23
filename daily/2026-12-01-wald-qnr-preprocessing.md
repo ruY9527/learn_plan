@@ -24,6 +24,19 @@ hasCards: true
 
 **位置与权威来源**：Week 1 Day 4（评价与验证体系收官），承接 [Day 3 五大有参考评价指标](./2026-11-30-hsi-msi-metrics.md)。统一符号：不可见目标 $Z\in\mathbb{R}^{B\times HW}$，实际观测 $Y\in\mathbb{R}^{B\times hw}$、$X\in\mathbb{R}^{b\times HW}$（全色特例 $P\in\mathbb{R}^{1\times HW}$），空间退化算子 $\mathbf{B}_r S_r$。权威来源：Wald et al. (1997, *PE&RS*)；Alparone et al. (2008, *PE&RS*, `QNR`)；Khan et al. (2009, *IEEE TGRS*, `HQNR`)；Yokoya et al. (2017)；Dian et al. (2021)。
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [Open Remote Sensing 评测协议与工具箱](https://openremotesensing.net/) | OpenRemoteSensing | Wald 降尺度协议与全分辨率无参考评价标准的核心出处 |
+| 必读 | [Hyperspectral Pansharpening Toolbox](https://github.com/matciotola/hyperspectral_pansharpening_toolbox) | GRIP-UNINA / GitHub | 参考 QNR、D_λ、D_s 在高光谱场景下的代码实现 |
+| 选读 | [PanCollection 全分辨率与降尺度数据集](https://github.com/liangjiandeng/PanCollection) | Deng et al. / GitHub | 对照真实传感器数据预处理、归一化与 MTF 退化管线 |
+| 选读 | [HyperEvalSR 评测指标库](https://pypi.org/project/HyperEvalSR/) | PyPI 开源包 | 快速验证降尺度协议下的全参考误差汇总 |
+| 选读 | [HIF Benchmarking 预处理流程](https://github.com/magamig/hif-benchmarking) | KU Leuven / GitHub | 对比不同尺度下模拟 LR-HSI 与 HR-MSI 的边界裁剪策略 |
+
+</details>
+
 ---
 
 #### 1. 无真值困境与 Wald's Protocol（分步流转推演）

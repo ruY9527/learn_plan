@@ -23,6 +23,19 @@ status: draft
 
 **位置与权威来源**：Week 3 Day 2（模型驱动深度展开开山作），承接昨日 [ResTFNet 与 SSR-Net](./2026-12-12-restfnet-ssrnet-cnn.md)，开启 Deep Unfolding 主线。核心来源：**MHF-Net**（Xie et al., *CVPR* 2019 / *IEEE TPAMI* 2020）；**LISTA**（Gregor & LeCun, *ICML* 2010）；**Algorithm Unrolling**（Monga, Li & Eldar, *IEEE SPM* 2021）。
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [MHF-Net 官方源码仓库](https://github.com/XieQi2015/MHF-net) | Xie et al. / CVPR 2019 | Consistent 与 Blind MHF-Net 官方代码及模型结构 |
+| 必读 | [MoG-DCN 官方 PyTorch 仓库](https://github.com/chengerr/Model-Guided-Deep-Hyperspectral-Image-Super-resolution) | Dong et al. / GitHub | 对照 MHF-Net 的 PGD 展开与后续闭式/先验升级 |
+| 选读 | [SpfNet：子空间优化深度展开](https://github.com/liuofficial/SpfNet) | GitHub | 另一条把 HySure 类子空间模型展开为深度网络的代表作 |
+| 选读 | [Boyd et al. ADMM/近端梯度理论（PDF）](https://stanford.edu/~boyd/papers/pdf/admm_distr_stats.pdf) | Stanford | 查回近端梯度（PGD）与数据保真步的数学根源 |
+| 选读 | [SSR-NET 对比基线](https://github.com/hw2hwei/SSRNET) | Zhang et al. / GitHub | 横向对照纯黑盒 CNN 与模型驱动展开的参数量及跨核泛化 |
+
+</details>
+
 ---
 
 #### 1. 真正拆透 MHF-Net 的底层模型：$Z = A M$ 低秩与 MSI 线性耦合建模

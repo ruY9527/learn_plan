@@ -123,3 +123,20 @@ CV 路线从一个小分类器开始：先建立数据划分与基线，再比�
 LLM 路线先用字符级因果模型预测下一个字符，检查右移标签与因果掩码；Agent 是在模型之外增加工具、状态和评测闭环，不会因为掌握 Attention 就自动具备可靠性。扩散路线从一维高斯加噪与去噪目标入手，再把时间条件输入 U-Net；先分清训练目标与采样迭代，避免把“预测噪声”误解为直接生成完整图像。
 
 最终学习记录应包含问题、数学对象、可执行代码、实际输出、失败现象与下一次假设。这样的记录能在新架构出现时复用：先判断它改变了哪根支柱，再追踪形状、梯度、成本与证据。
+
+---
+
+## 延伸参考博客与官方文档（精选）
+
+<details class="il-fold">
+<summary>点击展开：5 篇权威参考资源（按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与本专题的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [Stanford CS231n 课程讲义](https://cs231n.github.io/) | Stanford | 反传、卷积、初始化、正则化与优化器的经典直觉讲义 |
+| 必读 | [PyTorch 官方教程](https://pytorch.org/tutorials/) | PyTorch Docs | Autograd、nn.Module、训练循环与性能调试权威入口 |
+| 选读 | [micrograd（Karpathy）](https://github.com/karpathy/micrograd) | Andrej Karpathy | 百行级标量自动微分引擎，手拆计算图与反向传播 |
+| 选读 | [Attention Is All You Need（arXiv:1706.03762）](https://arxiv.org/abs/1706.03762) | Vaswani et al. / 2017 | Transformer 自注意力与多头机制原论文 |
+| 选读 | [U-Net 论文（arXiv:1505.04597）](https://arxiv.org/abs/1505.04597) | Ronneberger et al. / 2015 | 编解码器跳跃连接经典范式，也是融合网络常用骨架 |
+
+</details>

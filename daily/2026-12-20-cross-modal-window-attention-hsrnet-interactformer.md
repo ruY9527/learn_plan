@@ -28,6 +28,19 @@ status: draft
 | :--- | :--- | :--- | :--- |
 | [Day 22 高光谱 Transformer：空间 vs 光谱自注意力](./2026-12-19-hsi-transformer-spatial-vs-spectral-attention.md)；[Day 15 CNN 双流融合](./2026-12-12-restfnet-ssrnet-cnn.md) | 跨模态交叉注意力（HR-MSI 引导 LR-HSI）、Swin 移位窗口（W-MSA / SW-MSA）防泄漏掩码、CNN-Transformer 混合双分支互补机制 | Day 24 频域与小波双域视角（FFT / DWT Dual-Domain Fusion）；Day 25 CNN vs Unfolding vs Transformer 显存延迟实测 | Liu et al. (*ICCV* 2021) *Swin Transformer: Hierarchical Vision Transformer using Shifted Windows*；Hu et al. (*IEEE TGRS* 2022) *HSRnet*；Liu et al. (*IEEE TGRS* 2022) *Interactformer: Interactive Transformer and CNN for Hyperspectral Image Super-Resolution* |
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [Mixed-Attention-for-HSI-SR（Interactformer 作者仓库）](https://github.com/LYT-max/Mixed-Attention-for-HSI-SR) | Liu et al. / GitHub | IEEE TGRS 2022 混合注意力与 CNN-Transformer 交互实现 |
+| 必读 | [HyperTransformer 官方源码](https://github.com/wgcban/HyperTransformer) | CVPR / GitHub | 参考跨模态纹理与光谱特征融合的交叉注意力机制 |
+| 选读 | [MIMO-SST 空间-光谱 Transformer 仓库](https://github.com/Freelancefangjian/MIMO-SST) | IEEE TGRS / GitHub | 对照多输入多输出跨模态注意力与多尺度融合 |
+| 选读 | [Hyperspectral-Image-Super-Resolution-Benchmark](https://github.com/junjun-jiang/Hyperspectral-Image-Super-Resolution-Benchmark) | Junjun Jiang / GitHub | 检索近三年窗口注意力与交叉注意力融合代表作 |
+| 选读 | [MST++ 官方源码](https://github.com/caiyuanhao1998/MST-plus-plus) | Cai et al. / GitHub | 对比纯光谱注意力与空间-光谱联合注意力的取舍 |
+
+</details>
+
 ---
 
 #### 1. 问题动机与通俗直觉（Why & Intuition）

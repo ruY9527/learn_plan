@@ -23,6 +23,19 @@ status: draft
 
 **位置与权威来源**：Week 2 Day 6（传统方法全景收官），承接 [CNMF](./2026-12-05-cnmf-spectral-unmixing.md)、[HySure](./2026-12-06-hysure-subspace-vtv.md)、[CSTF](./2026-12-08-cstf-tucker-tensor.md) 与 [LTMR](./2026-12-09-ltmr-nonlocal-tensor.md)，直通 Week 3 深度学习与深度展开。核心综述：**Yokoya, Grohnfeldt & Chanussot (2017, *IEEE GRSM*)**；**Dian et al. (2021, *Information Fusion*)**。
 
+<details class="il-fold">
+<summary>延伸参考博客（5 篇精选 · 按必读 / 选读分层）</summary>
+
+| 层级 | 标题与链接 | 来源 / 年份 | 与今日内容的互补看点 |
+| :--- | :--- | :--- | :--- |
+| 必读 | [Hyperspectral-Image-Super-Resolution-Benchmark](https://github.com/junjun-jiang/Hyperspectral-Image-Super-Resolution-Benchmark) | Junjun Jiang / GitHub | 传统十年方法与深度学习方法的全景索引表 |
+| 必读 | [HIF Benchmarking Framework](https://github.com/magamig/hif-benchmarking) | KU Leuven / GitHub | 统一数据切分与退化算子下的传统方法横向评测脚本 |
+| 选读 | [HySure 官方源码](https://github.com/alfaiate/HySure) | Simões et al. / GitHub | 凸优化 + 子空间 + VTV 的经典工程范本 |
+| 选读 | [CSTF 官方源码](https://github.com/renweidian/CSTF) | Dian et al. / GitHub | 张量稀疏分解范式的经典参考实现 |
+| 选读 | [CNN-FUS（过渡到深度学习）](https://github.com/renweidian/CNN-FUS) | Dian et al. / GitHub | 直观体会传统先验瓶颈如何催生深度去噪器与展开网络 |
+
+</details>
+
 ---
 
 #### 1. 统一 MAP 母视角：传统十年演进都在升级同一项 $\Phi(\mathcal{Z})$

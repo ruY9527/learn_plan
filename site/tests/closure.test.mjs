@@ -40,7 +40,7 @@ test('repository gate rejects temporary assets, oversized PNGs, missing links, a
     const tracks = path.join(fixture, 'plan/tracks.json');
     const note = path.join(fixture, 'daily/test.md');
     fs.writeFileSync(png, 'small fixture');
-    fs.writeFileSync(tracks, JSON.stringify({ site: {}, tracks: [{ id: 'test' }] }));
+    fs.writeFileSync(tracks, JSON.stringify({ site: {}, tracks: [{ id: 'test', theme: { color: 'indigo' } }] }));
     fs.writeFileSync(note, '![card](../assets/cards/2026-11/2026-11-29_01_test.png)\n<!-- ![ignored](../assets/cards/missing.png) -->');
     assert.equal(checkRepo(fixture).ok, true);
     const extra = path.join(fixture, 'assets/cards/test.html');
