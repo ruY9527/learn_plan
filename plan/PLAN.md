@@ -97,7 +97,7 @@
     - 用 PyTorch 实测不同分辨率（$64^2 \to 256^2$）与波段数（$31 \to 128$）下三类骨架的峰值显存、推理延迟与跨退化核泛化力
     - *自媒体选题*：《Transformer 进军高光谱融合：空间注意力 vs 光谱注意力显存相差 100 倍？》
 - **周五 ~ 周六（AI Agent：三大认知范式与代码动作）**
-  - [ ] **Day 26｜ReAct vs Plan-and-Execute vs CodeAct 认知范式深度对比**
+  - [x] **Day 26（`2026-12-23`）｜ReAct vs Plan-and-Execute vs CodeAct 认知范式深度对比**
     - 拆解 ReAct 的 `Thought → Action → Observation` 轨迹、Plan-and-Execute 的静态/动态重规划树、以及 **CodeAct**（让模型直接写并执行 Python 代码替代零散 Tool）的适用边界与沙箱风险
   - [ ] **Day 27｜Reflection（反思重试）与 Evaluator-Optimizer 闭环实战**
     - 设计「规则硬校验（字数/JSON/LaTeX 语法）+ LLM 软评审（逻辑/深度打分）」双层反思循环与终止条件（防无限重写）
