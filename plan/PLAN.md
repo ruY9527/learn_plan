@@ -99,11 +99,11 @@
 - **周五 ~ 周六（AI Agent：三大认知范式与代码动作）**
   - [x] **Day 26（`2026-12-23`）｜ReAct vs Plan-and-Execute vs CodeAct 认知范式深度对比**
     - 拆解 ReAct 的 `Thought → Action → Observation` 轨迹、Plan-and-Execute 的静态/动态重规划树、以及 **CodeAct**（让模型直接写并执行 Python 代码替代零散 Tool）的适用边界与沙箱风险
-  - [ ] **Day 27｜Reflection（反思重试）与 Evaluator-Optimizer 闭环实战**
+  - [x] **Day 27（`2026-12-24`）｜Reflection（反思重试）与 Evaluator-Optimizer 闭环实战**
     - 设计「规则硬校验（字数/JSON/LaTeX 语法）+ LLM 软评审（逻辑/深度打分）」双层反思循环与终止条件（防无限重写）
     - 实战：给本仓库的笔记/卡片生成流程加上 Reflection 自检节点，实测一次初稿到精修稿的质量跃升
     - *自媒体选题*：《给 AI 加一个“反思循环”：Reflection 范式如何把笔记和代码质量拉满》
-- **周日（Day 28）**：Week 4 双线复盘 + 成长周报
+- [x] **周日（Day 28，`2026-12-25`）**：Week 4 双线复盘 + 成长周报
 
 ---
 
