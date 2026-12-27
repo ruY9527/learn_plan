@@ -8,6 +8,10 @@ interface Props {
   description?: string;
   activeNav?: 'home' | 'daily' | 'topics' | 'plan' | 'archive';
   showReadProgress?: boolean;
+  rssFeed?: {
+    title: string;
+    href: string;
+  };
 }
 
 const {
@@ -15,7 +19,10 @@ const {
   description = SITE_CONFIG.description,
   activeNav = 'home',
   showReadProgress = false,
+  rssFeed,
 } = Astro.props;
+
+const defaultRssUrl = withBase('/rss.xml');
 
 const navItems = [
   { key: 'home', label: '首页', href: withBase('/') },
@@ -35,6 +42,20 @@ const searchIndexUrl = withBase('/search-index.json');
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${SITE_CONFIG.name} · 每日学习 RSS`}
+      href={defaultRssUrl}
+    />
+    {rssFeed && (
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        title={rssFeed.title}
+        href={rssFeed.href}
+      />
+    )}
     <link
       rel="icon"
       type="image/svg+xml"
@@ -118,6 +139,20 @@ const searchIndexUrl = withBase('/search-index.json');
             </kbd>
           </button>
 
+          <!-- RSS link -->
+          <a
+            href={defaultRssUrl}
+            class="w-9 h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-amber-600 dark:hover:text-amber-400 hover:border-[var(--border-strong)] inline-flex items-center justify-center transition-colors"
+            aria-label="RSS 订阅"
+            title="RSS 订阅全站每日学习"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M4 11a9 9 0 0 1 9 9" stroke-linecap="round" />
+              <path d="M4 4a16 16 0 0 1 16 16" stroke-linecap="round" />
+              <circle cx="5" cy="19" r="1.2" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+
           <!-- Theme toggle -->
           <button
             id="theme-toggle-btn"
@@ -182,6 +217,18 @@ const searchIndexUrl = withBase('/search-index.json');
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
         <p>{SITE_CONFIG.name} · {SITE_CONFIG.subtitle}</p>
         <div class="flex items-center gap-4">
+          <a
+            href={defaultRssUrl}
+            class="inline-flex items-center gap-1 hover:text-[var(--text-primary)] transition-colors"
+          >
+            <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M4 11a9 9 0 0 1 9 9" stroke-linecap="round" />
+              <path d="M4 4a16 16 0 0 1 16 16" stroke-linecap="round" />
+              <circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none" />
+            </svg>
+            <span>RSS 订阅</span>
+          </a>
+          <span>·</span>
           <a
             href={SITE_CONFIG.repoUrl}
             target="_blank"

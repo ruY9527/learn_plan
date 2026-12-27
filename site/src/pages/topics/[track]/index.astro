@@ -46,9 +46,15 @@ export async function getStaticPaths() {
 const { track, readmeDoc, subDocs, relatedDaily } = Astro.props;
 const style = getTrackStyle(track.id);
 const renderedReadme = readmeDoc ? await render(readmeDoc.entry) : null;
+const trackRssUrl = withBase(`/rss/${track.id}.xml`);
 ---
 
-<BaseLayout title={`${track.name} · ${SITE_CONFIG.name}`} activeNav="topics" showReadProgress={!!renderedReadme}>
+<BaseLayout
+  title={`${track.name} · ${SITE_CONFIG.name}`}
+  activeNav="topics"
+  showReadProgress={!!renderedReadme}
+  rssFeed={{ title: `${track.name} · ${SITE_CONFIG.name} RSS`, href: trackRssUrl }}
+>
   <!-- Topic Header -->
   <section class="surface-card rounded-2xl p-6 sm:p-8 mb-6 relative overflow-hidden">
     <div class:list={['h-1.5 w-20 rounded-full bg-gradient-to-r mb-4', style.barGradientClass]} />
@@ -66,9 +72,21 @@ const renderedReadme = readmeDoc ? await render(readmeDoc.entry) : null;
         <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">{track.name}</h1>
         <p class="text-sm text-[var(--text-secondary)] mt-2 max-w-2xl leading-relaxed">{track.description}</p>
       </div>
-      <div class="flex items-center gap-3 shrink-0 text-xs font-mono text-[var(--text-muted)]">
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0 text-xs font-mono text-[var(--text-muted)]">
         <span class="px-3 py-1.5 rounded-xl bg-[var(--bg-subtle)]">{relatedDaily.length} 篇日志</span>
         <span class="px-3 py-1.5 rounded-xl bg-[var(--bg-subtle)]">{subDocs.length} 篇沉淀</span>
+        <a
+          href={trackRssUrl}
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-amber-600 dark:hover:text-amber-400 hover:border-[var(--border-strong)] transition-colors"
+          title={`订阅「${track.name}」专题 RSS`}
+        >
+          <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path d="M4 11a9 9 0 0 1 9 9" stroke-linecap="round" />
+            <path d="M4 4a16 16 0 0 1 16 16" stroke-linecap="round" />
+            <circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none" />
+          </svg>
+          <span>RSS</span>
+        </a>
       </div>
     </div>
   </section>
