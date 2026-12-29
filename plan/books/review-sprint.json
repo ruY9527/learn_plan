@@ -1,0 +1,42 @@
+{
+  "id": "review-sprint",
+  "badge": "动态书单 · 速通",
+  "title": "知识卡片与费曼复盘速通册",
+  "subtitle": "自动汇总所有含 3:4 知识卡片的笔记，只留复习、费曼与卡片页",
+  "author": "BaoyLab",
+  "description": "考前或周日集中复习专用：动态匹配含知识卡片的每日笔记，自动裁去长篇推导，打造轻量化视觉速通手册。",
+  "mode": "dynamic",
+  "preset": "review",
+  "enabledRoles": ["morning", "feynman", "cards"],
+  "elements": {
+    "formulas": true,
+    "codeBlocks": false,
+    "tables": true,
+    "images": true,
+    "cards": true,
+    "blockquotes": true
+  },
+  "appendix": {
+    "toc": true,
+    "colophon": true,
+    "tagIndex": false,
+    "cardGallery": true,
+    "formulaSheet": false,
+    "references": true
+  },
+  "style": {
+    "theme": "minimal",
+    "pageSize": "a5",
+    "fontSize": 14,
+    "lineHeight": 1.65,
+    "showHeaderFooter": true,
+    "coverGradient": ["#f59e0b", "#6366f1"],
+    "imageMode": "external"
+  },
+  "filter": {
+    "collections": ["daily"],
+    "onlyWithCards": true,
+    "statuses": ["generated", "published"]
+  },
+  "items": []
+}

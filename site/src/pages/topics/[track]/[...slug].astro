@@ -35,6 +35,7 @@ const mins = estimateReadingMinutes(doc.entry.body);
     backLabel={`返回 ${track.name}`}
     headings={headings}
     rawBody={doc.entry.body}
+    basketKey={`${doc.trackId === 'hsi-msi' ? 'hsiDocs' : doc.trackId === 'agent' ? 'agentDocs' : 'topicDocs'}/${doc.entry.id}`}
   >
     <Content />
   </DocView>

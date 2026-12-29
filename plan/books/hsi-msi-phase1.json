@@ -1,0 +1,56 @@
+{
+  "id": "hsi-msi-phase1",
+  "badge": "官方合集 · 讲义",
+  "title": "HSI-MSI 图像融合：物理建模与传统优化",
+  "subtitle": "从退化模型、Wald 协议与评价指标，到 CNMF / HySure / ADMM / 张量分解的系统讲义",
+  "author": "BaoyLab",
+  "description": "精选第 1–2 阶段核心笔记，默认采用纯净讲义版裁剪（保留核心学习内容，剔除晨间复习与空白区），适合作为专题入门与查阅手册。",
+  "mode": "static",
+  "preset": "lecture",
+  "enabledRoles": ["preamble", "core", "other"],
+  "elements": {
+    "formulas": true,
+    "codeBlocks": true,
+    "tables": true,
+    "images": true,
+    "cards": false,
+    "blockquotes": true
+  },
+  "appendix": {
+    "toc": true,
+    "colophon": true,
+    "tagIndex": true,
+    "cardGallery": false,
+    "formulaSheet": true,
+    "references": true
+  },
+  "style": {
+    "theme": "academic",
+    "pageSize": "a4",
+    "fontSize": 15,
+    "lineHeight": 1.78,
+    "showHeaderFooter": true,
+    "coverGradient": ["#4f46e5", "#06b6d4"],
+    "imageMode": "external"
+  },
+  "filter": {
+    "collections": ["daily"],
+    "tracks": ["hsi-msi"],
+    "statuses": ["generated", "published"]
+  },
+  "items": [
+    { "kind": "part", "id": "part-physics", "title": "物理建模与评价体系", "subtitle": "PSF / SRF 退化建模、指标与基准协议" },
+    { "kind": "article", "key": "daily/2026-11-28-hsi-msi-degradation" },
+    { "kind": "article", "key": "daily/2026-11-29-psf-fft-srf" },
+    { "kind": "article", "key": "daily/2026-11-30-hsi-msi-metrics" },
+    { "kind": "article", "key": "daily/2026-12-01-wald-qnr-preprocessing" },
+    { "kind": "article", "key": "daily/2026-12-02-hsi-benchmark-datasets" },
+    { "kind": "part", "id": "part-trad", "title": "传统优化与张量先验", "subtitle": "光谱解混、子空间正则、ADMM 与低秩张量" },
+    { "kind": "article", "key": "daily/2026-12-05-cnmf-spectral-unmixing" },
+    { "kind": "article", "key": "daily/2026-12-06-hysure-subspace-vtv" },
+    { "kind": "article", "key": "daily/2026-12-07-admm-hqs-optimization" },
+    { "kind": "article", "key": "daily/2026-12-08-cstf-tucker-tensor" },
+    { "kind": "article", "key": "daily/2026-12-09-ltmr-nonlocal-tensor" },
+    { "kind": "article", "key": "daily/2026-12-10-traditional-methods-comparison" }
+  ]
+}

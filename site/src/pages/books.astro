@@ -1,0 +1,382 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/helpers';
+
+const manifestUrl = withBase('/book-manifest.json');
+const chunksBase = withBase('/book-chunks');
+---
+
+<BaseLayout
+  title="制书工坊 · BaoyLab"
+  description="按条件或手动选择文章，按五节结构与小节自由裁剪，实时预览并导出 PDF、离线 HTML、Markdown 或配方 JSON。"
+  activeNav="books"
+>
+  <div
+    id="ebook-studio"
+    data-manifest-url={manifestUrl}
+    data-chunks-base={chunksBase}
+    class="space-y-5"
+  >
+    <!-- Hero / Header -->
+    <section class="surface-card rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-medium border border-indigo-200/80 bg-indigo-50 text-indigo-700 dark:border-indigo-400/25 dark:bg-indigo-500/15 dark:text-indigo-300 mb-2">
+            <span>BaoyLab 书房</span>
+            <span>·</span>
+            <span>自定义电子书工坊</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+            把散落笔记，编成你的专属电子书
+          </h1>
+          <p class="mt-1.5 text-sm text-[var(--text-muted)] max-w-2xl">
+            支持按专题 / 标签 / 时间规则或手动勾选文章，并可按「五节结构 / H2-H3 节点 / 元素类型」精细裁剪内容，一键导出高清 PDF、离线 HTML、纯净 Markdown 或配方 JSON（配合脚本可直出标准 EPUB 3）。
+          </p>
+        </div>
+
+        <!-- Live Stats -->
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 shrink-0">
+          <div class="px-3 py-2 rounded-xl bg-[var(--bg-subtle)] text-center">
+            <div id="eb-stat-articles" class="text-sm font-bold text-[var(--text-primary)]">0 篇</div>
+            <div class="text-[10px] text-[var(--text-muted)]">已选文章</div>
+          </div>
+          <div class="px-3 py-2 rounded-xl bg-[var(--bg-subtle)] text-center">
+            <div id="eb-stat-sections" class="text-sm font-bold text-[var(--text-primary)]">0 节</div>
+            <div class="text-[10px] text-[var(--text-muted)]">收录小节</div>
+          </div>
+          <div class="px-3 py-2 rounded-xl bg-[var(--bg-subtle)] text-center">
+            <div id="eb-stat-words" class="text-sm font-bold text-[var(--text-primary)]">0 字</div>
+            <div class="text-[10px] text-[var(--text-muted)]">有效字数</div>
+          </div>
+          <div class="px-3 py-2 rounded-xl bg-[var(--bg-subtle)] text-center">
+            <div id="eb-stat-pages" class="text-sm font-bold text-[var(--text-primary)]">约 0 页</div>
+            <div class="text-[10px] text-[var(--text-muted)]">预计篇幅</div>
+          </div>
+          <div class="px-3 py-2 rounded-xl bg-[var(--bg-subtle)] text-center col-span-2 sm:col-span-1">
+            <div id="eb-stat-read" class="text-sm font-bold text-[var(--text-primary)]">0 分钟</div>
+            <div class="text-[10px] text-[var(--text-muted)]">预计阅读</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Official Recipes Shelf -->
+      <div class="mt-4 pt-4 border-t border-[var(--border-subtle)]">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <span class="text-xs font-semibold text-[var(--text-secondary)]">官方精选书单配方（点击即可载入并继续定制）</span>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="eb-import-basket-btn"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-indigo-400 text-[var(--text-primary)] cursor-pointer transition-colors"
+            >
+              <span>导入制书篮</span>
+              <span id="eb-basket-import-count" class="px-1.5 py-0.2 rounded-full bg-indigo-600 text-white text-[10px]">0</span>
+            </button>
+            <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-indigo-400 text-[var(--text-secondary)] cursor-pointer transition-colors">
+              <span>导入配方</span>
+              <input id="eb-import-recipe-input" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+        <div id="eb-official-shelf" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- Mobile Pane Switcher -->
+    <div class="grid grid-cols-3 gap-1.5 xl:hidden surface-card p-1.5 rounded-xl">
+      <button type="button" data-eb-mobile-tab="library" data-active="false" class="eb-tab-btn py-2 rounded-lg text-xs font-semibold cursor-pointer">1. 选篇筛选</button>
+      <button type="button" data-eb-mobile-tab="compose" data-active="true" class="eb-tab-btn py-2 rounded-lg text-xs font-semibold cursor-pointer">2. 编排裁剪</button>
+      <button type="button" data-eb-mobile-tab="preview" data-active="false" class="eb-tab-btn py-2 rounded-lg text-xs font-semibold cursor-pointer">3. 预览导出</button>
+    </div>
+
+    <!-- Main 3-Column Workbench -->
+    <div class="grid grid-cols-1 xl:grid-cols-[310px_minmax(0,370px)_minmax(0,1fr)] gap-4 items-start">
+      <!-- LEFT PANE: Filter & Candidate Library -->
+      <section data-eb-pane="library" data-active="true" class="eb-pane surface-card rounded-2xl p-4 space-y-3 xl:sticky xl:top-20 xl:max-h-[calc(100vh-6rem)] xl:overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-[var(--text-primary)]">1. 筛选与选篇</h2>
+          <button type="button" id="eb-reset-filter-btn" class="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer">重置条件</button>
+        </div>
+
+        <input
+          id="eb-filter-query"
+          type="text"
+          placeholder="搜索标题、摘要、标签、日期..."
+          class="w-full px-3 py-2 rounded-xl text-xs border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-primary)] focus:outline-none focus:border-indigo-400"
+        />
+
+        <div class="space-y-2">
+          <div class="text-[11px] font-semibold text-[var(--text-secondary)]">来源集合</div>
+          <div id="eb-filter-collections" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-[11px] font-semibold text-[var(--text-secondary)]">专题方向</div>
+          <div id="eb-filter-tracks" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <label class="space-y-1">
+            <span class="text-[10px] text-[var(--text-muted)]">开始日期</span>
+            <input id="eb-filter-from" type="date" class="w-full px-2 py-1.5 rounded-lg text-[11px] border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-primary)]" />
+          </label>
+          <label class="space-y-1">
+            <span class="text-[10px] text-[var(--text-muted)]">结束日期</span>
+            <input id="eb-filter-to" type="date" class="w-full px-2 py-1.5 rounded-lg text-[11px] border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-primary)]" />
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 items-end">
+          <label class="space-y-1">
+            <span class="text-[10px] text-[var(--text-muted)]">周次（如 W1 / W3）</span>
+            <input id="eb-filter-week" type="text" placeholder="全部周次" class="w-full px-2 py-1.5 rounded-lg text-[11px] border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-primary)]" />
+          </label>
+          <label class="flex items-center gap-1.5 pb-1.5 text-[11px] text-[var(--text-secondary)] cursor-pointer">
+            <input id="eb-filter-cards" type="checkbox" class="accent-indigo-600" />
+            <span>仅看含知识卡片</span>
+          </label>
+        </div>
+
+        <details class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)]/60 p-2.5">
+          <summary class="text-[11px] font-semibold text-[var(--text-secondary)] cursor-pointer select-none flex items-center justify-between">
+            <span>按标签筛选</span>
+            <select id="eb-filter-tagmode" class="text-[10px] bg-transparent border border-[var(--border-subtle)] rounded px-1 py-0.5 text-[var(--text-secondary)]">
+              <option value="or">任一匹配 (OR)</option>
+              <option value="and">全部匹配 (AND)</option>
+            </select>
+          </summary>
+          <div id="eb-filter-tags" class="flex flex-wrap gap-1 mt-2"></div>
+        </details>
+
+        <div class="flex items-center justify-between pt-1">
+          <span id="eb-candidate-count" class="text-[11px] text-[var(--text-muted)]">加载中...</span>
+          <button
+            type="button"
+            id="eb-add-filtered-btn"
+            class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-medium cursor-pointer transition-colors"
+          >
+            全部加入书单
+          </button>
+        </div>
+
+        <div id="eb-dynamic-hint" class="hidden flex items-center justify-between gap-2 p-2.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-400/25 text-[11px] text-amber-800 dark:text-amber-200"></div>
+
+        <div id="eb-candidate-list" class="space-y-2 max-h-[52vh] xl:max-h-[42vh] overflow-y-auto pr-1"></div>
+      </section>
+
+      <!-- MIDDLE PANE: Book Meta, Global Trimming & Outline -->
+      <section data-eb-pane="compose" data-active="true" class="eb-pane surface-card rounded-2xl p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-[var(--text-primary)]">2. 编排与内容裁剪</h2>
+          <select id="eb-mode" class="text-[11px] px-2 py-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-secondary)]">
+            <option value="static">静态手动快照</option>
+            <option value="dynamic">动态规则书单</option>
+          </select>
+        </div>
+
+        <!-- Book Meta -->
+        <div class="space-y-2">
+          <input
+            id="eb-title"
+            type="text"
+            placeholder="电子书标题"
+            class="w-full px-3 py-2 rounded-xl text-sm font-semibold border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-primary)] focus:outline-none focus:border-indigo-400"
+          />
+          <div class="grid grid-cols-[1fr_110px] gap-2">
+            <input
+              id="eb-subtitle"
+              type="text"
+              placeholder="副标题"
+              class="w-full px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-primary)] focus:outline-none focus:border-indigo-400"
+            />
+            <input
+              id="eb-author"
+              type="text"
+              placeholder="作者"
+              class="w-full px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-primary)] focus:outline-none focus:border-indigo-400"
+            />
+          </div>
+        </div>
+
+        <!-- Global Section Presets & Roles -->
+        <div class="p-3 rounded-xl bg-[var(--bg-subtle)]/70 border border-[var(--border-subtle)] space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[var(--text-primary)]">全局内容裁剪预设</span>
+            <select id="eb-preset" class="text-[11px] px-2 py-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)]">
+              <option value="full">完整归档版（全部）</option>
+              <option value="lecture">纯净讲义版（核心内容）</option>
+              <option value="review">考前速通版（复习+费曼+卡片）</option>
+              <option value="thinking">思考复盘集（费曼+总结）</option>
+              <option value="custom">自定义勾选</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-2 gap-y-1.5 text-[11px] text-[var(--text-secondary)]">
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="eb-role-morning" type="checkbox" class="accent-indigo-600" />晨间复习</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="eb-role-core" type="checkbox" class="accent-indigo-600" />核心内容</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="eb-role-feynman" type="checkbox" class="accent-indigo-600" />费曼复盘</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="eb-role-cards" type="checkbox" class="accent-indigo-600" />知识卡片</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="eb-role-summary" type="checkbox" class="accent-indigo-600" />总结思考</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="eb-role-other" type="checkbox" class="accent-indigo-600" />其他小节</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="eb-role-preamble" type="checkbox" class="accent-indigo-600" />导言段</label>
+          </div>
+        </div>
+
+        <!-- Element Filters & Appendices -->
+        <details class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)]/60 p-3">
+          <summary class="text-xs font-semibold text-[var(--text-secondary)] cursor-pointer select-none">
+            元素过滤 &amp; 自动附录开关
+          </summary>
+          <div class="mt-2.5 space-y-2.5">
+            <div>
+              <div class="text-[10px] font-semibold text-[var(--text-muted)] mb-1">正文保留元素</div>
+              <div class="grid grid-cols-3 gap-1.5 text-[11px] text-[var(--text-secondary)]">
+                <label class="flex items-center gap-1 cursor-pointer"><input id="eb-el-formulas" type="checkbox" class="accent-indigo-600" />公式</label>
+                <label class="flex items-center gap-1 cursor-pointer"><input id="eb-el-codeBlocks" type="checkbox" class="accent-indigo-600" />代码块</label>
+                <label class="flex items-center gap-1 cursor-pointer"><input id="eb-el-tables" type="checkbox" class="accent-indigo-600" />表格</label>
+                <label class="flex items-center gap-1 cursor-pointer"><input id="eb-el-images" type="checkbox" class="accent-indigo-600" />配图</label>
+                <label class="flex items-center gap-1 cursor-pointer"><input id="eb-el-cards" type="checkbox" class="accent-indigo-600" />卡片</label>
+                <label class="flex items-center gap-1 cursor-pointer"><input id="eb-el-blockquotes" type="checkbox" class="accent-indigo-600" />引用块</label>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-[var(--border-subtle)]">
+              <div class="text-[10px] font-semibold text-[var(--text-muted)] mb-1">自动生成页面与附录</div>
+              <div class="grid grid-cols-2 gap-1.5 text-[11px] text-[var(--text-secondary)]">
+                <label class="flex items-center gap-1 cursor-pointer"><input id="eb-ap-colophon" type="checkbox" class="accent-indigo-600" />出版信息页</label>
+                <label class="flex items-center gap-1 cursor-pointer"><input id="eb-ap-toc" type="checkbox" class="accent-indigo-600" />自动目录 (TOC)</label>
+                <label class="flex items-center gap-1 cursor-pointer"><input id="eb-ap-tagIndex" type="checkbox" class="accent-indigo-600" />附录·标签索引</label>
+                <label class="flex items-center gap-1 cursor-pointer"><input id="eb-ap-cardGallery" type="checkbox" class="accent-indigo-600" />附录·卡片画廊</label>
+                <label class="flex items-center gap-1 cursor-pointer"><input id="eb-ap-formulaSheet" type="checkbox" class="accent-indigo-600" />附录·公式速查</label>
+                <label class="flex items-center gap-1 cursor-pointer"><input id="eb-ap-references" type="checkbox" class="accent-indigo-600" />附录·篇目来源</label>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Outline Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <span class="text-xs font-semibold text-[var(--text-primary)]">已选书单（可拖拽 / 单篇选节）</span>
+          <div class="flex items-center gap-1">
+            <button type="button" id="eb-add-part-btn" class="px-2 py-1 rounded-lg text-[10px] font-medium border border-[var(--border-subtle)] hover:bg-[var(--bg-subtle)] cursor-pointer">+ 分卷</button>
+            <button type="button" id="eb-sort-date-btn" class="px-2 py-1 rounded-lg text-[10px] font-medium border border-[var(--border-subtle)] hover:bg-[var(--bg-subtle)] cursor-pointer">按时间排</button>
+            <button type="button" id="eb-clear-items-btn" class="px-2 py-1 rounded-lg text-[10px] font-medium text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/15 cursor-pointer">清空</button>
+          </div>
+        </div>
+
+        <div id="eb-outline-list" class="space-y-2 max-h-[58vh] overflow-y-auto pr-1"></div>
+      </section>
+
+      <!-- RIGHT PANE: Style, Preview & Export -->
+      <section data-eb-pane="preview" data-active="true" class="eb-pane surface-card rounded-2xl p-4 space-y-3 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-[var(--text-primary)]">3. 排版预览与导出</h2>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="eb-export-pdf-btn" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold cursor-pointer transition-colors">
+              导出 PDF
+            </button>
+            <button type="button" id="eb-export-html-btn" class="px-2.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white text-[11px] font-semibold cursor-pointer transition-colors">
+              离线 HTML
+            </button>
+            <button type="button" id="eb-export-md-btn" class="px-2.5 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-subtle)] text-[var(--text-primary)] text-[11px] font-medium cursor-pointer">
+              Markdown
+            </button>
+            <button type="button" id="eb-export-recipe-btn" class="px-2.5 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-subtle)] text-[var(--text-secondary)] text-[11px] font-medium cursor-pointer">
+              配方 JSON
+            </button>
+            <button type="button" id="eb-share-link-btn" class="px-2.5 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-subtle)] text-[var(--text-secondary)] text-[11px] font-medium cursor-pointer">
+              分享链接
+            </button>
+          </div>
+        </div>
+
+        <!-- Style Bar -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-2.5 rounded-xl bg-[var(--bg-subtle)]/70 border border-[var(--border-subtle)]">
+          <label class="space-y-0.5">
+            <span class="text-[10px] text-[var(--text-muted)]">版式主题</span>
+            <select id="eb-theme" class="w-full px-1.5 py-1 rounded-md text-[11px] border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)]">
+              <option value="academic">学术白</option>
+              <option value="journal">期刊衬线</option>
+              <option value="minimal">极简打印</option>
+              <option value="dark">科技暗黑</option>
+            </select>
+          </label>
+          <label class="space-y-0.5">
+            <span class="text-[10px] text-[var(--text-muted)]">纸张比例</span>
+            <select id="eb-pagesize" class="w-full px-1.5 py-1 rounded-md text-[11px] border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)]">
+              <option value="a4">A4 竖版</option>
+              <option value="a5">A5 便携</option>
+              <option value="tablet">iPad 平板</option>
+              <option value="scroll">长卷阅读</option>
+            </select>
+          </label>
+          <label class="space-y-0.5">
+            <span class="text-[10px] text-[var(--text-muted)]">字号 (px)</span>
+            <input id="eb-fontsize" type="number" min="12" max="20" step="1" value="15" class="w-full px-1.5 py-1 rounded-md text-[11px] border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)]" />
+          </label>
+          <label class="space-y-0.5">
+            <span class="text-[10px] text-[var(--text-muted)]">HTML 图片模式</span>
+            <select id="eb-imagemode" class="w-full px-1.5 py-1 rounded-md text-[11px] border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)]">
+              <option value="external">站内引用</option>
+              <option value="inline">Base64 内嵌</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Preview View Tabs -->
+        <div class="flex items-center gap-1 border-b border-[var(--border-subtle)] pb-2">
+          <button type="button" data-eb-preview-tab="all" data-active="true" class="eb-tab-btn px-2.5 py-1 rounded-lg text-[11px] font-medium cursor-pointer">整书</button>
+          <button type="button" data-eb-preview-tab="cover" data-active="false" class="eb-tab-btn px-2.5 py-1 rounded-lg text-[11px] font-medium cursor-pointer">封面</button>
+          <button type="button" data-eb-preview-tab="toc" data-active="false" class="eb-tab-btn px-2.5 py-1 rounded-lg text-[11px] font-medium cursor-pointer">目录</button>
+          <button type="button" data-eb-preview-tab="body" data-active="false" class="eb-tab-btn px-2.5 py-1 rounded-lg text-[11px] font-medium cursor-pointer">正文</button>
+          <button type="button" data-eb-preview-tab="appendix" data-active="false" class="eb-tab-btn px-2.5 py-1 rounded-lg text-[11px] font-medium cursor-pointer">附录</button>
+        </div>
+
+        <!-- Live Preview Frame -->
+        <div id="eb-preview-content" class="max-h-[68vh] overflow-y-auto pr-1"></div>
+
+        <!-- CLI Tip -->
+        <div class="p-3 rounded-xl bg-[var(--bg-subtle)]/60 border border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)]">
+          <strong class="text-[var(--text-primary)]">出版级 EPUB 3 / 高保真 PDF：</strong>
+          点击上方「配方 JSON」下载配方，在仓库根目录运行
+          <code class="px-1.5 py-0.5 rounded bg-[var(--bg-card)] text-[var(--text-primary)] font-mono">python scripts/build_ebook.py --recipe your.recipe.json --format all</code>
+          即可产出可导入 Kindle / 微信读书的标准 EPUB 与 Chromium 高保真 PDF。
+        </div>
+      </section>
+    </div>
+
+    <!-- Toast -->
+    <div
+      id="eb-toast"
+      class="hidden fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl text-xs font-medium shadow-xl border bg-slate-900 text-white border-slate-700"
+    ></div>
+  </div>
+</BaseLayout>
+
+<style>
+  .eb-tab-btn {
+    color: var(--text-secondary);
+    background: transparent;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .eb-tab-btn[data-active='true'] {
+    background: rgba(79, 70, 229, 0.12);
+    color: var(--accent-indigo);
+  }
+  @media (max-width: 1279px) {
+    .eb-pane[data-active='false'] {
+      display: none;
+    }
+  }
+  #eb-toast[data-tone='ok'] {
+    background: #065f46;
+    border-color: #10b981;
+  }
+  #eb-toast[data-tone='warn'] {
+    background: #92400e;
+    border-color: #f59e0b;
+  }
+</style>
+
+<script>
+  import { initEbookStudio } from '../utils/ebook-client';
+  initEbookStudio();
+</script>

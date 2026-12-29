@@ -1,0 +1,47 @@
+{
+  "id": "ai-agent-foundations",
+  "badge": "官方合集 · Agent",
+  "title": "AI Agent 核心机制与范式演进",
+  "subtitle": "结构化输出、Tool Calling 闭环、ReAct / Plan-Execute / CodeAct 与反思优化",
+  "author": "BaoyLab",
+  "description": "汇总 AI Agent 方向已发布的每日实战笔记，保留核心正文与代码示例，方便离线复习与快速检索。",
+  "mode": "dynamic",
+  "preset": "full",
+  "enabledRoles": ["preamble", "morning", "core", "feynman", "cards", "summary", "other"],
+  "elements": {
+    "formulas": true,
+    "codeBlocks": true,
+    "tables": true,
+    "images": true,
+    "cards": true,
+    "blockquotes": true
+  },
+  "appendix": {
+    "toc": true,
+    "colophon": true,
+    "tagIndex": true,
+    "cardGallery": true,
+    "formulaSheet": false,
+    "references": true
+  },
+  "style": {
+    "theme": "academic",
+    "pageSize": "tablet",
+    "fontSize": 15,
+    "lineHeight": 1.78,
+    "showHeaderFooter": true,
+    "coverGradient": ["#059669", "#06b6d4"],
+    "imageMode": "external"
+  },
+  "filter": {
+    "collections": ["daily"],
+    "tracks": ["agent"],
+    "statuses": ["generated", "published"]
+  },
+  "items": [
+    { "kind": "article", "key": "daily/2026-12-16-llm-api-structured-output" },
+    { "kind": "article", "key": "daily/2026-12-17-minimal-tool-calling-loop" },
+    { "kind": "article", "key": "daily/2026-12-23-react-plan-execute-codeact-paradigms" },
+    { "kind": "article", "key": "daily/2026-12-24-reflection-evaluator-optimizer" }
+  ]
+}

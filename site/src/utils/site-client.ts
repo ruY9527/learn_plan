@@ -1,6 +1,7 @@
 import { initMermaidModal, renderMermaidDiagrams } from './mermaid-client';
 import { initSearch } from './search-client';
 import { enhanceInteractiveWidgets } from './interactive-client';
+import { initBasketButtons, updateNavBasketBadges } from './ebook-client';
 
 function initSiteShell() {
   const searchIndexUrl = document.documentElement.dataset.searchIndex || '/learn_plan/search-index.json';
@@ -209,6 +210,8 @@ function initSiteShell() {
     }
 
     enhanceInteractiveWidgets(document);
+    initBasketButtons();
+    updateNavBasketBadges();
 
     galleryImgs = Array.from(document.querySelectorAll<HTMLImageElement>('.prose-academic img'));
     galleryImgs.forEach((img, idx) => {
@@ -236,6 +239,8 @@ function initSiteShell() {
   lightbox?.addEventListener('click', (e) => {
     if (e.target === lightbox || e.target === lightboxImg) closeLightbox();
   });
+
+  window.addEventListener('baoylab:basket-change', updateNavBasketBadges);
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', enhanceProse, { once: true });
