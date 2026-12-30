@@ -119,7 +119,7 @@
     - 在已跑通的基线中替换注意力/近端先验或加入光谱梯度+SAM 联合损失，记录 `hsi_msi_fusion/experiments/` 消融表与残差热力图对比
     - *自媒体选题*：《科研消融实验实录：改了一个损失函数，SAM、ERGAS 和残差热力图怎么变？》
 - **周五 ~ 周六（AI Agent：上下文工程与科研 RAG 记忆系统）**
-  - [ ] **Day 33｜Context Engineering（上下文工程）与记忆分层架构**
+  - [x] **Day 33（`2026-12-30`）｜Context Engineering（上下文工程）与记忆分层架构**
     - 吃透上下文腐烂（Context Rot）现象、滚动摘要压缩、工具大返回截断与引用存盘、**Prompt Caching** 命中条件与成本测算；区分短期工作记忆、语义记忆与情景记忆
   - [ ] **Day 34｜科研级 RAG 全链路与本地 HSI-MSI 论文记忆库实战**
     - 掌握 Markdown 按标题语义分块（Chunking）、混合检索（BM25 关键词 + 向量 Embedding + RRF 融合）、Rerank 重排与**强制出处溯源（Citation）**
